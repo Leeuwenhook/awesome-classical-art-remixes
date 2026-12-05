@@ -1,0 +1,95 @@
+---
+import Gallery from '../../layouts/Gallery.astro';
+import TagFilter from '../../components/TagFilter.astro';
+import RemixCard from '../../components/RemixCard.astro';
+import { base, issue, gallery, translator } from '../../lib/site.mjs';
+import { loadData } from '../../../scripts/data.mjs';
+
+export function getStaticPaths() {
+  const { artworks } = loadData();
+  return ['en', 'zh'].flatMap(lang => artworks.map(a => ({ params: { lang, art: a.id } })));
+}
+const lang = Astro.params.lang as 'en' | 'zh';
+const t = translator(lang);
+const { rooms } = await gallery();
+const room = rooms.find(r => r.id === Astro.params.art)!;
+const prev = rooms[(room.index - 1 + rooms.length) % rooms.length];
+const next = rooms[(room.index + 1) % rooms.length];
+const heroSizes = '(max-width: 900px) 94vw, 62vw';
+const alt = t(`${room.title.en} by ${room.artist.en}, ${room.year}`, `${room.artist.zh}《${room.title.zh}》，${room.year}`);
+const remixTags = [...new Set(room.remixes.flatMap(r => r.tags))].sort();
+---
+<Gallery lang={lang} path={`${room.id}/`} title={t(`${room.title.en} — Room ${room.number} · Classical Art Remixes`, `${room.title.zh} · 展厅 ${room.number} · 名画二创美术馆`)} description={t(`${room.title.en} by ${room.artist.en} and the remixes it inspired.`, `${room.artist.zh}《${room.title.zh}》及其二创作品。`)} preload={{ src: room.src, srcset: room.srcset, sizes: heroSizes }}>
+  <section class="room-hero">
+    <a class="back" href={`${base}${lang}/#rooms`}><span aria-hidden="true">←</span> {t('All rooms', '全部展厅')}</a>
+    <figure class="room-stage spotlit">
+      <img class="ambient" src={room.src} alt="" aria-hidden="true" decoding="async" />
+      <button type="button" class="view-full" data-view={room.src} data-alt={alt} aria-label={t('View the painting full screen', '全屏观看这幅画')}>
+        <img class="painting" src={room.src} srcset={room.srcset} sizes={heroSizes} width={room.width} height={room.height} alt={alt} fetchpriority="high" decoding="async" style={`view-transition-name: art-${room.id}`} />
+        <span class="view-hint" aria-hidden="true">⤢ {t('Full view', '全幅观看')}</span>
+      </button>
+    </figure>
+    <aside class="wall-label" aria-labelledby="room-title">
+      <p class="eyebrow">{t('Room', '展厅')} {room.number} / {String(rooms.length).padStart(2, '0')}</p>
+      <h1 id="room-title">{room.title[lang]}</h1>
+      <p class="artist">{room.artist[lang]}</p>
+      <dl>
+        <div><dt>{t('Date', '年代')}</dt><dd>{room.year}</dd></div>
+        <div><dt>{t('Collection', '收藏')}</dt><dd>{room.collection[lang]}</dd></div>
+        <div><dt>{t('Rights', '版权')}</dt><dd>{room.rights}</dd></div>
+      </dl>
+      <p class="source"><a href={room.source}>{t('Image source & public-domain basis', '图源与公版依据')} <span aria-hidden="true">↗</span></a></p>
+      <a class="button gold" href="#dialogue">{room.remixes.length ? t(`See ${room.remixes.length} remix${room.remixes.length > 1 ? 'es' : ''} side by side`, `并排对照 ${room.remixes.length} 件二创`) : t('Remixes', '二创作品')} <span aria-hidden="true">↓</span></a>
+    </aside>
+  </section>
+
+  <section id="dialogue" class="dialogue" data-filter-scope aria-labelledby="dialogue-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{t('Original × Remix', '原作 × 二创')}</p>
+        <h2 id="dialogue-title">{t('In dialogue', '并排对照')}</h2>
+      </div>
+      {room.remixes.length > 1 && <TagFilter lang={lang} tags={remixTags} label={t('Filter remixes by tag', '按标签筛选二创')} total={room.remixes.length} template={t('Remixes shown: {n}', '显示 {n} 件二创')} />}
+    </div>
+
+    <div class="compare">
+      <figure class="original">
+        <div class="original-frame">
+          <img src={room.src} srcset={room.srcset} sizes="(max-width: 900px) 30vw, 40vw" width={room.width} height={room.height} alt={alt} loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <span class="tag-original">{t('Original', '原作')}</span>
+          <strong>{room.title[lang]}</strong>
+          <span>{room.artist[lang]} · {room.year}</span>
+        </figcaption>
+      </figure>
+
+      <div class="remix-list">
+        {room.remixes.map(r => <RemixCard lang={lang} remix={r} artworkTitle={room.title[lang]} />)}
+        {room.remixes.length === 0 && (
+          <div class="awaiting">
+            <p class="eyebrow">{t('An empty wall', '一面空墙')}</p>
+            <h3>{t('This room awaits its first remix.', '这间展厅在等待第一件二创。')}</h3>
+            <p class="muted">{t(`Know a remix of ${room.title.en}? Tell us where it was posted and who made it.`, `见过《${room.title.zh}》的二创？告诉我们发布在哪里、作者是谁。`)}</p>
+            <a class="button gold" href={issue('submit-remix')}>{t('Submit a remix', '投稿二创')} <span aria-hidden="true">→</span></a>
+          </div>
+        )}
+        <p class="empty-state" data-filter-empty hidden>{t('No remix in this room has that tag.', '这间展厅没有该标签的二创。')}</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="room-nav" aria-label={t('Other rooms', '其他展厅')}>
+    {[[prev, t('Previous room', '上一展厅'), '←'], [next, t('Next room', '下一展厅'), '→']].map(([r, label, arrow]: any) => (
+      <a href={`${base}${lang}/${r.id}/`} class:list={['room-link', arrow === '→' && 'next']}>
+        <img src={`${base}thumbs/${r.id}.webp`} width={r.width} height={r.height} alt="" loading="lazy" decoding="async" />
+        <span><small>{arrow === '←' && `${arrow} `}{label}{arrow === '→' && ` ${arrow}`}</small><strong>{r.number} · {r.title[lang]}</strong></span>
+      </a>
+    ))}
+  </nav>
+
+  <dialog id="viewer" class="viewer" aria-label={alt}>
+    <img alt="" />
+    <form method="dialog"><button class="viewer-close" aria-label={t('Close', '关闭')}>✕</button></form>
+  </dialog>
+</Gallery>

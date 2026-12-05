@@ -1,0 +1,53 @@
+---
+import { embedUrl } from '../../scripts/data.mjs';
+import { base, issue, translator, tagLabel } from '../lib/site.mjs';
+interface Props { lang: 'en' | 'zh'; remix: any; artworkTitle: string }
+const { lang, remix: r, artworkTitle } = Astro.props;
+const t = translator(lang);
+const mode = {
+  'self-hosted': t('On-site image', '站内图片'),
+  embed: t(`Official ${r.platform} embed`, `${r.platform} 官方嵌入`),
+  'link-only': t('External link', '仅外链'),
+}[r.display as string];
+const embedHeight = ({ X: 560, Instagram: 620, Reddit: 520 } as Record<string, number>)[r.platform] ?? 520;
+const image = r.display === 'self-hosted' ? (r.sourceType === 'self-generated' ? `${base}${r.image}` : r.image) : null;
+---
+<article class="remix-card" id={`remix-${r.id}`} data-filter-item data-tags={r.tags.join(' ')} data-display={r.display}>
+  <div class="remix-meta">
+    <span class:list={['badge', r.example && 'badge-example']}>{r.example ? t('Example · not a real work', '示例 · 非真实作品') : t('Remix', '二创')}</span>
+    <span class="mode">{mode}</span>
+  </div>
+
+  {r.display === 'self-hosted' && (
+    <figure class="remix-media remix-image">
+      <img src={image} alt={t(`${r.title.en}, a remix of ${artworkTitle} by ${r.creator}`, `${r.title.zh}，${r.creator} 对《${artworkTitle}》的二创`)} loading="lazy" decoding="async" />
+    </figure>
+  )}
+  {r.display === 'embed' && (
+    <div class="remix-media remix-embed">
+      <span class="embed-loading" aria-hidden="true">{t(`Loading the ${r.platform} post…`, `正在载入 ${r.platform} 帖子…`)}</span>
+      <iframe title={t(`${r.platform} post: ${r.title.en}`, `${r.platform} 帖子：${r.title.zh}`)} src={embedUrl(r.url, r.platform)} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style={`height:${embedHeight}px`}></iframe>
+      <p class="embed-note">{t('Shown through the platform’s own embed. Not loading?', '通过平台官方嵌入展示。加载不出来？')} <a href={r.url}>{t('Open the post', '打开原帖')} ↗</a></p>
+    </div>
+  )}
+  {r.display === 'link-only' && (
+    <a class="remix-media remix-link" href={r.url}>
+      <span class="link-glyph" aria-hidden="true">↗</span>
+      <span class="link-kicker">{t(`Kept on ${r.platform}`, `作品保存在 ${r.platform}`)}</span>
+      <span class="link-cta">{t('View the work at its source', '前往原帖观看作品')}</span>
+      <span class="link-why">{t('We link rather than copy when we have no permission to show the image.', '未获展示许可时，我们只链接、不搬运。')}</span>
+    </a>
+  )}
+
+  <div class="remix-body">
+    <h3>{r.title[lang]}</h3>
+    <p class="byline">{r.creator} <span aria-hidden="true">·</span> {r.platform}</p>
+    <p class="commentary">{r.commentary[lang]}</p>
+    <ul class="tag-list" aria-label={t('Tags', '标签')}>{r.tags.map((tag: string) => <li>#{tagLabel(tag, lang)}</li>)}</ul>
+    <p class="rights">{r.rights}</p>
+    <p class="remix-links">
+      <a href={r.url}>{t('View source', '查看来源')} <span aria-hidden="true">↗</span></a>
+      <a class="quiet" href={issue('takedown')}>{t('Correction or removal', '更正或下架')}</a>
+    </p>
+  </div>
+</article>

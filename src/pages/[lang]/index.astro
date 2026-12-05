@@ -1,0 +1,68 @@
+---
+import Gallery from '../../layouts/Gallery.astro';
+import TagFilter from '../../components/TagFilter.astro';
+import { base, gallery, translator, tagLabel } from '../../lib/site.mjs';
+
+export function getStaticPaths() { return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }]; }
+const lang = Astro.params.lang as 'en' | 'zh';
+const t = translator(lang);
+const { rooms, remixes, tags } = await gallery();
+const lead = rooms[0];
+const heroSizes = '(max-width: 760px) 80vw, 40vw';
+const tileSizes = '(max-width: 640px) 86vw, (max-width: 1100px) 44vw, 360px';
+---
+<Gallery lang={lang} title={t('Classical Art Remixes — an open gallery', '名画二创美术馆 · 开放策展')} description={t('A bilingual gallery pairing public-domain masterpieces with the remixes they inspire.', '一座把公版名画与其二创并置陈列的双语美术馆。')} preload={{ src: lead.src, srcset: lead.srcset, sizes: heroSizes }}>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{t('An open collection', '开放策展')} <span aria-hidden="true">·</span> {t('Nine rooms', '九间展厅')}</p>
+      <h1>{t('The classics,', '经典名画，')}<em>{t('reimagined.', '重新想象。')}</em></h1>
+      <p class="lede">{t('Walk through nine public-domain masterpieces, each hung beside the remixes it has inspired — credited, linked, and removable on request. The collection is being assembled; example entries are clearly marked.', '走进九间展厅：每幅公版名画旁，陈列着它启发的二创作品——署名、附原帖链接，作者要求即下架。馆藏仍在筹备，示例条目均有明确标记。')}</p>
+      <div class="hero-actions">
+        <a class="button gold" href="#rooms">{t('Enter the rooms', '进入展厅')} <span aria-hidden="true">↓</span></a>
+        <a class="button ghost" href={`${base}${lang}/${lead.id}/`}>{t(`Begin with ${lead.title.en}`, `从《${lead.title.zh}》开始`)}</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>{t('Masterpieces', '幅名画')}</dt><dd>{rooms.length}</dd></div>
+        <div><dt>{t('Remixes', '件二创')}</dt><dd>{remixes.length}</dd></div>
+        <div><dt>{t('Languages', '种语言')}</dt><dd>2</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art spotlit">
+      <img class="ambient" src={lead.src} alt="" aria-hidden="true" decoding="async" />
+      <img class="painting" src={lead.src} srcset={lead.srcset} sizes={heroSizes} width={lead.width} height={lead.height} alt={t(`${lead.title.en} by ${lead.artist.en}`, `${lead.artist.zh}《${lead.title.zh}》`)} fetchpriority="high" decoding="async" />
+      <figcaption><span class="room-no">{t('Room', '展厅')} {lead.number}</span> {lead.title[lang]}</figcaption>
+    </figure>
+  </section>
+
+  <section id="rooms" class="rooms" data-filter-scope aria-labelledby="rooms-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{t('The collection', '馆藏')}</p>
+        <h2 id="rooms-title">{t('Nine rooms, one conversation', '九间展厅，一场对话')}</h2>
+      </div>
+      <TagFilter lang={lang} tags={tags} label={t('Filter rooms by remix tag', '按二创标签筛选展厅')} total={rooms.length} template={t('Rooms on view: {n}', '{n} 间展厅开放中')} />
+    </div>
+
+    <ol class="room-grid">
+      {rooms.map(room => (
+        <li class="room-tile" data-filter-item data-tags={room.tags.join(' ')}>
+          <a href={`${base}${lang}/${room.id}/`} aria-label={t(`Room ${room.number}: ${room.title.en}, ${room.remixes.length} remixes`, `展厅 ${room.number}：${room.title.zh}，${room.remixes.length} 件二创`)}>
+            <div class="wall spotlit">
+              <img src={room.src} srcset={room.srcset} sizes={tileSizes} width={room.width} height={room.height} alt="" loading={room.index < 3 ? 'eager' : 'lazy'} decoding="async" style={`view-transition-name: art-${room.id}`} />
+            </div>
+            <div class="plaque">
+              <span class="room-no">{room.number}</span>
+              <div>
+                <h3>{room.title[lang]}</h3>
+                <p>{room.artist[lang]}, {room.year}</p>
+              </div>
+              <span class="count">{room.remixes.length ? t(`${room.remixes.length} remix${room.remixes.length > 1 ? 'es' : ''}`, `${room.remixes.length} 件二创`) : t('Awaiting', '待展')}</span>
+            </div>
+            {room.tags.length > 0 && <p class="tile-tags" aria-hidden="true">{room.tags.map(tag => `#${tagLabel(tag, lang)}`).join('  ')}</p>}
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="empty-state" data-filter-empty hidden>{t('No room holds a remix with this tag yet.', '还没有展厅收录这个标签的二创。')}</p>
+  </section>
+</Gallery>

@@ -1,0 +1,13 @@
+---
+import { translator, tagLabel } from '../lib/site.mjs';
+interface Props { lang: 'en' | 'zh'; tags: string[]; label: string; total: number; template: string }
+const { lang, tags, label, total, template } = Astro.props;
+const t = translator(lang);
+---
+<div class="tag-filter">
+  <div class="chips" role="group" aria-label={label}>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">{t('All', '全部')}</button>
+    {tags.map(tag => <button type="button" class="chip" data-filter={tag} aria-pressed="false"><span aria-hidden="true">#</span>{tagLabel(tag, lang)}</button>)}
+  </div>
+  <p class="filter-status" aria-live="polite" data-filter-status data-template={template}>{template.replace('{n}', String(total))}</p>
+</div>
