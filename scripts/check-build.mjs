@@ -1,10 +1,21 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { loadData } from './data.mjs';
+import { imageSourceKey, loadData } from './data.mjs';
 
 const site = 'https://leeuwenhook.github.io';
 const base = '/awesome-classical-art-remixes/';
 const originBase = `${site}${base}`;
 const { artworks, remixes } = loadData();
+
+function hasLocalPreview(r) {
+  if (r.example) return false;
+  if (r.sourceType === 'collected' && r.image_source_url) {
+    const name = `${r.id}-${imageSourceKey(r.image_source_url)}.webp`;
+    return existsSync(`public/remix-images/full/${name}`) && existsSync(`public/remix-images/thumb/${name}`);
+  }
+  return r.sourceType === 'self-generated' && r.display === 'self-hosted' && Boolean(r.image);
+}
+
+const hasEligiblePreview = remixes.some(hasLocalPreview);
 
 function metaContent(html, attr, name) {
   const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]+)"`, 'i');
@@ -47,8 +58,11 @@ for (const lang of ['en', 'zh']) {
     if (!html.includes(`"${path}"`)) throw new Error(`Missing ${path} in ${lang} page`);
   }
   checkSocialMeta(homeFile, html, lang);
-  if (!html.includes('data-random-work') || !html.includes('id="random-work-urls"')) {
+  if (hasEligiblePreview && (!html.includes('data-random-work') || !html.includes('id="random-work-urls"'))) {
     throw new Error(`Missing random work button or URL list in ${homeFile}`);
+  }
+  if (!hasEligiblePreview && (html.includes('data-random-work') || html.includes('id="random-work-urls"'))) {
+    throw new Error(`Unexpected random work controls in ${homeFile} with no eligible previews`);
   }
 
   for (const a of artworks) {

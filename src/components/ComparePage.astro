@@ -10,7 +10,11 @@ const { lang, artwork: a, index, remix: r, path, hallHref = href(lang, `hall/${a
 const sizes = '(max-width: 760px) 92vw, 46vw';
 const original = await localImage(a.image);
 const remixSrc = await remixImage(r);
-const ogImage = remixSrc && !remixSrc.external ? remixSrc.src : `${base}${a.image}`;
+const useRemixImage = Boolean(remixSrc && !remixSrc.external);
+const ogImage = useRemixImage ? remixSrc.src : `${base}${a.image}`;
+const ogImageAlt = useRemixImage
+  ? r.title[lang]
+  : t(lang, `${a.title.en}, ${a.artist.en}`, `《${a.title.zh}》，${a.artist.zh}`);
 ---
 <Museum
   lang={lang}
@@ -20,7 +24,7 @@ const ogImage = remixSrc && !remixSrc.external ? remixSrc.src : `${base}${a.imag
   preload={{ srcset: original.srcset, sizes }}
   ogType="article"
   ogImage={ogImage}
-  ogImageAlt={t(lang, `${a.title.en} compared with ${r.title.en}`, `《${a.title.zh}》与《${r.title.zh}》对照`)}
+  ogImageAlt={ogImageAlt}
 >
   <nav class="crumbs" aria-label={t(lang, 'Breadcrumb', '导览路径')}>
     <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><a href={hallHref}>{roomName(lang, index)}</a><span aria-hidden="true">/</span>{!r.example && <><a href={href(lang, workPath(r))}>{t(lang, 'Work', '作品')}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(lang, 'Comparison', '对照')}</span>

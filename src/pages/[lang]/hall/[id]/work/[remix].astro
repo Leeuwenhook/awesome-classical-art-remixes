@@ -14,9 +14,13 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as 'en' | 'zh';
 const { artwork: a, index, remix: r } = Astro.props;
 const remixImg = await remixImage(r);
-const ogImage = remixImg && !remixImg.external ? remixImg.src : `${base}${a.image}`;
+const useRemixImage = Boolean(remixImg && !remixImg.external);
+const ogImage = useRemixImage ? remixImg.src : `${base}${a.image}`;
+const ogImageAlt = useRemixImage
+  ? r.title[lang]
+  : t(lang, `${a.title.en}, ${a.artist.en}`, `《${a.title.zh}》，${a.artist.zh}`);
 ---
-<Museum lang={lang} title={r.title[lang]} path={workPath(r)} ogType="article" ogImage={ogImage} ogImageAlt={r.title[lang]}
+<Museum lang={lang} title={r.title[lang]} path={workPath(r)} ogType="article" ogImage={ogImage} ogImageAlt={ogImageAlt}
   description={t(lang, `${r.title.en} by ${r.creator}, a remix of ${a.title.en}.`, `${r.creator} 的《${r.title.zh}》，二创自${a.artist.zh}《${a.title.zh}》。`)}>
   <nav class="crumbs" aria-label={t(lang, 'Breadcrumb', '导览路径')}>
     <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><a href={href(lang, `hall/${a.id}/`)}>{roomName(lang, index)}</a><span aria-hidden="true">/</span><span aria-current="page">{t(lang, 'Work', '作品')}</span>
