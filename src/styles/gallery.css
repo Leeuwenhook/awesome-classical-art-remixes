@@ -374,7 +374,6 @@ main { display: block; }
   .vitrine iframe { height: min(var(--embed-h, 520px), 440px); }
   .placard { padding: 24px 12px; min-height: 150px; }
   .placard-note { font-size: 12px; }
-  .facts { grid-template-columns: 1fr; }
   .work.is-comparing .work-stage { grid-template-columns: 1fr 1fr; gap: 8px; }
   .work.is-comparing .work-piece { padding: 6px; }
   .work.is-comparing .work-piece > figcaption { font-size: 10px; }
@@ -386,8 +385,9 @@ main { display: block; }
   .vacant-frame { width: 90px; }
   .footer-row { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 390px) {
+@media (max-width: 359px) {
   .masonry { column-count: 1; }
+  .facts { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .thumb { height: 130px; }
 }

@@ -7,7 +7,7 @@ const { remix: r, lang, srcdoc, detailHref = href(lang, workPath(r)) } = Astro.p
 const ai = r.tags.includes('ai-generated');
 ---
 <article class="tile" id={`remix-${r.id}`} data-tags={r.tags.join(' ')} data-display={r.display}>
-  <RemixMedia remix={r} lang={lang} srcdoc={srcdoc} link={detailHref} sizes="(max-width: 390px) 92vw, (max-width: 620px) 46vw, (max-width: 900px) 45vw, 380px" />
+  <RemixMedia remix={r} lang={lang} srcdoc={srcdoc} link={detailHref} sizes="(max-width: 359px) 92vw, (max-width: 620px) 46vw, (max-width: 900px) 45vw, 380px" />
   <div class="tile-body">
     <p class="tile-flags">
       {r.example && <span class="chip chip--example">{t(lang, 'Example · not a real work', '示例 · 非真实作品')}</span>}
