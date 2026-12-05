@@ -6,7 +6,8 @@ interface Props { lang: 'en' | 'zh'; title?: string; description?: string; path?
 const { lang, title, description, path = '', preload } = Astro.props;
 const zh = lang === 'zh';
 const museum = t(lang, 'Classical Art Remixes', '名画二创美术馆');
-const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — a museum of the classics, reimagined', '名画二创美术馆 · 经典名画，重新想象');
+const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — old masterpieces, new points of view', '名画二创美术馆 · 古典名作，新生视角');
+const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap';
 ---
 <!doctype html>
 <html lang={zh ? 'zh-Hans' : 'en'}>
@@ -14,59 +15,109 @@ const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remix
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pageTitle}</title>
-  <meta name="description" content={description ?? t(lang, 'A bilingual index of classical art and its remixes.', '古典名画与二创作品的双语索引。')} />
-  <meta name="theme-color" content="#f3eee3" />
+  <meta name="description" content={description ?? t(lang, 'A bilingual, community-curated gallery of remixes inspired by public-domain art.', '中英双语、由社区共同策展的线上画廊，收藏受公版名画启发的二创作品。')} />
+  <meta name="theme-color" content="#f7f5ef" />
   <link rel="alternate" hreflang="en" href={href('en', path)} />
   <link rel="alternate" hreflang="zh-Hans" href={href('zh', path)} />
   {preload && <link rel="preload" as="image" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" media="print" onload="this.media='all'" href={`https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;600&display=swap`} />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href={fonts} />
+  <noscript><link rel="stylesheet" href={fonts} /></noscript>
 </head>
 <body class={zh ? 'is-zh' : 'is-en'}>
   <a class="skip" href="#main">{t(lang, 'Skip to content', '跳到正文')}</a>
-  <div class="notice-strip"><p>{t(lang, 'Open every day · Free admission · Public-domain originals', '每日开放 · 免费入场 · 原作均属公有领域')}</p></div>
-  <header class="masthead">
-    <a class="mark" href={href(lang)}>
-      <span class="mark-seal" aria-hidden="true">名</span>
-      <span class="mark-text">
-        <span class="mark-name">{museum}</span>
-        <span class="mark-sub">{t(lang, '名画二创美术馆', 'Museum of Classical Art Remixes')}</span>
-      </span>
+  <div class="topline">
+    <div class="shell">
+      <span>{t(lang, 'Independent, open-source collection · Curated with care', '独立开源馆藏 · 用心策展')}</span>
+      <span class="topline-end">{t(lang, 'Public-domain originals · Free admission', '原作均属公有领域 · 免费入场')}</span>
+    </div>
+  </div>
+  <header class="shell nav">
+    <a class="brand" href={href(lang)}>
+      <span class="brandmark" aria-hidden="true">美</span>
+      <span class="brandname" lang="zh-Hans">名画二创美术馆<small lang="en">Awesome Classical Art Remixes</small></span>
     </a>
-    <nav class="lang" aria-label={t(lang, 'Language', '语言')}>
-      <a href={href('zh', path)} lang="zh-Hans" aria-current={zh ? 'page' : undefined}>中文</a>
-      <span aria-hidden="true">·</span>
-      <a href={href('en', path)} lang="en" aria-current={!zh ? 'page' : undefined}>EN</a>
+    <nav class="navlinks" aria-label={t(lang, 'Site', '站点')}>
+      <a href={`${href(lang)}#galleries`}>{t(lang, 'Explore galleries', '探索展厅')}</a>
+      <a href={`${repo}/issues/new?template=submit-remix.yml`}>{t(lang, 'Submit a remix', '推荐二创')}</a>
+      <a href={`${repo}#readme`}>{t(lang, 'About the project', '关于项目')}</a>
     </nav>
+    <div class="navright">
+      <nav class="lang" aria-label={t(lang, 'Language', '语言')}>
+        <a href={href('zh', path)} lang="zh-Hans" aria-current={zh ? 'page' : undefined}>中</a>
+        <span aria-hidden="true">/</span>
+        <a href={href('en', path)} lang="en" aria-current={!zh ? 'page' : undefined}>EN</a>
+      </nav>
+      <a class="github" href={repo}><span aria-hidden="true">☆ </span>{t(lang, 'Star on GitHub', 'GitHub 点星')}</a>
+    </div>
   </header>
 
-  <main id="main"><slot /></main>
+  <main id="main" class="shell"><slot /></main>
 
-  <footer class="colophon">
-    <div class="colophon-inner">
-      <section class="desk" aria-labelledby="desk-title">
-        <p class="eyebrow">{t(lang, 'Visitor services', '服务台')}</p>
-        <h2 id="desk-title">{t(lang, 'Help us hang the next work', '一起布置下一面墙')}</h2>
-        <div class="desk-cards">
-          <a class="desk-card" href={`${repo}/issues/new?template=submit-remix.yml`}>
-            <span class="desk-kicker">{t(lang, 'Submissions', '投稿')}</span>
-            <strong>{t(lang, 'Submit a remix', '推荐一件二创')}</strong>
-            <span>{t(lang, 'Credit the creator, link the original post, and we will review it for the collection.', '写明作者与原帖链接，我们会审核后收入馆藏。')}</span>
-            <span class="desk-go" aria-hidden="true">→</span>
-          </a>
-          <a class="desk-card" href={`${repo}/issues/new?template=takedown.yml`}>
-            <span class="desk-kicker">{t(lang, 'Rights & corrections', '更正与下架')}</span>
-            <strong>{t(lang, 'Request a correction or removal', '申请更正或下架')}</strong>
-            <span>{t(lang, 'Creators can ask for any entry to be corrected or taken down.', '创作者可随时要求更正或撤下任何条目。')}</span>
-            <span class="desk-go" aria-hidden="true">→</span>
-          </a>
-        </div>
-        <p class="desk-links"><a href={`${repo}/blob/main/TAKEDOWN.md`}>{t(lang, 'Removal policy', '下架政策')}</a><a href={`${repo}/blob/main/CONTRIBUTING.md`}>{t(lang, 'Contribution guide', '投稿指南')}</a><a href={repo}>GitHub ↗</a></p>
-      </section>
+  <section class="shell callout" aria-labelledby="desk-title">
+    <div>
+      <p class="eyebrow">{t(lang, 'Visitor services', '服务台')}</p>
+      <h2 id="desk-title">{t(lang, 'The archive is still taking shape.', '这座档案馆仍在持续构建中。')}</h2>
+      <p>{t(lang, 'Know a remix that belongs here? Credit the creator and link the original post. Creators can ask for any entry to be corrected or taken down.', '见过值得收藏的二创？写明作者与原帖链接即可推荐。创作者可随时要求更正或撤下任何条目。')}</p>
+    </div>
+    <div class="callout-actions">
+      <a class="btn btn--primary" href={`${repo}/issues/new?template=submit-remix.yml`}>{t(lang, 'Submit a remix', '推荐一件二创')}</a>
+      <a class="btn" href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Request a correction or removal', '申请更正或下架')}</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-row">
+        <span>名画二创美术馆 · Awesome Classical Art Remixes</span>
+        <p class="footer-links"><a href={`${repo}/blob/main/TAKEDOWN.md`}>{t(lang, 'Removal policy', '下架政策')}</a><a href={`${repo}/blob/main/CONTRIBUTING.md`}>{t(lang, 'Contribution guide', '投稿指南')}</a><a href={repo}>GitHub ↗</a></p>
+      </div>
       <p class="fine"><a href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, "Images belong to their creators. Contact us to request removal.", "图片版权归原作者，如需下架请联系。")}</a></p>
-      <p class="fine">{museum} · {t(lang, 'Site code and metadata MIT. Originals in the public domain; remixes remain the property of their creators.', '站点代码与元数据采用 MIT 许可；原作属公有领域，二创版权归原作者所有。')}</p>
+      <p class="fine">{t(lang, 'Site code and metadata MIT. Originals in the public domain; remixes remain the property of their creators.', '站点代码与元数据采用 MIT 许可；原作属公有领域，二创版权归原作者所有。')}</p>
     </div>
   </footer>
 </body>
 </html>
+<script>
+  // Official embeds: show the "load" button only when JavaScript can act on it, then swap the
+  // poster for the platform's iframe on request. Works for cards, detail pages and the lightbox.
+  const armEmbeds = (root: ParentNode) => root.querySelectorAll<HTMLElement>('.vitrine-load').forEach(el => { el.hidden = false; });
+  armEmbeds(document);
+  new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => { if (node instanceof Element) armEmbeds(node); })))
+    .observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', event => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.vitrine-load');
+    const box = button?.closest<HTMLElement>('.vitrine');
+    if (!button || !box) return;
+    const frame = document.createElement('iframe');
+    frame.title = box.dataset.embedTitle ?? '';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (box.dataset.embedSrcdoc) frame.srcdoc = box.dataset.embedSrcdoc;
+    else if (box.dataset.embedSrc) frame.src = box.dataset.embedSrc;
+    else return;
+    box.querySelector('.vitrine-poster')?.replaceWith(frame);
+    box.classList.add('is-loaded');
+    const note = box.querySelector<HTMLElement>('.vitrine-note');
+    if (note) note.hidden = false;
+    frame.focus();
+  });
+
+  // "Compare with the original" inside a work's details (page or lightbox): reveal the original in place.
+  // Without JavaScript the button stays a link to the full comparison page.
+  document.addEventListener('click', event => {
+    const button = (event.target as Element | null)?.closest<HTMLAnchorElement>('[data-compare-toggle]');
+    if (!button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const work = button.closest<HTMLElement>('.work');
+    const original = work?.querySelector<HTMLElement>('.work-original');
+    if (!work || !original) return;
+    event.preventDefault();
+    const open = original.hidden;
+    original.hidden = !open;
+    work.classList.toggle('is-comparing', open);
+    button.setAttribute('aria-expanded', String(open));
+    const label = button.querySelector<HTMLElement>('[data-label]');
+    if (label) label.textContent = (open ? button.dataset.hide : button.dataset.show) ?? '';
+    if (open) original.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+</script>

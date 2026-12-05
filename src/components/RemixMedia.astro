@@ -1,33 +1,43 @@
 ---
 import Frame from './Frame.astro';
 import { embedUrl } from '../../scripts/data.mjs';
-import { t, base, embedHeight, collectedImage } from '../lib/site.mjs';
+import { t, embedHeight, remixImage } from '../lib/site.mjs';
 
-interface Props { remix: any; lang: 'en' | 'zh'; srcdoc?: string; sizes?: string }
-const { remix: r, lang, srcdoc, sizes } = Astro.props;
+interface Props { remix: any; lang: 'en' | 'zh'; srcdoc?: string; sizes?: string; link?: string; eager?: boolean }
+const { remix: r, lang, srcdoc, sizes, link, eager = false } = Astro.props;
 const title = r.title[lang];
-const collected = collectedImage(r);
-const fallback = r.sourceType === 'collected' && !!r.image_source_url && !collected;
-const embed = r.display === 'embed' ? embedUrl(r.url, r.platform) : null;
+const img = await remixImage(r);
+// A collected image that failed to download falls back to the original-post placard, even for embeds.
+const fallback = r.sourceType === 'collected' && !!r.image_source_url && !img;
+const embed = !img && !fallback && r.display === 'embed' ? embedUrl(r.url, r.platform) : null;
+const linkOnly = !img && !embed;
 ---
-{collected && <a href={collected.src}><Frame src={collected.thumb} alt={title} variant="ebony" /></a>}
-{!collected && !fallback && r.display === 'self-hosted' && (
-  r.sourceType === 'self-generated'
-    ? <Frame image={r.image} alt={title} variant="ebony" sizes={sizes} />
-    : <Frame src={r.image} alt={title} variant="ebony" />
-)}
-{!collected && !fallback && r.display === 'embed' && (
-  <div class="vitrine" style={`--embed-h:${embedHeight(r.platform)}px`}>
+{img && (link
+  ? <a class="media-link" href={link} data-lightbox><Frame src={img.src} srcset={img.srcset} width={img.width} height={img.height} alt={title} sizes={sizes} eager={eager} /></a>
+  : <Frame src={img.src} srcset={img.srcset} width={img.width} height={img.height} alt={title} sizes={sizes} eager={eager} />)}
+{/* Official embeds load only when the visitor asks: Reddit and others often block the embed
+  // (network blocks, privacy settings, regions where the platform is unreachable), which would
+  // otherwise leave a large empty frame. Until then, and without JavaScript, a poster stands in. */}
+{embed && (
+  <div class="vitrine" data-embed-src={srcdoc ? undefined : embed} data-embed-srcdoc={srcdoc} data-embed-title={`${title} — ${r.platform}`} style={`--embed-h:${embedHeight(r.platform)}px`}>
     <p class="vitrine-cap"><span>{t(lang, 'Official embed', '官方嵌入')}</span><span>{r.platform}</span></p>
-    <iframe title={`${title} — ${r.platform}`} src={srcdoc ? undefined : embed} srcdoc={srcdoc} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="vitrine-poster">
+      <span class="placard-mark" aria-hidden="true">❦</span>
+      <span class="placard-kicker">{t(lang, `A post on ${r.platform}`, `${r.platform} 帖子`)}</span>
+      <span class="vitrine-title">{title}</span>
+      <span class="vitrine-actions">
+        <button type="button" class="btn btn--primary vitrine-load" hidden>{t(lang, `Load the ${r.platform} embed`, `加载 ${r.platform} 嵌入`)}</button>
+        <a class="textlink" href={r.url} rel="noopener">{t(lang, `View on ${r.platform}`, `在 ${r.platform} 查看`)} ↗</a>
+      </span>
+    </div>
+    <p class="vitrine-note" hidden>{t(lang, `Blank frame? ${r.platform} may have blocked the embed.`, `框内空白？可能是 ${r.platform} 拦截了嵌入。`)} <a href={r.url} rel="noopener">{t(lang, `View on ${r.platform}`, `在 ${r.platform} 查看`)} ↗</a></p>
   </div>
 )}
-{!collected && (fallback || r.display === 'link-only') && (
-  <a class="placard" href={r.url} rel="noopener">
+{linkOnly && (
+  <a class="placard" href={link ?? r.url} rel={link ? undefined : 'noopener'} data-lightbox={link ? '' : undefined}>
     <span class="placard-mark" aria-hidden="true">❦</span>
     <span class="placard-kicker">{t(lang, 'On view at the source', '作品陈列于原平台')}</span>
-    <span class="placard-title">{title}</span>
     <span class="placard-note">{t(lang, `This work is not reproduced here. Visit it on ${r.platform}.`, `本馆不转载此作品，请前往 ${r.platform} 观看。`)}</span>
-    <span class="placard-go">{t(lang, 'Visit the original post', '前往原帖')} ↗</span>
+    {!link && <span class="placard-go">{t(lang, 'Visit the original post', '前往原帖')} ↗</span>}
   </a>
 )}

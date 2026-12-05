@@ -11,4 +11,4 @@ const { artworks } = loadData();
 const index = artworks.findIndex(a => a.id === 'mona-lisa');
 ---
 <HallPage lang={lang} artwork={artworks[index]} index={index} works={specimenRemixes} next={{ a: artworks[index + 1], i: index + 1 }} path="specimen/"
-  srcdocs={{ 'specimen-embed': embedSrcdoc }} compareHref={() => href(lang, 'specimen/compare/')} />
+  srcdocs={{ 'specimen-embed': embedSrcdoc }} detailHref={() => href(lang, 'specimen/compare/')} />

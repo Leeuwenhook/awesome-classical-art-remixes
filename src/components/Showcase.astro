@@ -1,0 +1,104 @@
+---
+import { t, href, remixImage, workPath } from '../lib/site.mjs';
+
+interface Props { lang: 'en' | 'zh'; artworks: any[]; remixes: any[]; limit?: number }
+const { lang, artworks, remixes, limit = 12 } = Astro.props;
+// AI-generated remixes with an image on view, taken in turn from each room so the rotation spans the collection.
+const candidates = await Promise.all(remixes.filter(r => r.tags.includes('ai-generated') && !r.example).map(async r => ({ r, img: await remixImage(r) })));
+const byRoom = artworks.map(a => candidates.filter(c => c.r.artwork === a.id && c.img && !c.img.external));
+const slides = [];
+for (let round = 0; slides.length < limit && byRoom.some(list => list.length > round); round++) {
+  for (const list of byRoom) if (list[round] && slides.length < limit) slides.push(list[round]);
+}
+const title = (a: any) => a.title[lang];
+const room = Object.fromEntries(artworks.map(a => [a.id, a]));
+---
+{slides.length > 0 && (
+  <section class="showcase" aria-roledescription="carousel" aria-labelledby="showcase-title" data-interval="5200">
+    <p class="showcase-title" id="showcase-title">{t(lang, 'AI remixes on view', 'AI 二创轮展')}</p>
+    <div class="showcase-stage" aria-live="off">
+      {slides.map(({ r, img }, i) => (
+        <a class="slide" href={href(lang, workPath(r))} aria-roledescription="slide" aria-label={t(lang, `${i + 1} of ${slides.length}: ${r.title.en} by ${r.creator}`, `第 ${i + 1} 张，共 ${slides.length} 张：${r.creator}《${r.title.zh}》`)}
+          data-active={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : '-1'}>
+          <span class="slide-art"><img src={img.thumb} srcset={img.srcset} sizes="(max-width: 620px) 80vw, 420px" width={img.width} height={img.height} alt={r.title[lang]}
+            loading={i < 2 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} /></span>
+          <span class="slide-cap">
+            <span class="slide-name">{r.title[lang]}</span>
+            <span class="slide-by">{r.creator} · {r.platform}</span>
+            <span class="slide-after">{t(lang, `After ${title(room[r.artwork])}`, `二创自《${title(room[r.artwork])}》`)}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="showcase-controls">
+      <button type="button" class="icon-btn" data-step="-1" aria-label={t(lang, 'Previous remix', '上一张')}>←</button>
+      <button type="button" class="icon-btn showcase-toggle" aria-pressed="false" data-pause={t(lang, 'Pause rotation', '暂停轮播')} data-play={t(lang, 'Play rotation', '播放轮播')} aria-label={t(lang, 'Pause rotation', '暂停轮播')}><span aria-hidden="true" class="showcase-toggle-icon"></span></button>
+      <button type="button" class="icon-btn" data-step="1" aria-label={t(lang, 'Next remix', '下一张')}>→</button>
+      <span class="showcase-count"><span data-current>1</span> / {slides.length}</span>
+      <span class="showcase-progress" aria-hidden="true"><span></span></span>
+    </div>
+  </section>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('.showcase').forEach(box => {
+    const slides = [...box.querySelectorAll<HTMLAnchorElement>('.slide')];
+    const toggle = box.querySelector<HTMLButtonElement>('.showcase-toggle')!;
+    const counter = box.querySelector<HTMLElement>('[data-current]')!;
+    const interval = Number(box.dataset.interval) || 5000;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let at = 0;
+    let timer = 0;
+    let userPaused = reduced.matches; // reduced motion: start paused, the visitor can still press play
+    let pointerHold = false;
+    let focusHold = false;
+    const images = slides.map(slide => slide.querySelector('img'));
+    const ready = (i: number) => { const img = images[i]; return !!img && img.complete && img.naturalWidth > 0; };
+    // Move in the given direction to the nearest slide whose image has loaded, so the stage never
+    // fades to a pending or broken picture. If none is ready yet, stay on the current one.
+    const go = (to: number) => {
+      const dir = to < at ? -1 : 1;
+      let target = (to + slides.length) % slides.length;
+      for (let tries = 0; tries < slides.length && !ready(target); tries++) target = (target + dir + slides.length) % slides.length;
+      if (!ready(target)) return;
+      at = target;
+      slides.forEach((slide, i) => {
+        const on = i === at;
+        slide.toggleAttribute('data-active', on);
+        if (on) { slide.removeAttribute('aria-hidden'); slide.removeAttribute('tabindex'); }
+        else { slide.setAttribute('aria-hidden', 'true'); slide.tabIndex = -1; }
+      });
+      counter.textContent = String(at + 1);
+    };
+    // If the slide on show fails to load, hand the stage to the first image that does.
+    const broken = (i: number) => { const img = images[i]; return !!img && img.complete && img.naturalWidth === 0; };
+    images.forEach((img, i) => {
+      img?.addEventListener('error', () => { if (i === at) go(at + 1); });
+      img?.addEventListener('load', () => { if (broken(at)) go(i); });
+    });
+    if (broken(at)) go(at + 1);
+    // Load every slide image once the page itself has loaded; they are small thumbnails.
+    const warm = () => images.forEach(img => img?.setAttribute('loading', 'eager'));
+    if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
+    const sync = () => {
+      clearInterval(timer);
+      const running = !userPaused && !pointerHold && !focusHold && !document.hidden && slides.length > 1;
+      box.classList.toggle('is-running', running);
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.setAttribute('aria-label', (userPaused ? toggle.dataset.play : toggle.dataset.pause) ?? '');
+      box.style.setProperty('--interval', `${interval}ms`);
+      if (running) timer = window.setInterval(() => { go(at + 1); restartBar(); }, interval);
+    };
+    const restartBar = () => { const bar = box.querySelector<HTMLElement>('.showcase-progress span'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } };
+    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b => b.addEventListener('click', () => { go(at + Number(b.dataset.step)); restartBar(); sync(); }));
+    toggle.addEventListener('click', () => { userPaused = !userPaused; restartBar(); sync(); });
+    // Hovering or focusing the artwork itself holds it; the controls stay responsive.
+    const stage = box.querySelector<HTMLElement>('.showcase-stage')!;
+    stage.addEventListener('pointerenter', () => { pointerHold = true; sync(); });
+    stage.addEventListener('pointerleave', () => { pointerHold = false; restartBar(); sync(); });
+    stage.addEventListener('focusin', () => { focusHold = true; sync(); });
+    stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget as Node)) { focusHold = false; sync(); } });
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', () => { if (reduced.matches) userPaused = true; sync(); });
+    sync();
+  });
+</script>

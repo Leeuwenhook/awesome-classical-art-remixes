@@ -2,19 +2,18 @@
 import Museum from '../layouts/Museum.astro';
 import Frame from './Frame.astro';
 import RemixMedia from './RemixMedia.astro';
-import { t, href, roomName, tagLabel, localImage, collectedImage } from '../lib/site.mjs';
+import { t, href, roomName, tagLabel, localImage, remixImage, workPath } from '../lib/site.mjs';
 import { takedownUrl } from '../lib/issues.mjs';
 
 interface Props { lang: 'en' | 'zh'; artwork: any; index: number; remix: any; path: string; hallHref?: string; srcdoc?: string }
 const { lang, artwork: a, index, remix: r, path, hallHref = href(lang, `hall/${a.id}/`), srcdoc } = Astro.props;
 const sizes = '(max-width: 760px) 92vw, 46vw';
 const original = await localImage(a.image);
-const downloaded = collectedImage(r);
-const remixSrc = downloaded ?? (r.display === 'self-hosted' && !(r.sourceType === 'collected' && r.image_source_url) ? (r.sourceType === 'self-generated' ? (await localImage(r.image)) : { src: r.image }) : null);
+const remixSrc = await remixImage(r);
 ---
 <Museum lang={lang} title={t(lang, `Compare: ${r.title.en}`, `对照：${r.title.zh}`)} path={path} preload={{ srcset: original.srcset, sizes }}>
   <nav class="crumbs" aria-label={t(lang, 'Breadcrumb', '导览路径')}>
-    <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><a href={hallHref}>{roomName(lang, index)}</a><span aria-hidden="true">/</span><span aria-current="page">{t(lang, 'Comparison', '对照')}</span>
+    <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><a href={hallHref}>{roomName(lang, index)}</a><span aria-hidden="true">/</span>{!r.example && <><a href={href(lang, workPath(r))}>{t(lang, 'Work', '作品')}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(lang, 'Comparison', '对照')}</span>
   </nav>
   <header class="compare-head">
     <p class="eyebrow">{t(lang, 'Side by side', '并排对照')}</p>
@@ -34,7 +33,7 @@ const remixSrc = downloaded ?? (r.display === 'self-hosted' && !(r.sourceType ==
         <p class="panel-kicker" id="original-label">{t(lang, 'The original', '原作')}</p>
         <h2>{a.title[lang]}</h2>
         <p>{a.artist[lang]}, {a.year}</p>
-        <p class="panel-small">{a.collection[lang]} · <a class="text-link" href={a.source} rel="noopener">{t(lang, 'Source', '图源')} ↗</a></p>
+        <p class="panel-small">{a.collection[lang]} · <a class="textlink" href={a.source} rel="noopener">{t(lang, 'Source', '图源')} ↗</a></p>
       </div>
     </section>
     <div class="diptych-hinge" aria-hidden="true"><span>{t(lang, 'and', '与')}</span></div>
@@ -49,8 +48,8 @@ const remixSrc = downloaded ?? (r.display === 'self-hosted' && !(r.sourceType ==
     </section>
     {remixSrc && (
       <div class="swipe" hidden>
-        <div class="swipe-stage frame frame--gilt" style={`--ar: ${original.width} / ${original.height}`}>
-          <div class="frame-mat">
+        <div class="swipe-stage" style={`--ar: ${original.width} / ${original.height}`}>
+          <div>
             <div class="swipe-box" style="aspect-ratio: var(--ar)">
               <img src={original.src} srcset={original.srcset} sizes={sizes} alt={a.title[lang]} />
               <img class="swipe-top" src={remixSrc.src} srcset={remixSrc.srcset} sizes={sizes} alt={r.title[lang]} referrerpolicy="no-referrer" />
@@ -67,9 +66,9 @@ const remixSrc = downloaded ?? (r.display === 'self-hosted' && !(r.sourceType ==
     <h2 id="note-title">{t(lang, 'Curator’s note', '策展人手记')}</h2>
     <p>{r.commentary[lang]}</p>
     <p class="note-actions">
-      <a class="btn btn--ink" href={hallHref}>← {t(lang, `Back to ${roomName(lang, index)}`, `返回${roomName(lang, index)}`)}</a>
-      <a class="text-link" href={r.url} rel="noopener">{t(lang, 'Original post', '查看原帖')} ↗</a>
-      <a class="text-link text-link--quiet" href={takedownUrl(lang, a.id, r.id)}>{t(lang, 'Correction or removal', '更正或下架')}</a>
+      <a class="btn btn--primary" href={hallHref}>← {t(lang, `Back to ${roomName(lang, index)}`, `返回${roomName(lang, index)}`)}</a>
+      <a class="textlink" href={r.url} rel="noopener">{t(lang, 'Original post', '查看原帖')} ↗</a>
+      <a class="textlink textlink--quiet" href={takedownUrl(lang, a.id, r.id)}>{t(lang, 'Correction or removal', '更正或下架')}</a>
     </p>
     <p class="label-rights">{r.rights}</p>
   </section>
