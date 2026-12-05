@@ -11,7 +11,7 @@ const other = zh ? 'en' : 'zh';
 const switchLabel = zh ? 'Switch to English' : '切换到中文';
 const museum = t(lang, 'Classical Art Remixes', '名画二创美术馆');
 const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — old masterpieces, new points of view', '名画二创美术馆 · 古典名作，新生视角');
-const brandmark = monaLisa.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const brandmark = monaLisa.replace(/<title>.*?<\/title>\s*/s, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap';
 ---
 <!doctype html>
