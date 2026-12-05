@@ -1,0 +1,13 @@
+---
+// Dev-only design specimen: comparison view with a self-hosted stand-in remix.
+import ComparePage from '../../../components/ComparePage.astro';
+import { loadData } from '../../../../scripts/data.mjs';
+import { langs, href } from '../../../lib/site.mjs';
+import { specimenRemixes } from '../../../lib/specimen.mjs';
+
+export function getStaticPaths() { return import.meta.env.DEV ? langs.map(lang => ({ params: { lang } })) : []; }
+const lang = Astro.params.lang as 'en' | 'zh';
+const { artworks } = loadData();
+const index = artworks.findIndex(a => a.id === 'mona-lisa');
+---
+<ComparePage lang={lang} artwork={artworks[index]} index={index} remix={specimenRemixes[0]} path="specimen/compare/" hallHref={href(lang, 'specimen/')} />

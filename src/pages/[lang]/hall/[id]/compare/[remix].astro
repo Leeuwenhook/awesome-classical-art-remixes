@@ -1,0 +1,16 @@
+---
+import ComparePage from '../../../../../components/ComparePage.astro';
+import { loadData } from '../../../../../../scripts/data.mjs';
+import { langs } from '../../../../../lib/site.mjs';
+
+export function getStaticPaths() {
+  const { artworks, remixes } = loadData();
+  return langs.flatMap(lang => remixes.map(remix => {
+    const index = artworks.findIndex(a => a.id === remix.artwork);
+    return { params: { lang, id: remix.artwork, remix: remix.id }, props: { artwork: artworks[index], index, remix } };
+  }));
+}
+const lang = Astro.params.lang as 'en' | 'zh';
+const { artwork, index, remix } = Astro.props;
+---
+<ComparePage lang={lang} artwork={artwork} index={index} remix={remix} path={`hall/${artwork.id}/compare/${remix.id}/`} />

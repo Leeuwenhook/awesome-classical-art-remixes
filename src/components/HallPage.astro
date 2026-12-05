@@ -1,0 +1,71 @@
+---
+import Museum from '../layouts/Museum.astro';
+import Frame from './Frame.astro';
+import RemixCard from './RemixCard.astro';
+import TagFilter from './TagFilter.astro';
+import { t, href, repo, roomName, roman, localImage } from '../lib/site.mjs';
+
+interface Props { lang: 'en' | 'zh'; artwork: any; index: number; works: any[]; prev?: any; next?: any; path: string; srcdocs?: Record<string, string>; compareHref?: (id: string) => string }
+const { lang, artwork: a, index, works, prev, next, path, srcdocs = {}, compareHref } = Astro.props;
+const tags = [...new Set(works.flatMap(r => r.tags))].sort();
+const sizes = '(max-width: 900px) 92vw, 56vw';
+const hero = await localImage(a.image);
+---
+<Museum lang={lang} title={a.title[lang]} path={path} preload={{ srcset: hero.srcset, sizes }}
+  description={t(lang, `${a.title.en} by ${a.artist.en}, and the remixes it has inspired.`, `${a.artist.zh}《${a.title.zh}》及其二创作品。`)}>
+  <nav class="crumbs" aria-label={t(lang, 'Breadcrumb', '导览路径')}>
+    <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><span aria-current="page">{roomName(lang, index)}</span>
+  </nav>
+
+  <section class="room">
+    <div class="room-wall">
+      <span class="room-numeral" aria-hidden="true">{roman(index + 1)}</span>
+      <Frame image={a.image} alt={t(lang, `${a.title.en}, ${a.artist.en}`, `《${a.title.zh}》，${a.artist.zh}`)} eager sizes={sizes} class="frame--hero" />
+    </div>
+    <aside class="museum-label" aria-label={t(lang, 'Wall label', '展签')}>
+      <p class="museum-label-room">{roomName(lang, index)}</p>
+      <p class="museum-label-artist">{a.artist[lang]}</p>
+      <h1 class="museum-label-title">{a.title[lang]}</h1>
+      <p class="museum-label-year">{a.year}</p>
+      <dl class="museum-label-facts">
+        <div><dt>{t(lang, 'Collection', '收藏')}</dt><dd>{a.collection[lang]}</dd></div>
+        <div><dt>{t(lang, 'Rights', '版权')}</dt><dd>{a.rights}</dd></div>
+        <div><dt>{t(lang, 'Verified', '核验')}</dt><dd>{a.verified}</dd></div>
+      </dl>
+      <p><a class="text-link" href={a.source} rel="noopener">{t(lang, 'Image source & public-domain basis', '图源与公版依据')} ↗</a></p>
+      <p class="museum-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} in this room`, `本厅陈列 ${works.length} 件二创`) : t(lang, 'No remixes hung yet', '本厅暂无二创')}</p>
+      {works.length > 0 && <a class="btn btn--ink" href="#remixes">{t(lang, 'See the remixes', '观看二创')} ↓</a>}
+    </aside>
+  </section>
+
+  <section class="remixes" id="remixes" aria-labelledby="remixes-title">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">{t(lang, 'In conversation with the original', '与原作对话')}</p>
+        <h2 id="remixes-title">{t(lang, 'Remixes in this room', '本厅二创')}</h2>
+      </div>
+      {tags.length > 1 && <TagFilter lang={lang} tags={tags} target="remixes" total={works.length} legend={t(lang, 'Filter by tag', '按标签筛选')} unit={[t(lang, 'work', '件作品'), t(lang, 'works', '件作品')]} />}
+    </header>
+    {works.length ? (
+      <div class="remix-list" data-filter-group="remixes">
+        {works.map(r => <RemixCard remix={r} lang={lang} artworkId={a.id} srcdoc={srcdocs[r.id]} compareHref={compareHref?.(r.id)} />)}
+      </div>
+    ) : (
+      <div class="vacant">
+        <div class="vacant-frame" aria-hidden="true"></div>
+        <div>
+          <h3>{t(lang, 'This wall is waiting', '这面墙虚位以待')}</h3>
+          <p>{t(lang, 'Know a remix of this painting that deserves a place here? Tell us who made it and where it was posted.', '见过这幅画值得收藏的二创？告诉我们作者是谁、发布在哪里。')}</p>
+          <a class="btn btn--ink" href={`${repo}/issues/new?template=submit-remix.yml`}>{t(lang, 'Submit a remix', '推荐一件二创')}</a>
+        </div>
+      </div>
+    )}
+    <p class="filter-empty" data-filter-empty="remixes" hidden>{t(lang, 'No remixes in this room carry that tag.', '本厅没有带该标签的二创。')}</p>
+  </section>
+
+  <nav class="room-nav" aria-label={t(lang, 'Other rooms', '其他展厅')}>
+    {prev ? <a class="room-nav-prev" href={href(lang, `hall/${prev.a.id}/`)}><span>← {roomName(lang, prev.i)}</span><strong>{prev.a.title[lang]}</strong></a> : <span></span>}
+    <a class="room-nav-all" href={href(lang)}>{t(lang, 'All rooms', '全部展厅')}</a>
+    {next ? <a class="room-nav-next" href={href(lang, `hall/${next.a.id}/`)}><span>{roomName(lang, next.i)} →</span><strong>{next.a.title[lang]}</strong></a> : <span></span>}
+  </nav>
+</Museum>
