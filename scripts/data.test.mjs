@@ -7,6 +7,7 @@ test('unknown creation method remains valid without claiming AI or human authors
   assert.equal(remixSchema.safeParse(example).success, true);
   assert.equal(remixSchema.safeParse({ ...example, tags: ['unknown', 'ai-generated'] }).success, false);
   assert.equal(remixSchema.safeParse({ ...example, sourceType: 'self-generated' }).success, false);
+  assert.equal(remixSchema.safeParse({ ...example, sourceType: 'self-generated', tags: ['ai-generated'] }).success, false);
   assert.equal(remixSchema.safeParse({ ...example, url: 'not-a-url', display: 'embed' }).success, false);
 });
 test('human work requires permission and a displayed image', () => {

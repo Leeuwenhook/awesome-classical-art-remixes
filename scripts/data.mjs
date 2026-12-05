@@ -12,6 +12,7 @@ export const remixSchema = z.object({ id, artwork: id, title: bilingual, comment
   const issue = message => ctx.addIssue({ code: 'custom', message });
   if (entry.tags.includes('human-made') && (!entry.permission || entry.display !== 'self-hosted')) issue('Human-made entries require recorded public reuse permission and an image');
   if (entry.sourceType === 'self-generated' && !entry.tags.includes('ai-generated')) issue('Self-generated entries must be AI-generated');
+  if (entry.sourceType === 'self-generated' && entry.display !== 'self-hosted') issue('Self-generated entries require a local image');
   if (entry.display === 'self-hosted') {
     if (!entry.image) issue('An image is required');
     else if (entry.sourceType === 'self-generated' && (!/^art\/[a-z0-9-]+\.webp$/.test(entry.image) || !existsSync(`public/${entry.image}`))) issue('Self-generated images must be local WebP files in public/art');
