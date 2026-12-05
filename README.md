@@ -187,6 +187,20 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   The gallery extends The Great Wave beyond its original frame\. / 相册以向外扩展的方式续画《神奈川冲浪里》。
 - **Hundertwasser American Gothic Grant Wood / Hundertwasser American Gothic Grant Wood** — American Gothic / 美国哥特式 · Wittimo · unknown · [DeviantArt](<https://www.deviantart.com/wittimo/art/Hundertwasser-American-Gothic-Grant-Wood-1222249150>)<br>
   Wittimo's 2025 DeviantArt Hundertwasser\-styled American Gothic, no AI/non\-AI declaration, marked unknown\. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
+- **The Android’s Kiss / 仿生人的吻** — The Kiss / 吻 · Obskuro · ai-generated, science-fiction · [Reddit](<https://www.reddit.com/r/aiArt/comments/12ojh9y/the_androids_kiss/>)<br>
+  A golden android recasts the embrace as a meeting of flesh and machine\. / 金色仿生人拥抱恋人，让亲吻成为人与机器的相遇。
+- **The Kiss for Halloween / 万圣节的吻** — The Kiss / 吻 · shoota60 · ai-generated, fantasy · [Reddit](<https://www.reddit.com/r/aiArt/comments/17losij/halloween_version_of_the_kiss/>)<br>
+  Skeletons and autumn colors give the golden embrace a macabre setting\. / 骷髅与秋日色彩为金色的拥抱添上一丝幽暗。
+- **A Kiss Beyond Life / 超越生死的吻** — The Kiss / 吻 · balianone · ai-generated, fantasy · [Reddit](<https://www.reddit.com/r/aiArt/comments/17m4chv/digital_painting_inspired_by_gustav_klimts_the/>)<br>
+  A skeletal figure and a woman meet beneath a luminous golden disc\. / 骷髅与女子相吻，身后是一轮明亮的金色圆月。
+- **The Kiss, Reimagined / 《吻》的新想象** — The Kiss / 吻 · a5roseb · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1w9rhs9/the_kiss_reimagined/>)<br>
+  The familiar embrace unfolds amid a field of flowers and warm light\. / 熟悉的拥抱在花丛与暖光中重新展开。
+- **Into The Kiss / 走进《吻》** — The Kiss / 吻 · IamIfOnly · ai-generated · [Reddit](<https://www.reddit.com/r/generativeAI/comments/1wh0q0k/if_only_you_could_dive_into_a_masterpiece_part_2/>)<br>
+  A journey into the painting imagines its golden surface as a world to explore\. / 这段旅程走入画作，将金色画面想象为可以探索的世界。
+- **A DJ in the Style of The Kiss / 《吻》风格的 DJ** — The Kiss / 吻 · Sardanapalo · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vubi7x/painting_of_a_dj_playing_in_a_club_in_the_style/>)<br>
+  Golden pattern and color carry Klimt’s visual language into a club\. / 金色纹样与色彩将克林姆特的视觉语言带入夜店。
+- **A Giant Klimt Outpainting / 克林姆特画作的扩展** — The Kiss / 吻 · yamkaz · ai-generated, outpainting · [Reddit](<https://www.reddit.com/r/dalle2/comments/x323ru/giant_new_klimt_painting_outpainting/>)<br>
+  Outpainting spreads figures and ornaments across an expansive golden scene\. / 扩图让人物与装饰在一片广阔的金色场景中延伸。
 - **A Modern Reimagining Of American Gothic By Grant Wood / A Modern Reimagining Of American Gothic By Grant Wood** — American Gothic / 美国哥特式 · DarkmatterSuccubus · unknown · [DeviantArt](<https://www.deviantart.com/darkmattersuccubus/art/A-Modern-Reimagining-Of-American-Gothic-By-Grant-Wood-1381900357>)<br>
   DarkmatterSuccubus's 2026 DeviantArt modern reimagining of American Gothic, a portrait\-style work with no AI/non\-AI declaration, marked unknown\. / DarkmatterSuccubus 2026 年在 DeviantArt 发布的《美国哥特式》现代重构，肖像画风，未声明 AI 或非 AI，记为 unknown。
 - **Mona Lisa, Photograph, 1503 / Mona Lisa, Photograph, 1503** — Mona Lisa / 蒙娜丽莎 · piggledy · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/10xiour/mona_lisa_photograph_1503/>)<br>
