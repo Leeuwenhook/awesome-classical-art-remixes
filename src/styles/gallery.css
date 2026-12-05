@@ -69,8 +69,9 @@ p { margin: 0; }
 .topline .shell { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brandmark { width: 37px; height: 37px; border: 1px solid var(--green); display: grid; place-items: center; color: var(--green); font-family: 'Noto Serif SC', var(--serif); font-size: 19px; transition: background .2s, color .2s; }
-.brand:hover .brandmark { background: var(--green); color: #fff; }
+.brandmark { flex: none; width: 36px; height: 36px; padding: 2px; border: 1px solid var(--green); background: var(--white); transition: border-color .2s, box-shadow .2s; }
+.brandmark svg { display: block; width: 100%; height: 100%; }
+.brand:hover .brandmark { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-wash); }
 .brandname { font-family: 'Noto Serif SC', var(--serif); font-weight: 600; font-size: 17px; letter-spacing: .02em; line-height: 1.25; }
 .brandname:lang(en) { font-family: var(--serif); font-size: 18px; letter-spacing: 0; }
 .navlinks { display: flex; align-items: center; gap: 30px; font-size: 13px; color: var(--ink-soft); }

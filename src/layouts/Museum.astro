@@ -1,6 +1,8 @@
 ---
 import '../styles/gallery.css';
-import { t, href, repo } from '../lib/site.mjs';
+import { t, href, repo, base } from '../lib/site.mjs';
+// One source for the Mona Lisa mark: the favicon file, inlined in the header.
+import monaLisa from '../../public/favicon.svg?raw';
 
 interface Props { lang: 'en' | 'zh'; title?: string; description?: string; path?: string; preload?: { srcset: string; sizes: string } }
 const { lang, title, description, path = '', preload } = Astro.props;
@@ -9,6 +11,7 @@ const other = zh ? 'en' : 'zh';
 const switchLabel = zh ? 'Switch to English' : '切换到中文';
 const museum = t(lang, 'Classical Art Remixes', '名画二创美术馆');
 const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — old masterpieces, new points of view', '名画二创美术馆 · 古典名作，新生视角');
+const brandmark = monaLisa.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap';
 ---
 <!doctype html>
@@ -19,6 +22,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
   <title>{pageTitle}</title>
   <meta name="description" content={description ?? t(lang, 'A bilingual, community-curated gallery of remixes inspired by public-domain art.', '中英双语、由社区共同策展的线上画廊，收藏受公版名画启发的二创作品。')} />
   <meta name="theme-color" content="#f7f5ef" />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   <link rel="alternate" hreflang="en" href={href('en', path)} />
   <link rel="alternate" hreflang="zh-Hans" href={href('zh', path)} />
   {preload && <link rel="preload" as="image" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
@@ -37,7 +41,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
   </div>
   <header class="shell nav">
     <a class="brand" href={href(lang)}>
-      <span class="brandmark" aria-hidden="true">美</span>
+      <span class="brandmark" aria-hidden="true" set:html={brandmark} />
       <span class="brandname" lang={zh ? 'zh-Hans' : 'en'}>{t(lang, 'Awesome Classical Art Remixes', '名画二创美术馆')}</span>
     </a>
     <nav class="navlinks" aria-label={t(lang, 'Site', '站点')}>
