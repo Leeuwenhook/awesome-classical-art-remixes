@@ -36,7 +36,6 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
   document.querySelectorAll<HTMLElement>('.showcase').forEach(box => {
     const slides = [...box.querySelectorAll<HTMLAnchorElement>('.slide')];
     const interval = Number(box.dataset.interval) || 5000;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let at = 0;
     let timer = 0;
     let pointerHold = false;
@@ -68,10 +67,11 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     // Load every slide image once the page itself has loaded; they are small thumbnails.
     const warm = () => images.forEach(img => img?.setAttribute('loading', 'eager'));
     if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
-    // Rotate on its own; hovering or focusing the artwork holds it, and reduced motion keeps it still.
+    // Rotate on its own; hovering or focusing the artwork holds it. With reduced motion the stylesheet
+    // drops the transitions, so slides swap in place without movement and every remix still gets its turn.
     const sync = () => {
       clearInterval(timer);
-      const running = !reduced.matches && !pointerHold && !focusHold && !document.hidden && slides.length > 1;
+      const running = !pointerHold && !focusHold && !document.hidden && slides.length > 1;
       if (running) timer = window.setInterval(() => go(at + 1), interval);
     };
     const stage = box.querySelector<HTMLElement>('.showcase-stage')!;
@@ -80,7 +80,6 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     stage.addEventListener('focusin', () => { focusHold = true; sync(); });
     stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget as Node)) { focusHold = false; sync(); } });
     document.addEventListener('visibilitychange', sync);
-    reduced.addEventListener('change', sync);
     sync();
   });
 </script>
