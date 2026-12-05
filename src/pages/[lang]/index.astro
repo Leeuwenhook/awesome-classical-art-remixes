@@ -18,7 +18,7 @@ const realCount = remixes.filter(r => !r.example).length;
     <div class="hero-copy">
       <p class="eyebrow">{t(lang, 'Permanent collection · An open curation', '常设展 · 开放策展')}</p>
       <h1 class="hero-title">{t(lang, 'The classics,', '经典名画，')}<br /><em>{t(lang, 'reimagined.', '重新想象。')}</em></h1>
-      <p class="hero-lede">{t(lang, 'Nine public-domain masterpieces, each given a room of its own. Inside, the originals hang beside the remixes they have inspired — credited, linked, and open to correction.', '九幅公版名画，各占一间展厅。厅内，原作与它启发的二创并肩陈列——署名清楚、来源可查、随时可更正。')}</p>
+      <p class="hero-lede">{t(lang, 'Public-domain masterpieces, each given a room of its own. Inside, the originals hang beside the remixes they have inspired — credited, linked, and open to correction.', '公版名画各占一间展厅。厅内，原作与它启发的二创并肩陈列——署名清楚、来源可查、随时可更正。')}</p>
       <dl class="hero-facts">
         <div><dt>{t(lang, 'Rooms', '展厅')}</dt><dd>{artworks.length}</dd></div>
         <div><dt>{t(lang, 'Remixes', '二创')}</dt><dd>{realCount}</dd></div>
@@ -38,7 +38,7 @@ const realCount = remixes.filter(r => !r.example).length;
     <header class="section-head">
       <div>
         <p class="eyebrow">{t(lang, 'The galleries', '展厅')}</p>
-        <h2 id="halls-title">{t(lang, 'Nine rooms, nine conversations', '九间展厅，九场对话')}</h2>
+        <h2 id="halls-title">{t(lang, 'Rooms for conversation', '展厅里的对话')}</h2>
       </div>
       <TagFilter lang={lang} tags={tags} target="halls" counts={counts} total={rooms.length}
         legend={t(lang, 'Visit by theme', '按主题参观')} unit={[t(lang, 'room', '间展厅'), t(lang, 'rooms', '间展厅')]} />
