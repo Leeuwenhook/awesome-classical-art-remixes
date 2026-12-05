@@ -75,17 +75,21 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
     // Rotate on its own; hovering or focusing the artwork holds it. With reduced motion the stylesheet
     // drops the transitions, so slides swap in place without movement and every remix still gets its turn.
+    const stage = box.querySelector<HTMLElement>('.showcase-stage')!;
     const sync = () => {
       clearInterval(timer);
       const running = !pointerHold && !focusHold && !document.hidden && slides.length > 1;
       if (running) timer = window.setInterval(() => go(at + 1), interval);
+      // Only announce slide changes the visitor asked for; automatic rotation stays silent.
+      if (running) stage.setAttribute('aria-live', 'off');
     };
-    const stage = box.querySelector<HTMLElement>('.showcase-stage')!;
     stage.addEventListener('pointerenter', () => { pointerHold = true; sync(); });
     stage.addEventListener('pointerleave', () => { pointerHold = false; sync(); });
     // Keyboard focus holds the rotation; a mouse or touch press on the arrows does not, so the
     // carousel resumes once the pointer leaves instead of waiting for the button to blur.
     stage.addEventListener('focusin', event => { focusHold = (event.target as HTMLElement).matches(':focus-visible'); sync(); });
+    // Any key pressed inside the stage counts as keyboard use, even on an arrow already focused by a click.
+    stage.addEventListener('keydown', () => { focusHold = true; sync(); });
     stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget as Node)) { focusHold = false; sync(); } });
     // Previous / next arrows: step once, announce the new slide, and restart the rotation timer.
     box.querySelectorAll<HTMLButtonElement>('.showcase-nav').forEach(button => button.addEventListener('click', () => {
@@ -93,7 +97,6 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
       go(at + Number(button.dataset.step));
       sync();
     }));
-    stage.addEventListener('pointerleave', () => stage.setAttribute('aria-live', 'off'));
     document.addEventListener('visibilitychange', sync);
     sync();
   });
