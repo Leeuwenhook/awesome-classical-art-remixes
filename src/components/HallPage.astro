@@ -33,7 +33,7 @@ const hero = await localImage(a.image);
         <div><dt>{t(lang, 'Verified', '核验')}</dt><dd>{a.verified}</dd></div>
       </dl>
       <p><a class="text-link" href={a.source} rel="noopener">{t(lang, 'Image source & public-domain basis', '图源与公版依据')} ↗</a></p>
-      <p class="museum-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} in this room`, `本厅陈列 ${works.length} 件二创`) : t(lang, 'No remixes hung yet', '本厅暂无二创')}</p>
+      <p class="museum-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} in this room`, `本厅陈列 ${works.length} 件二创`) : t(lang, 'No remixes hung yet', '本厅暂无二创')}{works.some(r => r.example) && t(lang, ' (includes examples)', '（含示例）')}</p>
       {works.length > 0 && <a class="btn btn--ink" href="#remixes">{t(lang, 'See the remixes', '观看二创')} ↓</a>}
     </aside>
   </section>

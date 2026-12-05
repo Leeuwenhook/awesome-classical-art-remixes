@@ -52,7 +52,7 @@ const realCount = remixes.filter(r => !r.example).length;
               <p class="wall-label-room">{roomName(lang, i)}</p>
               <h3 class="wall-label-title">{a.title[lang]}</h3>
               <p class="wall-label-artist">{a.artist[lang]}<span aria-hidden="true">, </span>{a.year}</p>
-              <p class="wall-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} on view`, `${works.length} 件二创陈列中`) : t(lang, 'Awaiting its first remix', '虚位以待')}<span class="enter" aria-hidden="true">→</span></p>
+              <p class="wall-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} on view`, `${works.length} 件二创陈列中`) : t(lang, 'Awaiting its first remix', '虚位以待')}{works.some(r => r.example) && t(lang, ' (includes examples)', '（含示例）')}<span class="enter" aria-hidden="true">→</span></p>
             </div>
           </a>
         </li>
