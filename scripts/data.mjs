@@ -15,9 +15,9 @@ export const remixSchema = z.object({ id, artwork: id, title: bilingual, comment
   if (entry.sourceType === 'self-generated' && !entry.tags.includes('ai-generated')) issue('Self-generated entries must be AI-generated');
   if (entry.sourceType === 'self-generated' && entry.display !== 'self-hosted') issue('Self-generated entries require a local image');
   if (entry.display === 'self-hosted') {
-    if (!entry.image) issue('An image is required');
-    else if (entry.sourceType === 'self-generated' && (!/^art\/[a-z0-9-]+\.webp$/.test(entry.image) || !existsSync(`public/${entry.image}`))) issue('Self-generated images must be local WebP files in public/art');
-    else if (entry.sourceType === 'collected' && !z.string().url().refine(v => v.startsWith('https://')).safeParse(entry.image).success) issue('Collected images must use an HTTPS URL outside the repository');
+    if (!entry.image && !(entry.sourceType === 'collected' && entry.image_source_url)) issue('An image is required');
+    else if (entry.image && entry.sourceType === 'self-generated' && (!/^art\/[a-z0-9-]+\.webp$/.test(entry.image) || !existsSync(`public/${entry.image}`))) issue('Self-generated images must be local WebP files in public/art');
+    else if (entry.image && entry.sourceType === 'collected' && !z.string().url().refine(v => v.startsWith('https://')).safeParse(entry.image).success) issue('Collected images must use an HTTPS URL outside the repository');
   } else if (entry.image) issue('Image is only valid for self-hosted display');
   if (entry.display === 'embed' && !embedUrl(entry.url, entry.platform)) issue('Embed requires a supported X, Instagram, or Reddit post URL');
 });

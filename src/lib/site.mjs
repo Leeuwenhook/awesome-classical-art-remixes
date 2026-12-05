@@ -48,6 +48,6 @@ export async function localImage(path) {
 export const embedHeight = platform => ({ X: 560, Instagram: 680, Reddit: 520 }[platform] ?? 520);
 
 export function collectedImage(r) {
-  if (r.sourceType !== 'collected' || !r.image_source_url || !existsSync(`public/remix-images/${r.id}.webp`) || !existsSync(`public/remix-images/${r.id}-thumb.webp`)) return null;
-  return { src: `${base}remix-images/${r.id}.webp`, thumb: `${base}remix-images/${r.id}-thumb.webp` };
+  if (r.sourceType !== 'collected' || !r.image_source_url || !existsSync(`public/remix-images/full/${r.id}.webp`) || !existsSync(`public/remix-images/thumb/${r.id}.webp`)) return null;
+  return { src: `${base}remix-images/full/${r.id}.webp`, thumb: `${base}remix-images/thumb/${r.id}.webp` };
 }
