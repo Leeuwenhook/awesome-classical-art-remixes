@@ -14,6 +14,9 @@ const rooms = artworks.map((a, i) => ({ a, i, works: remixes.filter(r => r.artwo
 const tags = [...new Set(remixes.flatMap(r => r.tags))].sort();
 const counts = Object.fromEntries(tags.map(tag => [tag, rooms.filter(room => room.works.some(r => r.tags.includes(tag))).length]));
 const realCount = remixes.filter(r => !r.example).length;
+// Catalogue numbers for the index strip: NO. 01–09 for nine halls, NO. 01 for one.
+const pad = (n: number) => String(n).padStart(2, '0');
+const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)}` : `NO. ${pad(artworks.length)}`;
 ---
 <Museum lang={lang}>
   <section class="hero">
@@ -25,12 +28,15 @@ const realCount = remixes.filter(r => !r.example).length;
         <a class="btn btn--primary" href="#galleries">{t(lang, 'Enter the galleries', '进入展厅')}</a>
         <a class="textlink" href={repo}>{t(lang, 'View the open-source project', '查看开源项目')} ↗</a>
       </div>
-      <dl class="hero-facts">
-        <div><dt>{t(lang, 'Rooms', '展厅')}</dt><dd>{artworks.length}</dd></div>
-        <div><dt>{t(lang, 'Remixes', '二创')}</dt><dd>{realCount}</dd></div>
-      </dl>
     </div>
     <Showcase lang={lang} artworks={artworks} remixes={remixes} />
+    <div class="index-strip">
+      <p class="index-strip-text">
+        <span class="index-strip-no" aria-hidden="true">{indexRange}</span>
+        <span class="index-strip-sum">{t(lang, `${artworks.length} Halls · ${realCount} Curated Remixes`, `${artworks.length} 座展厅 · ${realCount} 件馆藏二创`)}</span>
+      </p>
+      <a class="index-strip-link" href="#galleries" aria-label={t(lang, 'Ongoing: go to the halls', '持续收录：前往展厅')}>{t(lang, 'Ongoing', '持续收录')} <span aria-hidden="true">↓</span></a>
+    </div>
   </section>
 
   <section class="halls" id="galleries" aria-labelledby="halls-label">
