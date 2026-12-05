@@ -19,6 +19,7 @@ test('human work requires permission and a displayed image', () => {
 });
 test('official embeds accept only supported post URLs', () => {
   assert.equal(embedUrl('https://x.com/artist/status/123', 'X'), 'https://platform.twitter.com/embed/Tweet.html?id=123');
+  assert.equal(embedUrl('https://x.com/i/web/status/123', 'X'), 'https://platform.twitter.com/embed/Tweet.html?id=123');
   assert.match(embedUrl('https://www.instagram.com/p/ABC/', 'Instagram'), /^https:\/\/www\.instagram\.com\/p\/ABC\/embed\//);
   assert.match(embedUrl('https://www.reddit.com/r/art/comments/abc/title/', 'Reddit'), /^https:\/\/www\.redditmedia\.com\/r\/art\/comments\/abc\//);
   assert.equal(embedUrl('https://evil.example/status/123', 'X'), null);

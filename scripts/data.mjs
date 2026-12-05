@@ -26,7 +26,7 @@ export function embedUrl(post, platform) {
   try { u = new URL(post); } catch { return null; }
   const host = u.hostname.toLowerCase().replace(/^www\./, '');
   if (platform === 'X' && ['x.com', 'twitter.com'].includes(host)) {
-    const match = u.pathname.match(/^\/\w+\/status\/(\d+)\/?$/);
+    const match = u.pathname.match(/^\/(?:\w+|i\/web)\/status\/(\d+)\/?$/);
     if (match) return `https://platform.twitter.com/embed/Tweet.html?id=${match[1]}`;
   }
   if (platform === 'Instagram' && host === 'instagram.com') {
