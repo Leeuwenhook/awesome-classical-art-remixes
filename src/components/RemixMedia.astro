@@ -1,25 +1,28 @@
 ---
 import Frame from './Frame.astro';
 import { embedUrl } from '../../scripts/data.mjs';
-import { t, base, embedHeight } from '../lib/site.mjs';
+import { t, base, embedHeight, collectedImage } from '../lib/site.mjs';
 
 interface Props { remix: any; lang: 'en' | 'zh'; srcdoc?: string; sizes?: string }
 const { remix: r, lang, srcdoc, sizes } = Astro.props;
 const title = r.title[lang];
+const collected = collectedImage(r);
+const fallback = r.sourceType === 'collected' && !!r.image_source_url && !collected;
 const embed = r.display === 'embed' ? embedUrl(r.url, r.platform) : null;
 ---
-{r.display === 'self-hosted' && (
+{collected && <a href={collected.src}><Frame src={collected.thumb} alt={title} variant="ebony" /></a>}
+{!collected && !fallback && r.display === 'self-hosted' && (
   r.sourceType === 'self-generated'
     ? <Frame image={r.image} alt={title} variant="ebony" sizes={sizes} />
     : <Frame src={r.image} alt={title} variant="ebony" />
 )}
-{r.display === 'embed' && (
+{!collected && !fallback && r.display === 'embed' && (
   <div class="vitrine" style={`--embed-h:${embedHeight(r.platform)}px`}>
     <p class="vitrine-cap"><span>{t(lang, 'Official embed', '官方嵌入')}</span><span>{r.platform}</span></p>
     <iframe title={`${title} — ${r.platform}`} src={srcdoc ? undefined : embed} srcdoc={srcdoc} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 )}
-{r.display === 'link-only' && (
+{!collected && (fallback || r.display === 'link-only') && (
   <a class="placard" href={r.url} rel="noopener">
     <span class="placard-mark" aria-hidden="true">❦</span>
     <span class="placard-kicker">{t(lang, 'On view at the source', '作品陈列于原平台')}</span>

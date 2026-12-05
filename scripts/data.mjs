@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parse } from 'yaml';
 import { z } from 'zod';
@@ -8,15 +9,16 @@ const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const url = z.string().url().regex(/^https?:\/\//i);
 const date = z.string().date();
 const artworkSchema = z.object({ id, title: bilingual, artist: bilingual, year: text, collection: bilingual, image: z.string().regex(/^art\/[a-z0-9-]+\.webp$/), source: url, rights: text, verified: date }).strict();
-export const remixSchema = z.object({ id, artwork: id, title: bilingual, commentary: bilingual, creator: text, creatorProfile: url.optional(), postedAt: z.union([date, z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]).optional(), url, platform: text, sourceType: z.enum(['collected', 'self-generated']), tags: z.array(id).min(1).refine(tags => ['ai-generated', 'human-made', 'unknown'].filter(kind => tags.includes(kind)).length === 1, 'Choose exactly one of ai-generated, human-made or unknown'), display: z.enum(['self-hosted', 'embed', 'link-only']), image: z.string().optional(), permission: z.object({ evidence: url, date }).strict().optional(), rights: text, verified: date, example: z.boolean().default(false) }).strict().superRefine((entry, ctx) => {
+export const remixSchema = z.object({ id, artwork: id, title: bilingual, commentary: bilingual, creator: text, creatorProfile: url.optional(), postedAt: z.union([date, z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]).optional(), url, platform: text, sourceType: z.enum(['collected', 'self-generated']), tags: z.array(id).min(1).refine(tags => ['ai-generated', 'human-made', 'unknown'].filter(kind => tags.includes(kind)).length === 1, 'Choose exactly one of ai-generated, human-made or unknown'), display: z.enum(['self-hosted', 'embed', 'link-only']), image_source_url: url.refine(v => v.startsWith('https://'), 'Image source must use HTTPS').optional(), image: z.string().optional(), permission: z.object({ evidence: url, date }).strict().optional(), rights: text, verified: date, example: z.boolean().default(false) }).strict().superRefine((entry, ctx) => {
   const issue = message => ctx.addIssue({ code: 'custom', message });
+  if (entry.image_source_url && entry.sourceType !== 'collected') issue('Image sources are only valid for collected entries');
   if (entry.tags.includes('human-made') && (!entry.permission || entry.display !== 'self-hosted')) issue('Human-made entries require recorded public reuse permission and an image');
   if (entry.sourceType === 'self-generated' && !entry.tags.includes('ai-generated')) issue('Self-generated entries must be AI-generated');
   if (entry.sourceType === 'self-generated' && entry.display !== 'self-hosted') issue('Self-generated entries require a local image');
   if (entry.display === 'self-hosted') {
-    if (!entry.image) issue('An image is required');
-    else if (entry.sourceType === 'self-generated' && (!/^art\/[a-z0-9-]+\.webp$/.test(entry.image) || !existsSync(`public/${entry.image}`))) issue('Self-generated images must be local WebP files in public/art');
-    else if (entry.sourceType === 'collected' && !z.string().url().refine(v => v.startsWith('https://')).safeParse(entry.image).success) issue('Collected images must use an HTTPS URL outside the repository');
+    if (!entry.image && !(entry.sourceType === 'collected' && entry.image_source_url)) issue('An image is required');
+    else if (entry.image && entry.sourceType === 'self-generated' && (!/^art\/[a-z0-9-]+\.webp$/.test(entry.image) || !existsSync(`public/${entry.image}`))) issue('Self-generated images must be local WebP files in public/art');
+    else if (entry.image && entry.sourceType === 'collected' && !z.string().url().refine(v => v.startsWith('https://')).safeParse(entry.image).success) issue('Collected images must use an HTTPS URL outside the repository');
   } else if (entry.image) issue('Image is only valid for self-hosted display');
   if (entry.display === 'embed' && !embedUrl(entry.url, entry.platform)) issue('Embed requires a supported X, Instagram, or Reddit post URL');
 });
@@ -55,3 +57,5 @@ export function loadData() {
   for (const remix of remixes) if (!artworks.some(a => a.id === remix.artwork)) throw new Error(`Unknown artwork: ${remix.artwork}`);
   return { artworks, remixes };
 }
+
+export const imageSourceKey = url => createHash('sha256').update(url).digest('hex');

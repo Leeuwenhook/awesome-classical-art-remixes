@@ -4,7 +4,7 @@
   "description": "Bilingual gallery of classical art and remixes",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-build.mjs",
+    "build": "node scripts/prepare-remix-images.mjs && astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
     "readme": "node scripts/readme.mjs",
     "check": "node scripts/validate.mjs && node scripts/readme.mjs --check && node --test scripts/data.test.mjs"

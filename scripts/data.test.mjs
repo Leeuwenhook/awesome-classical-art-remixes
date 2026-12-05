@@ -15,6 +15,7 @@ test('human work requires permission and a displayed image', () => {
   assert.equal(remixSchema.safeParse(human).success, false);
   const permitted = { ...human, display: 'self-hosted', image: 'https://example.org/image.webp', permission: { evidence: 'https://example.org/permission', date: '2026-12-05' } };
   assert.equal(remixSchema.safeParse(permitted).success, true);
+  assert.equal(remixSchema.safeParse({ ...permitted, image: undefined, image_source_url: 'https://example.org/image.jpg' }).success, true);
   assert.equal(remixSchema.safeParse({ ...permitted, permission: undefined }).success, false);
 });
 test('official embeds accept only supported post URLs', () => {
@@ -23,4 +24,9 @@ test('official embeds accept only supported post URLs', () => {
   assert.match(embedUrl('https://www.instagram.com/p/ABC/', 'Instagram'), /^https:\/\/www\.instagram\.com\/p\/ABC\/embed\//);
   assert.match(embedUrl('https://www.reddit.com/r/art/comments/abc/title/', 'Reddit'), /^https:\/\/www\.redditmedia\.com\/r\/art\/comments\/abc\//);
   assert.equal(embedUrl('https://evil.example/status/123', 'X'), null);
+});
+
+test('collected image sources require HTTPS and collected authorship', () => {
+  assert.equal(remixSchema.safeParse({ ...example, image_source_url: 'https://example.org/image.jpg' }).success, true);
+  assert.equal(remixSchema.safeParse({ ...example, image_source_url: 'http://example.org/image.jpg' }).success, false);
 });
