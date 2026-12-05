@@ -1,0 +1,23 @@
+---
+import Museum from '../../../../../layouts/Museum.astro';
+import WorkDetail from '../../../../../components/WorkDetail.astro';
+import { loadData } from '../../../../../../scripts/data.mjs';
+import { langs, t, href, roomName, workPath } from '../../../../../lib/site.mjs';
+
+export function getStaticPaths() {
+  const { artworks, remixes } = loadData();
+  return langs.flatMap(lang => remixes.map(remix => {
+    const index = artworks.findIndex(a => a.id === remix.artwork);
+    return { params: { lang, id: remix.artwork, remix: remix.id }, props: { artwork: artworks[index], index, remix } };
+  }));
+}
+const lang = Astro.params.lang as 'en' | 'zh';
+const { artwork: a, index, remix: r } = Astro.props;
+---
+<Museum lang={lang} title={r.title[lang]} path={workPath(r)}
+  description={t(lang, `${r.title.en} by ${r.creator}, a remix of ${a.title.en}.`, `${r.creator} 的《${r.title.zh}》，二创自${a.artist.zh}《${a.title.zh}》。`)}>
+  <nav class="crumbs" aria-label={t(lang, 'Breadcrumb', '导览路径')}>
+    <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><a href={href(lang, `hall/${a.id}/`)}>{roomName(lang, index)}</a><span aria-hidden="true">/</span><span aria-current="page">{t(lang, 'Work', '作品')}</span>
+  </nav>
+  <WorkDetail lang={lang} artwork={a} index={index} remix={r} />
+</Museum>

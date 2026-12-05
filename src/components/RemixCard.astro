@@ -1,30 +1,23 @@
 ---
 import RemixMedia from './RemixMedia.astro';
-import { t, href, tagLabel, collectedImage } from '../lib/site.mjs';
-import { takedownUrl } from '../lib/issues.mjs';
+import { t, href, kindLabel, workPath } from '../lib/site.mjs';
 
-interface Props { remix: any; lang: 'en' | 'zh'; artworkId: string; srcdoc?: string; compareHref?: string }
-const { remix: r, lang, artworkId, srcdoc, compareHref } = Astro.props;
-const kind = r.tags.includes('human-made') ? t(lang, 'Human-made', '人工创作') : r.tags.includes('ai-generated') ? t(lang, 'AI-generated', 'AI 生成') : t(lang, 'Unknown', '创作方式未知');
-const display = collectedImage(r) ? t(lang, 'Image on view', '站内陈列') : r.sourceType === 'collected' && r.image_source_url ? t(lang, 'Link only', '仅外链') : { 'self-hosted': t(lang, 'Image on view', '站内陈列'), embed: t(lang, 'Official embed', '官方嵌入'), 'link-only': t(lang, 'Link only', '仅外链') }[r.display];
+interface Props { remix: any; lang: 'en' | 'zh'; srcdoc?: string; detailHref?: string }
+const { remix: r, lang, srcdoc, detailHref = href(lang, workPath(r)) } = Astro.props;
+const ai = r.tags.includes('ai-generated');
 ---
-<article class="remix" id={`remix-${r.id}`} data-tags={r.tags.join(' ')} data-display={r.display}>
-  <div class="remix-media"><RemixMedia remix={r} lang={lang} srcdoc={srcdoc} sizes="(max-width: 700px) 90vw, 40vw" /></div>
-  <div class="label">
-    <p class="label-flags">
-      {r.example && <span class="flag flag--example">{t(lang, 'Example · not a real work', '示例 · 非真实作品')}</span>}
-      <span class="flag">{kind}</span>
-      <span class="flag flag--quiet">{display}</span>
+<article class="tile" id={`remix-${r.id}`} data-tags={r.tags.join(' ')} data-display={r.display}>
+  <RemixMedia remix={r} lang={lang} srcdoc={srcdoc} link={detailHref} sizes="(max-width: 390px) 92vw, (max-width: 620px) 46vw, (max-width: 900px) 45vw, 380px" />
+  <div class="tile-body">
+    <p class="tile-flags">
+      {r.example && <span class="chip chip--example">{t(lang, 'Example · not a real work', '示例 · 非真实作品')}</span>}
+      <span class:list={['chip', { 'chip--ai': ai }]}>{kindLabel(lang, r)}</span>
     </p>
-    <h3 class="label-title">{r.title[lang]}</h3>
-    <p class="label-meta">{r.creatorProfile ? <a href={r.creatorProfile} rel="noopener">{r.creator}</a> : r.creator}<span aria-hidden="true"> · </span>{r.platform}{r.postedAt && ` · ${r.postedAt}`}</p>
-    <p class="label-text">{r.commentary[lang]}</p>
-    <ul class="tag-list" aria-label={t(lang, 'Tags', '标签')}>{r.tags.map(tag => <li>{tagLabel(lang, tag)}</li>)}</ul>
-    <p class="label-actions">
-      <a class="btn btn--ink" href={compareHref ?? href(lang, `hall/${artworkId}/compare/${r.id}/`)}>{t(lang, 'Compare side by side', '与原作并排对照')}</a>
-      <a class="btn btn--ink" href={r.url} rel="noopener">{t(lang, 'View original post', '查看原帖')} ↗</a>
-      <a class="text-link text-link--quiet" href={takedownUrl(lang, artworkId, r.id)}>{t(lang, 'Correction or removal', '更正或下架')}</a>
+    <h3 class="tile-title"><a href={detailHref} data-lightbox>{r.title[lang]}</a></h3>
+    <p class="tile-meta">{r.creatorProfile ? <a href={r.creatorProfile} rel="noopener">{r.creator}</a> : r.creator}<span aria-hidden="true"> · </span>{r.platform}{r.postedAt && <><span aria-hidden="true"> · </span>{r.postedAt}</>}</p>
+    <p class="tile-source">
+      <a href={r.url} rel="noopener">{t(lang, 'Original post', '原帖')} ↗</a>
+      {r.license ? <a class="tile-license" href={r.license.url} rel="license noopener">{r.license.name}</a> : <span>{t(lang, '© the creator', '© 原作者')}</span>}
     </p>
-    <p class="label-rights">{r.license && <><a href={r.license.url} rel="license noopener">{r.license.name}</a><span> · </span></>}{r.rights}</p>
   </div>
 </article>

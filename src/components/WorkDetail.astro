@@ -1,0 +1,51 @@
+---
+import Frame from './Frame.astro';
+import RemixMedia from './RemixMedia.astro';
+import { t, href, repo, roomName, tagLabel, kindLabel, comparePath } from '../lib/site.mjs';
+import { takedownUrl } from '../lib/issues.mjs';
+
+interface Props { lang: 'en' | 'zh'; artwork: any; index: number; remix: any; srcdoc?: string; compareHref?: string; hallHref?: string }
+const { lang, artwork: a, index, remix: r, srcdoc, compareHref = href(lang, comparePath(r)), hallHref = href(lang, `hall/${a.id}/`) } = Astro.props;
+const sizes = '(max-width: 860px) 92vw, 640px';
+const show = t(lang, 'Compare with the original', '与原作对比');
+const hide = t(lang, 'Hide the original', '收起原作');
+---
+<article class="work" data-work={r.id}>
+  <div class="work-stage">
+    <figure class="work-piece work-remix">
+      <RemixMedia remix={r} lang={lang} srcdoc={srcdoc} sizes={sizes} eager />
+      <figcaption>{t(lang, 'The remix', '二创')}</figcaption>
+    </figure>
+    <figure class="work-piece work-original" id={`original-${r.id}`} hidden>
+      <Frame image={a.image} alt={a.title[lang]} sizes="(max-width: 860px) 92vw, 480px" />
+      <figcaption>{t(lang, 'The original', '原作')} · {a.title[lang]}, {a.artist[lang]}, {a.year} · <a href={a.source} rel="noopener">{t(lang, 'Source', '图源')} ↗</a></figcaption>
+    </figure>
+  </div>
+  <div class="work-info">
+    <p class="eyebrow"><a href={hallHref}>{roomName(lang, index)} · {a.title[lang]}</a></p>
+    <h1 class="work-title">{r.title[lang]}</h1>
+    <p class="work-meta">{r.creatorProfile ? <a href={r.creatorProfile} rel="noopener">{r.creator}</a> : r.creator}<span aria-hidden="true"> · </span>{r.platform}{r.postedAt && <><span aria-hidden="true"> · </span>{r.postedAt}</>}</p>
+    <p class="tile-flags">
+      {r.example && <span class="chip chip--example">{t(lang, 'Example · not a real work', '示例 · 非真实作品')}</span>}
+      <span class:list={['chip', { 'chip--ai': r.tags.includes('ai-generated') }]}>{kindLabel(lang, r)}</span>
+      {r.tags.filter(tag => !['ai-generated', 'human-made', 'unknown'].includes(tag)).map(tag => <span class="chip">{tagLabel(lang, tag)}</span>)}
+    </p>
+    <p class="work-note">{r.commentary[lang]}</p>
+    <div class="work-actions">
+      <a class="btn btn--primary" href={compareHref} data-compare-toggle aria-controls={`original-${r.id}`} aria-expanded="false" data-show={show} data-hide={hide}><span data-label>{show}</span></a>
+      <a class="btn" href={r.url} rel="noopener">{t(lang, 'View original post', '查看原帖')} ↗</a>
+    </div>
+    <p class="work-compare-more"><a class="textlink" href={compareHref}>{t(lang, 'Full comparison with overlay', '完整对照（含叠映）')} →</a></p>
+    <dl class="facts">
+      <div class="fact"><dt>{t(lang, 'Creator', '作者')}</dt><dd>{r.creator}</dd></div>
+      <div class="fact"><dt>{t(lang, 'Platform', '平台')}</dt><dd>{r.platform}</dd></div>
+      <div class="fact"><dt>{t(lang, 'Licence', '许可')}</dt><dd>{r.license ? <a href={r.license.url} rel="license noopener">{r.license.name}</a> : t(lang, 'All rights reserved by the creator', '版权归作者所有')}</dd></div>
+      <div class="fact"><dt>{t(lang, 'Reuse rights on record', '转载授权记录')}</dt><dd>{r.rights}</dd></div>
+      <div class="fact"><dt>{t(lang, 'Verified', '核验')}</dt><dd>{r.verified}</dd></div>
+    </dl>
+    <p class="work-fine">
+      <a href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Images belong to their creators. Contact us to request removal.', '图片版权归原作者，如需下架请联系。')}</a>
+      <a href={takedownUrl(lang, a.id, r.id)}>{t(lang, 'Correction or removal', '更正或下架')}</a>
+    </p>
+  </div>
+</article>

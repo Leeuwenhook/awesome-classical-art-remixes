@@ -52,5 +52,26 @@ export function collectedImage(r) {
   if (r.sourceType !== 'collected' || !r.image_source_url) return null;
   const name = `${r.id}-${imageSourceKey(r.image_source_url)}.webp`;
   if (!existsSync(`public/remix-images/full/${name}`) || !existsSync(`public/remix-images/thumb/${name}`)) return null;
-  return { src: `${base}remix-images/full/${name}`, thumb: `${base}remix-images/thumb/${name}` };
+  return { src: `${base}remix-images/full/${name}`, thumb: `${base}remix-images/thumb/${name}`, file: name };
 }
+
+/**
+ * Display image for a remix, with intrinsic size when it is known at build time:
+ * downloaded collected images, local self-generated images, or a direct image URL (size unknown).
+ * Returns null when the remix is shown as an embed or a link-only placard.
+ */
+export async function remixImage(r) {
+  const collected = collectedImage(r);
+  if (collected) {
+    const [full, thumb] = await Promise.all([imageSize(`remix-images/full/${collected.file}`), imageSize(`remix-images/thumb/${collected.file}`)]);
+    const srcset = thumb.width < full.width ? `${collected.thumb} ${thumb.width}w, ${collected.src} ${full.width}w` : undefined;
+    return { src: collected.src, thumb: collected.thumb, srcset, width: full.width, height: full.height };
+  }
+  if (r.display !== 'self-hosted' || (r.sourceType === 'collected' && r.image_source_url)) return null;
+  if (r.sourceType === 'self-generated') { const img = await localImage(r.image); return { ...img, thumb: img.src }; }
+  return { src: r.image, thumb: r.image, external: true };
+}
+
+export const workPath = r => `hall/${r.artwork}/work/${r.id}/`;
+export const comparePath = r => `hall/${r.artwork}/compare/${r.id}/`;
+export const kindLabel = (lang, r) => r.tags.includes('human-made') ? t(lang, 'Human-made', '人工创作') : r.tags.includes('ai-generated') ? t(lang, 'AI-generated', 'AI 生成') : t(lang, 'Unknown', '创作方式未知');
