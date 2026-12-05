@@ -391,3 +391,17 @@ main { display: block; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .thumb { height: 130px; }
 }
+
+/* Official embeds start as a poster; the platform's iframe loads on request. */
+.vitrine-poster { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 28px 20px 24px; min-height: 220px; background: linear-gradient(180deg, var(--wash), #e9e6da); }
+.vitrine-title { font: 600 18px/1.3 var(--serif); max-width: 28ch; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vitrine-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin-top: 6px; }
+.vitrine-actions .btn { min-height: 36px; padding: 7px 14px; font-size: 12px; }
+.vitrine-actions .textlink { font-size: 12px; }
+.vitrine-note { padding: 7px 12px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); background: var(--wash); }
+.vitrine-note a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.work-piece .vitrine-poster { min-height: 320px; }
+@media (max-width: 620px) {
+  .vitrine-poster { padding: 20px 10px; min-height: 180px; }
+  .vitrine-title { font-size: 15px; }
+}

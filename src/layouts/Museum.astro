@@ -80,6 +80,29 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
 </body>
 </html>
 <script>
+  // Official embeds: show the "load" button only when JavaScript can act on it, then swap the
+  // poster for the platform's iframe on request. Works for cards, detail pages and the lightbox.
+  const armEmbeds = (root: ParentNode) => root.querySelectorAll<HTMLElement>('.vitrine-load').forEach(el => { el.hidden = false; });
+  armEmbeds(document);
+  new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => { if (node instanceof Element) armEmbeds(node); })))
+    .observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', event => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.vitrine-load');
+    const box = button?.closest<HTMLElement>('.vitrine');
+    if (!button || !box) return;
+    const frame = document.createElement('iframe');
+    frame.title = box.dataset.embedTitle ?? '';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (box.dataset.embedSrcdoc) frame.srcdoc = box.dataset.embedSrcdoc;
+    else if (box.dataset.embedSrc) frame.src = box.dataset.embedSrc;
+    else return;
+    box.querySelector('.vitrine-poster')?.replaceWith(frame);
+    box.classList.add('is-loaded');
+    const note = box.querySelector<HTMLElement>('.vitrine-note');
+    if (note) note.hidden = false;
+    frame.focus();
+  });
+
   // "Compare with the original" inside a work's details (page or lightbox): reveal the original in place.
   // Without JavaScript the button stays a link to the full comparison page.
   document.addEventListener('click', event => {
