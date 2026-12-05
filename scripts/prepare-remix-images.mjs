@@ -1,9 +1,8 @@
-import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
-import { loadData } from './data.mjs';
+import { loadData, imageSourceKey } from './data.mjs';
 
 const exec = promisify(execFile);
 const cache = '.cache/remix-images';
@@ -19,8 +18,9 @@ if (entries.length) {
 }
 const failed = [];
 async function prepare(r) {
-  const key = createHash('sha256').update(r.image_source_url).digest('hex');
+  const key = imageSourceKey(r.image_source_url);
   const cached = `${cache}/${key}`;
+  const name = `${r.id}-${key}`;
   try {
     let input;
     try { input = await readFile(cached); await sharp(input).metadata(); }
@@ -34,11 +34,11 @@ async function prepare(r) {
       } finally { await rm(temp, { force: true }); }
     }
     await Promise.all([
-      sharp(input, { limitInputPixels: 100000000 }).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${output}/full/${r.id}.webp`),
-      sharp(input, { limitInputPixels: 100000000 }).rotate().resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 76 }).toFile(`${output}/thumb/${r.id}.webp`),
+      sharp(input, { limitInputPixels: 100000000 }).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${output}/full/${name}.webp`),
+      sharp(input, { limitInputPixels: 100000000 }).rotate().resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 76 }).toFile(`${output}/thumb/${name}.webp`),
     ]);
   } catch (error) {
-    await Promise.all([rm(`${output}/full/${r.id}.webp`, { force: true }), rm(`${output}/thumb/${r.id}.webp`, { force: true }), rm(cached, { force: true })]);
+    await Promise.all([rm(`${output}/full/${name}.webp`, { force: true }), rm(`${output}/thumb/${name}.webp`, { force: true }), rm(cached, { force: true })]);
     failed.push(`${r.id}: ${error.message.split('\n')[0]}`);
   }
 }

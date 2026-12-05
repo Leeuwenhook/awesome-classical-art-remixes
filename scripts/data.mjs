@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parse } from 'yaml';
 import { z } from 'zod';
@@ -56,3 +57,5 @@ export function loadData() {
   for (const remix of remixes) if (!artworks.some(a => a.id === remix.artwork)) throw new Error(`Unknown artwork: ${remix.artwork}`);
   return { artworks, remixes };
 }
+
+export const imageSourceKey = url => createHash('sha256').update(url).digest('hex');
