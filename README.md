@@ -27,26 +27,58 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   DoraKora's 2023 DeviantArt American Gothic, no AI tag on the page; one visitor comment speculates AI but unconfirmed, marked unknown\. / DoraKora 2023 年在 DeviantArt 发布的《美国哥特式》，页面无 AI 标签，仅一条访客推测像 AI 且未证实，记为 unknown。
 - **American gothic by Grant Wood / American gothic by Grant Wood** — American Gothic / 美国哥特式 · hazelnutgarden · ai-generated · [DeviantArt](<https://www.deviantart.com/hazelnutgarden/art/American-gothic-by-Grant-Wood-1139290722>)<br>
   hazelnutgarden's 2024 DeviantArt American Gothic explicitly tagged “Created using AI tools” on DeviantArt\. / hazelnutgarden 2024 年在 DeviantArt 用 AI 工具生成的《美国哥特式》，页面已明确标注“Created using AI tools”。
+- **American Gothic with goths / 哥特风美国哥特式** — American Gothic / 美国哥特式 · RadioActiveSE · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/1bjmbqy/american_gothic_with_goths/>)<br>
+  Two goth figures recreate the portrait in front of the farmhouse\. / 让两位哥特风人物在农舍前重演原画肖像。
+- **American Gothic / 写实版美国哥特式** — American Gothic / 美国哥特式 · Jackimatic · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1gm5w69/american_gothic/>)<br>
+  The pair, pitchfork and farmhouse are rendered as a realistic image\. / 把原画中的两人、干草叉和农舍改成写实影像。
+- **“a painting by Grant Wood of an astronaut couple, american gothic style” / 宇航员版美国哥特式** — American Gothic / 美国哥特式 · Wiskkey · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/uhvssk/a_painting_by_grant_wood_of_an_astronaut_couple/>)<br>
+  Two astronauts take the place of the pair in front of the farmhouse\. / 两名宇航员取代原画中站在农舍前的双人肖像。
+- **A\.I\. fills in blank space “American gothic by Grant wood”\. First three images have ‘taking a selfie’ added\. / 美国哥特式自拍续画** — American Gothic / 美国哥特式 · WeAreMeat · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/v9lwry/ai_fills_in_blank_space_american_gothic_by_grant/>)<br>
+  The painting is expanded, with a selfie pose added in some images\. / 向外扩展原画，并在部分图中加入自拍动作。
+- **American gothic \- zoom out / 美国哥特式拉远** — American Gothic / 美国哥特式 · joyork · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vzjhst/american_gothic_zoom_out/>)<br>
+  The view pulls back to extend the portrait and farmhouse scene\. / 向外扩展《美国哥特式》的人物与农舍场景。
+- **"An old Sonic the Hedgehog poses for a portrait with his wife, Princess Peach, American Gothic painting by Grant Wood" / 索尼克与碧琪公主** — American Gothic / 美国哥特式 · hervalfreire · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/w2j2q4/an_old_sonic_the_hedgehog_poses_for_a_portrait/>)<br>
+  Sonic and Princess Peach recreate the pair posing in front of the farmhouse\. / 以索尼克和碧琪公主重演农舍前的双人肖像。
+- **Native American Gothic, by Grant Wood / 原住民版美国哥特式** — American Gothic / 美国哥特式 · DownInBerlin · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/wzutr6/native_american_gothic_by_grant_wood/>)<br>
+  Indigenous figures replace the pair posing with a tool in front of the farmhouse\. / 用原住民人物替换农舍前手持工具的双人肖像。
+- **American Gothic bt Grant Wood outpainted using Stable Diffusion / 美国哥特式扩图** — American Gothic / 美国哥特式 · Yacben · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/xfckza/american_gothic_bt_grant_wood_outpainted_using/>)<br>
+  Generative outpainting extends the scene around the farmhouse and sitters\. / 用生成式扩图延伸农舍与人物周围的场景。
 - **michelangelo's hands of adam and god according to the ai / michelangelo's hands of adam and god according to the ai** — The Creation of Adam / 创造亚当 · Best\-Candidate\-33 · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/11lrj4w/michelangelos_hands_of_adam_and_god_according_to/>)<br>
   Keeps only the two hands and lets AI reimagine the near\-touch, the closest to the original's iconic geometry\. / 只保留两只手，让 AI 重新想象指尖相触的瞬间，是整组里最接近原作图式的一件。
 - **Creation of Adam by Giger / Creation of Adam by Giger** — The Creation of Adam / 创造亚当 · Senior\_tasteey · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/12d2cw2/creation_of_adam_by_giger/>)<br>
   A Giger\-style biomechanical treatment makes the holy touch sinister, the darkest piece in the set\. / 吉格尔式的生物机械风格把神圣触碰改写得阴森，气质最暗黑的一件。
 - **The Creation of Adam, from Adam's perspective / The Creation of Adam, from Adam's perspective** — The Creation of Adam / 创造亚当 · Michaelanglelo · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/13s1o5o/the_creation_of_adam_from_adams_perspective_52523/>)<br>
   Flips the camera behind Adam to look up at God; changing the viewpoint changes the power relation of the whole painting\. / 把镜头翻到亚当身后仰视神，视角一换，整幅画的权力关系也跟着变了。
+- **The Creation of Adam painting with Nicolas Cage\. / 尼古拉斯·凯奇创造亚当** — The Creation of Adam / 创造亚当 · beefstewforyou · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/16su18u/the_creation_of_adam_painting_with_nicolas_cage/>)<br>
+  Nicolas Cage appears in variations on the painting’s reaching gesture\. / 将尼古拉斯·凯奇放进《创造亚当》相触的手势中。
+- **The creation of Adam / 小黄人创造亚当** — The Creation of Adam / 创造亚当 · LEONLED · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/17lzr2q/the_creation_of_adam/>)<br>
+  Minions replace the figures in the painting’s reaching scene\. / 小黄人取代原画人物，重演伸手相触的场景。
+- **The Creation of Adam, but with Shrek / 史瑞克创造亚当** — The Creation of Adam / 创造亚当 · Invisible\-Pancreas · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/17wnbmg/the_creation_of_adam_but_with_shrek/>)<br>
+  Shrek characters reenact the reaching hands of The Creation of Adam\. / 以史瑞克角色重演《创造亚当》中伸手相触的场景。
 - **The video of my revisitation of the Creation of Adam / The video of my revisitation of the Creation of Adam** — The Creation of Adam / 创造亚当 · MMPhotoshop · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1fiu3tp/the_video_of_my_revisitation_of_the_creation_of_adam/>)<br>
   Turns the Creation of Adam into moving image, the only video work in this set\. / 把《创造亚当》做成动态影像，是这组里唯一的视频作品。
 - **the creation of adam in the style of moebius / the creation of adam in the style of moebius** — The Creation of Adam / 创造亚当 · Wiskkey · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/un29xk/the_creation_of_adam_in_the_style_of_moebius/>)<br>
   Moebius linework turns the Sistine ceiling into a sci\-fi comic panel, a clean and legible style transfer\. / 墨比斯的线条把西斯廷天顶画变成科幻漫画分镜，风格迁移做得干净利落。
 - **The Creation of Adam by Michelangelo but the humans are cyborgs / The Creation of Adam by Michelangelo but the humans are cyborgs** — The Creation of Adam / 创造亚当 · Remarkable\-Ad\-1092 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/urg3qc/the_creation_of_adam_by_michelangelo_but_the/>)<br>
   Both man and God become machines, plugging directly into the contemporary metaphor of AI creating humans\. / 人与神都换成机械躯体，正好接上「AI 造人」的当代隐喻。
+- **koolaid man creation of adam / 酷乐杯创造亚当** — The Creation of Adam / 创造亚当 · thogbombadil69 · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vankck/koolaid_man_creation_of_adam/>)<br>
+  The Kool\-Aid mascot takes one figure’s place in the reaching gesture\. / 酷乐杯吉祥物伸手取代原画中的一位人物。
+- **The Creation of Adam with Beavis and Butt\-Head / 比维斯与大头蛋创造亚当** — The Creation of Adam / 创造亚当 · kingvomhansaring · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vcrvak/the_creation_of_adam_with_beavis_and_butthead/>)<br>
+  Beavis and Butt\-Head replace the figures in The Creation of Adam\. / 用动画角色比维斯和大头蛋替换《创造亚当》的人物。
+- **The Creation of Adam but with cats / 猫咪创造亚当** — The Creation of Adam / 创造亚当 · egol93 · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vtpm49/the_creation_of_adam_but_with_cats/>)<br>
+  A grid of generated images recasts the figures as cats\. / 一组生成图用猫重演《创造亚当》的构图。
 - **The creation of cat Adam, by Michelangelo / The creation of cat Adam, by Michelangelo** — The Creation of Adam / 创造亚当 · Random\_Spirit\_777 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/w7owzq/the_creation_of_cat_adam_by_michelangelo/>)<br>
   Swap Adam for a cat; with 129 upvotes it confirms that painting plus cat remains the internet's favourite grammar\. / 把亚当换成猫，129 赞说明网络最爱的二创语法始终是「名画 \+ 猫」。
 - **The Creation of Adam \(Sequence\) / The Creation of Adam \(Sequence\)** — The Creation of Adam / 创造亚当 · atomexnf · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/w8sf7x/the_creation_of_adam_sequence/>)<br>
   A run of variations on one composition, ready to hang as a horizontal band showing AI redrawing the same instant\. / 同一构图的连续变体，能直接做成一条「AI 如何反复重画同一瞬间」的横排展带。
 - **Creation of Adam, Minions / Creation of Adam, Minions** — The Creation of Adam / 创造亚当 · BoojooBloost · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/wjuvzk/creation_of_adam_minions/>)<br>
   Minions take over the Creation, the most shareable strain of early Midjourney meme art\. / 小黄人版创世，是这批早期 Midjourney 梗图里最有传播力的一类。
+- **The Creation of Adam drawn by a preschooler with crayons / 幼儿园版创造亚当** — The Creation of Adam / 创造亚当 · antmad99 · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/wm9hpr/the_creation_of_adam_drawn_by_a_preschooler_with/>)<br>
+  The reaching scene is redrawn as a preschooler’s crayon picture\. / 用蜡笔儿童画风格重绘《创造亚当》的伸手场景。
 - **The Creation of Adam, synthwave style / The Creation of Adam, synthwave style** — The Creation of Adam / 创造亚当 · controlprob · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/wmplo0/the_creation_of_adam_synthwave_style/>)<br>
   Neon synthwave colouring rewrites Genesis, the truest hit of the 2022 paintings\-meet\-synthwave wave\. / 用合成器浪潮的霓虹配色重写创世，是 2022 年「名画 × 合成器浪潮」潮流里最对味的一张。
+- **“Michelangelo's "The Creation of Adam", but God is a robot, and Adam is obese” / 机器人上帝与亚当** — The Creation of Adam / 创造亚当 · ozh · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/wozwmt/michelangelos_the_creation_of_adam_but_god_is_a/>)<br>
+  God becomes a robot and Adam is depicted as obese\. / 将上帝换成机器人，把亚当画成肥胖人物。
 - **The Creation Of Adam \(DALL\-E 2\) / The Creation Of Adam \(DALL\-E 2\)** — The Creation of Adam / 创造亚当 · irckeyboardwarrior · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xbt3nb/the_creation_of_adam/>)<br>
   A straight, joke\-free interpretation, useful at the start of a wall as the control against which parodies read\. / 不玩梗的直译版本，适合放在展线开头当「原意重现」的对照组。
 - **The Creation of Adam in space \(oil painting\) / The Creation of Adam in space \(oil painting\)** — The Creation of Adam / 创造亚当 · Western\-Swim\-5264 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xc4f1v/the_creation_of_adam_in_space_oil_painting_by_far/>)<br>
@@ -59,22 +91,48 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Compresses Vermeer into N64 low\-poly textures; 479 upvotes prove that downgrading can be a precise form of homage\. / 把维米尔压成 N64 的低多边形贴图，479 赞证明「降级」也能是一种精准的致敬。
 - **Someone asked for a modern Girl with a Pearl Earring / Someone asked for a modern Girl with a Pearl Earring** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · theREALhun · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/150d7ix/someone_asked_for_a_modern_girl_with_a_pearl/>)<br>
   A modern restyling that answers, neatly, the popular question of what she would look like in a selfie today\. / 把珍珠耳环换成现代造型，是「如果她今天自拍」这个大众问题最工整的回答。
+- **Girl with a pearl earring on subway\. / 地铁上的珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Armand\_Roulinn · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1b4wz1r/girl_with_a_pearl_earring_on_subway/>)<br>
+  The sitter’s headscarf, earring and turned gaze move to a subway carriage\. / 将少女的头巾、耳环和回眸姿态带到地铁车厢。
+- **Postmodern Girl with a Pearl Earring / 后现代珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · bosotheclown1988 · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1c6byrn/postmodern_girl_with_a_pearl_earring/>)<br>
+  The turned pose and headscarf return with tattoos and a large earring\. / 保留少女回眸和头巾，加入纹身与大型耳环。
+- **Girl with a Pearl Earring / 珍珠耳环少女新肖像** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · flyingaxe · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1cjfo9a/girl_with_a_pearl_earring/>)<br>
+  A new sitter retains the over\-the\-shoulder pose, headscarf and pearl earring\. / 重新塑造少女的面容，同时保留回眸、头巾和珍珠耳环。
+- **Girl with a Pearl Earring / 珍珠耳环少女再绘** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · flyingaxe · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1d1ky7e/girl_with_a_pearl_earring/>)<br>
+  A new sitter recreates the turned pose with a blue and yellow headscarf and earring\. / 以新人物重绘少女回眸，保留蓝黄头巾和耳环。
+- **Girl with a Pearl Earring 🎨 / 珍珠耳环少女特写** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · lordaimer · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1hknozr/girl_with_a_pearl_earring/>)<br>
+  The turned portrait becomes a close\-up of the sitter’s face\. / 将原画的回眸肖像裁切成少女面部特写。
+- **Mona Lisa Pearl Earrings / 蒙娜丽莎与珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · sudomatrix · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1nqv8fo/mona_lisa_pearl_earrings/>)<br>
+  The Mona Lisa and the headscarf\-wearing girl walk together on a city street\. / 让蒙娜丽莎和戴头巾的珍珠耳环少女并肩走在街头。
 - **Vermeer's Girl With A Pearl Earring comes to life with a wink and a smile / Vermeer's Girl With A Pearl Earring comes to life with a wink and a smile** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Expensive\-Tie\-9092 · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1nstyf0/vermeer_girl_with_a_pearl_earring_comes_to_life/>)<br>
   Makes the sitter wink and smile, the moment a static portrait first answers back\. / 让画中人眨眼微笑，静态肖像第一次在观众面前「回应」。
 - **Robot girl with a pearl earring, by Johannes Vermeer / Robot girl with a pearl earring, by Johannes Vermeer** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · cench · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/ugtw9s/robot_girl_with_a_pearl_earring_by_johannes/>)<br>
   A robot girl wears the pearl, folding the human\-machine question back into a 17th\-century portrait format\. / 机械少女戴着珍珠耳环，把「人机」议题塞回十七世纪的肖像格式。
 - **Vermeer's Gorilla with a Pearl Earring / Vermeer's Gorilla with a Pearl Earring** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · eddiewhorl · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vgjbvl/vermeers_gorilla_with_a_pearl_earring/>)<br>
   A gorilla inherits the girl's gaze in the cleanest early subject\-swap, with 215 upvotes\. / 大猩猩承接了少女的凝视，215 赞，是早期「换主体」二创里最简洁的一击。
+- **chihuahua with a pearl earring by Johannes Vermeer / 戴珍珠耳环的吉娃娃** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · NotInte · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vjqci0/chihuahua_with_a_pearl_earring_by_johannes_vermeer/>)<br>
+  A chihuahua takes the sitter’s place with a head covering and pearls\. / 让吉娃娃戴上头巾和珍珠，替换原画中的少女。
 - **Behind the scenes studio setup for Girl with a Pearl Earring / Behind the scenes studio setup for Girl with a Pearl Earring** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Comprehensive\-Sell\-7 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vl9ap9/behind_the_scenes_studio_setup_for_girl_with_a/>)<br>
   Invents the studio, photographer and lights behind the sitter; 919 upvotes show that exposing the painting beats imitating it\. / 为画中人补出一整个摄影棚，919 赞说明「拆穿绘画」比「模仿绘画」更有说服力。
 - **The girl with pearl earring painting Mona Lisa / The girl with pearl earring painting Mona Lisa** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · spacekiddx · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/w26eti/the_girl_with_pearl_earring_painting_mona_lisa/>)<br>
   Has Vermeer's girl paint the Mona Lisa, so two museum icons stare at each other inside one image\. / 让维米尔笔下的少女去画蒙娜丽莎，两幅镇馆之宝在一张图里互相注视。
 - **Portrait of Scarlett Johansson by Johannes Vermeer / Portrait of Scarlett Johansson by Johannes Vermeer** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · TheRealBissy · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/wpvgzt/portrait_of_scarlett_johansson_by_johannes_vermeer/>)<br>
   Puts the film adaptation's star back into the painting, a double easter egg for cinephiles and art lovers\. / 让电影版《戴珍珠耳环的少女》的主演回到画里，是影迷与画迷的双重彩蛋。
+- **What's with all these Girl with a Pearl Earring posts? \(Here's a T\-rex with a Pearl Earring\.\) / 戴珍珠耳环的霸王龙** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · \-avoidingwork\- · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xiju6r/whats_with_all_these_girl_with_a_pearl_earring/>)<br>
+  A headscarf and pearl earring turn a T\. rex into the sitter\. / 用戴头巾和珍珠耳环的霸王龙替代原画少女。
 - **Big Chungus with a pearl earring, by Johannes Vermeer / Big Chungus with a pearl earring, by Johannes Vermeer** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Doch88 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/ybc9lb/big_chungus_with_a_pearl_earring_by_johannes/>)<br>
   A meme character painted with Vermeer's light; 318 upvotes prove a meme can carry classical lighting\. / 表情包角色被认真画成维米尔，318 赞是「梗图也能有古典光」的最好证据。
 - **Girl with a pearl earring hybrid image / Girl with a pearl earring hybrid image** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Cmglee \(AI generator: Illusion Diffusion, base image: Johannes Vermeer\) · ai-generated · [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Girl_with_a_pearl_earring_hybrid_image.jpg>)<br>
   A 17th\-century Dutch town from afar and the girl's face up close, an illusion that turns looking into a device\. / 远看是十七世纪荷兰小城，近看是少女的脸，光学错觉把「凝视」变成了可玩的装置。
+- **A Monday morning on the Island of La Grande Jatte / 大碗岛星期一早晨** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · Constant\-Discount435 · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1s2xadr/a_monday_morning_on_the_island_of_la_grande_jatte/>)<br>
+  The park figures are rearranged around a straight waterway in a Monday\-morning scene\. / 将原画公园中的人物重新安排在一条笔直水道两侧。
+- **A Sunday on La Grande Jatte by Georges Seurat &amp; Syd Mead, Blade Runner concept art / 银翼杀手版大碗岛** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · \_Wolas · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vwbtws/a_sunday_on_la_grande_jatte_by_georges_seurat_syd/>)<br>
+  The Sunday park scene is reimagined as Blade Runner concept art\. / 将《大碗岛的星期天下午》重新设想为赛博朋克概念画。
+- **I uncropped this famous 1800s painting by Georges Seurat / 大碗岛星期天下午续画** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · Hermit\_Painter · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/wzhmq2/i_uncropped_this_famous_1800s_painting_by_georges/>)<br>
+  The park scene is extended beyond the edges of the original painting\. / 向原画边缘之外扩展大碗岛的公园景色。
+- **Outpainting combination of two paintings by Georges Seurat / 修拉两幅画的扩图拼接** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · grrumblebee · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/x3cl11/outpainting_combination_of_two_paintings_by/>)<br>
+  Outpainting joins two of Seurat’s riverside paintings into one panorama\. / 通过扩图将修拉两幅河畔作品连接成一幅横向画面。
+- **A Sunday Afternoon on the Island of La Grande Jatte / 大碗岛星期天下午再绘** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · micahdjt1221 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xfpszw/a_sunday_afternoon_on_the_island_of_la_grande/>)<br>
+  The riverside crowd, trees and lawn are redrawn in a new version of the painting\. / 重新绘制公园里休憩的人群、树木与河岸。
 - **Hokusai \- Great Waves Remix / Hokusai \- Great Waves Remix** — The Great Wave off Kanagawa / 神奈川冲浪里 · JZONE1SKC · human-made · [DeviantArt](<https://www.deviantart.com/jzone1skc/art/Hokusai---Great-Waves-Remix-105526258>)<br>
   An early 2008 DeviantArt remix — the date alone rules out generative AI; its ND license forbids derivatives\. / 2008 年的早期 DeviantArt 二创，时间点决定了它必然是人类作品；ND 许可意味着不可改作。
 - **Great wave by Hokusai style Maurice Utrillo / Great wave by Hokusai style Maurice Utrillo** — The Great Wave off Kanagawa / 神奈川冲浪里 · vitforlinux · ai-generated · [DeviantArt](<https://www.deviantart.com/vitforlinux/art/Great-wave-by-Hokusai-style-Maurice-Utrillo-1234460362>)<br>
@@ -101,6 +159,20 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   A cyberpunk glitch wave whose description is the raw Midjourney prompt — a ready\-made wall label, embeddable under CC BY\-NC\-SA\. / 赛博朋克故障风巨浪，描述直接贴出 Midjourney 提示词——「提示词当展签」的现成素材，且 CC BY\-NC\-SA 可嵌入。
 - **Classical Great Wave off Kanagawa 1 / Classical Great Wave off Kanagawa 1** — The Great Wave off Kanagawa / 神奈川冲浪里 · Stuart Rankin · ai-generated · [Flickr](<https://www.flickr.com/photos/24354425@N03/53432319584>)<br>
   A newcomer's first AI attempt at the wave — half ukiyo\-e, half classical, cherubs included; CC BY\-NC 2\.0 permits embedding\. / 作者自述刚学会 AI 生成就拿巨浪练手，浮世绘×古典油画各半、还添了小天使；CC BY\-NC 2\.0 可嵌入展示。
+- **Godzilla surfing the Great Wave of Kanagawa / 哥斯拉冲浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · fenrael23 · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/10bqo4p/godzilla_surfing_the_great_wave_of_kanagawa/>)<br>
+  Godzilla surfs through a wave modeled on the print\. / 让哥斯拉踩着冲浪板驶过原画式的巨浪。
+- **The Great Wave off Kanagawa, a 3D render by Hokusai / 三维版神奈川冲浪里** — The Great Wave off Kanagawa / 神奈川冲浪里 · tidamz · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/12ifbhv/the_great_wave_off_kanagawa_a_3d_render_by_hokusai/>)<br>
+  The curling wave is recast as a three\-dimensional ocean scene\. / 将卷曲的巨浪转为立体渲染的海景。
+- **The Great Wave / 写实版神奈川冲浪里** — The Great Wave off Kanagawa / 神奈川冲浪里 · Jackimatic · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1glg9xy/the_great_wave/>)<br>
+  The wave, distant mountain and boats are remade as a realistic seascape\. / 将巨浪、远山和小船改绘成写实海景。
+- **Dystopian Great Wave off Kanagawa as Godzilla eating Tokyo\. / 哥斯拉巨浪吞噬东京** — The Great Wave off Kanagawa / 神奈川冲浪里 · Veedrac · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/u8t0yj/dystopian_great_wave_off_kanagawa_as_godzilla/>)<br>
+  The wave becomes a Godzilla\-like form looming over Tokyo’s skyline\. / 将巨浪与哥斯拉结合，让它扑向东京天际线。
+- **The great wave as a roman mosaic / 罗马马赛克版巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · great\_auks · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vb4l9x/the_great_wave_as_a_roman_mosaic/>)<br>
+  The wave and boats are reimagined as Roman mosaics\. / 用马赛克风格重绘原画的浪峰与船只。
+- **Ukiyo\-e painting by Hokusai of Godzilla rising from the ocean and causing “The Great Wave Off Kanagawa” / 哥斯拉掀起巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · Cultural\_Contract512 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vpynpt/ukiyoe_painting_by_hokusai_of_godzilla_rising/>)<br>
+  Godzilla rises from the sea with its back joining the wave’s crest\. / 让哥斯拉从海中升起，背部融入巨浪轮廓。
+- **The great wave off Kanagawa continuation / 神奈川冲浪里续画** — The Great Wave off Kanagawa / 神奈川冲浪里 · Mawgnus · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xaoy90/the_great_wave_off_kanagawa_continuation/>)<br>
+  The gallery extends The Great Wave beyond its original frame\. / 相册以向外扩展的方式续画《神奈川冲浪里》。
 - **Hundertwasser American Gothic Grant Wood / Hundertwasser American Gothic Grant Wood** — American Gothic / 美国哥特式 · Wittimo · unknown · [DeviantArt](<https://www.deviantart.com/wittimo/art/Hundertwasser-American-Gothic-Grant-Wood-1222249150>)<br>
   Wittimo's 2025 DeviantArt Hundertwasser\-styled American Gothic, no AI/non\-AI declaration, marked unknown\. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
 - **A Modern Reimagining Of American Gothic By Grant Wood / A Modern Reimagining Of American Gothic By Grant Wood** — American Gothic / 美国哥特式 · DarkmatterSuccubus · unknown · [DeviantArt](<https://www.deviantart.com/darkmattersuccubus/art/A-Modern-Reimagining-Of-American-Gothic-By-Grant-Wood-1381900357>)<br>
@@ -115,8 +187,18 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Recasts Mona Lisa as a contemporary woman; its 2\.1k upvotes show it best answers the public fantasy of her living today\. / 把蒙娜丽莎还原成当代都市女性，2\.1k 赞说明它最贴近公众对「她若活在今天」的想象。
 - **Mona Lisa, He\-man and other hippies living it up at Woodstock 1969, SDXL 0\.9 / Mona Lisa, He\-man and other hippies living it up at Woodstock 1969, SDXL 0\.9** — Mona Lisa / 蒙娜丽莎 · rerri · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/14uwvrm/mona_lisa_heman_and_other_hippies_living_it_up_at/>)<br>
   Drops the Renaissance portrait into Woodstock 1969 alongside He\-Man, a period piece from the first SDXL tests\. / 把文艺复兴肖像扔进 1969 年伍德斯托克，希曼同框的荒诞感正是 SDXL 早期测试的时代标本。
+- **Mona Lisa in different styles / 不同风格的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · marehori · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/154mz4m/mona_lisa_in_different_styles/>)<br>
+  The gallery reimagines the Mona Lisa in different styles\. / 这组图用不同风格重新演绎蒙娜丽莎。
+- **Leonardo painting the Mona Lisa / 达芬奇绘画蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · danelsola · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1aypgfi/leonardo_painting_the_mona_lisa/>)<br>
+  Leonardo stands at an easel with the Mona Lisa visible on the canvas\. / 将达芬奇置于画架旁，画布上可见蒙娜丽莎。
+- **A modern version of Mona Lisa / 现代蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Armand\_Roulinn · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1ayw9xe/a_modern_version_of_mona_lisa/>)<br>
+  A modern sitter takes the Mona Lisa’s folded\-hands pose\. / 以现代人物重新演绎蒙娜丽莎的交叠双手和正面坐姿。
+- **"The Mona Lisa drawn by a 5 year old with crayons and watercolors\." / 蜡笔水彩蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Wiskkey · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/ve5jzd/the_mona_lisa_drawn_by_a_5_year_old_with_crayons/>)<br>
+  The Mona Lisa becomes a childlike crayon and watercolor portrait\. / 将蒙娜丽莎画成蜡笔与水彩风格的儿童画。
 - **Mona Lisa Uncropped / Mona Lisa Uncropped** — Mona Lisa / 蒙娜丽莎 · JeremiahPetersen · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vvex46/mona_lisa_uncropped/>)<br>
   One of the openings of the 2022 uncrop craze, with 1\.1k upvotes proving the appetite for what lies outside the frame\. / 2022 年「补全名画」风潮的起点之一，1\.1k 赞证明观众对画框外的世界永远好奇。
+- **It took lots of photoshopping and almost a full day's worth of prompts, but here's an uncrop of an uncrop\. DaVinci sketching out the Mona Lisa\. / 达芬奇画蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · mysteryguitarm · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vxo9fk/it_took_lots_of_photoshopping_and_almost_a_full/>)<br>
+  The image extends the portrait to show Leonardo drawing in front of the Mona Lisa\. / 画面向外扩展，呈现达芬奇在蒙娜丽莎肖像前作画。
 - **Mona Lisa painting a picture of Leonardo da Vinci / Mona Lisa painting a picture of Leonardo da Vinci** — Mona Lisa / 蒙娜丽莎 · SnoopDalle · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/wgavz2/mona_lisa_painting_a_picture_of_leonardo_da_vinci/>)<br>
   A role reversal that made the round: Mona Lisa holds the brush while da Vinci sits for her, the highest\-voted piece in this set at 2\.8k\. / 角色互换的妙想：蒙娜丽莎执笔，达·芬奇当模特，2\.8k 赞是全组最高。
 - **I recreated the Mona Lisa in 30 different art styles / I recreated the Mona Lisa in 30 different art styles** — Mona Lisa / 蒙娜丽莎 · onesnowcrow · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/x03ibv/i_recreated_the_mona_lisa_in_30_different_art/>)<br>
@@ -127,6 +209,8 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Repeated outpainting completes the world beyond the frame, a model for the beyond\-the\-frame theme\. / 一次次向外扩图，把画框之外的世界补全，是「画框之外」这一策展母题的范本。
 - **Someone showed me a similar picture generated with modular pieces of the Mona Lisa painting / Someone showed me a similar picture generated with modular pieces of the Mona Lisa painting** — Mona Lisa / 蒙娜丽莎 · Ringerill · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/ydz2jz/someone_showed_me_a_similar_picture_generated/>)<br>
   Tiles generated separately then stitched back together, an early workflow classic with 1\.3k upvotes and a geeky reading of Mona Lisa as pixels\. / 把画面切成小块分别生成再拼回，1\.3k 赞的早期工作流经典，也是「蒙娜丽莎由像素组成」的极客式解读。
+- **A copy of the Mona Lisa drawn completely from memory / 凭记忆画蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · JorWat · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/zymlxc/a_copy_of_the_mona_lisa_drawn_completely_from/>)<br>
+  The portrait is redrawn with rough, childlike strokes\. / 用粗糙的儿童画笔触重新描绘蒙娜丽莎的肖像。
 - **Mona Lisa by Midjourney AI \(prompt: Oil painting of the Mona Lisa by Leonardo DaVinci\) / Mona Lisa by Midjourney AI \(prompt: Oil painting of the Mona Lisa by Leonardo DaVinci\)** — Mona Lisa / 蒙娜丽莎 · Artisaurus \(prompter\); Midjourney · ai-generated · [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Mona_Lisa_by_Midjourney_AI.jpg>)<br>
   Wikimedia Commons classifies this Midjourney rendition as public domain under its PD\-algorithm template\. / Wikimedia Commons 根据 PD\-algorithm 模板将这幅 Midjourney 版本列为公有领域。
 - **The Mona Lisa, which version do you prefer? \(original vs DALL\-E 3\) / The Mona Lisa, which version do you prefer? \(original vs DALL\-E 3\)** — Mona Lisa / 蒙娜丽莎 · S\. Perquin; DALL\-E 3 by OpenAI · ai-generated · [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Mona_Lisa,_which_version_do_you_prefer%3F.jpg>)<br>
@@ -153,6 +237,22 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   A 'screaming hamster style Edvard Munch' with the prompt published in the title — the funniest and most candid entry; CC BY\-NC\-SA 2\.0 permits noncommercial reuse with attribution and share\-alike for adaptations\. / 「尖叫仓鼠风格」的呐喊，标题直接把提示词亮出来，是全部候选里最幽默也最诚实的一件，CC BY\-NC\-SA 2\.0 允许署名后非商业复用，改编作品须相同方式共享。
 - **Beverly Hills \- Mr\. Brainwash Art Museum: The Scream \(Tesla Edition\) / Beverly Hills \- Mr\. Brainwash Art Museum: The Scream \(Tesla Edition\)** — The Scream / 呐喊 · Wally Gobetz · human-made · [Flickr](<https://www.flickr.com/photos/wallyg/55014138219>)<br>
   A photo of Mr\. Brainwash's Beverly Hills museum piece replacing the screamer with a Tesla driver — street\-art parody tradition, present day\. / 记录 Mr\. Brainwash 比佛利山博物馆里把尖叫者换成特斯拉司机的实体改装画，街艺恶搞传统的当代样本。
+- **Edvard Munch "Ice Cream" / 冰淇淋呐喊** — The Scream / 呐喊 · danruse · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/16r5ydh/edvard_munch_ice_cream/>)<br>
+  Melting ice cream forms the open\-mouthed face from The Scream\. / 用融化的冰淇淋塑造《呐喊》人物张嘴的脸。
+- **Edvard Munch's The Scream breaks into the real world / 呐喊走出画框** — The Scream / 呐喊 · DarthWalker\-34381 · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1ui3umu/edvard_munchs_the_scream_breaks_into_the_real/>)<br>
+  The screaming figure and painted lines spill out of the frame into a room\. / 画中呐喊的人物和线条从画框延伸到现实房间。
+- **\[uncrop\] The Scream by Munch / 呐喊续画** — The Scream / 呐喊 · danielbln · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/u8gbbk/uncrop_the_scream_by_munch/>)<br>
+  The Scream is extended beyond the edges of the original composition\. / 向原画边缘之外扩展《呐喊》的场景。
+- **The Scream by Munch, children's coloring book / 儿童填色版呐喊** — The Scream / 呐喊 · grasputin · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/v1406b/the_scream_by_munch_childrens_coloring_book/>)<br>
+  The Scream becomes black\-and\-white line art for a children’s coloring book\. / 将《呐喊》变为儿童填色书的黑白线稿。
+- **Kevin McCallister from Home Alone by Edvard Munch / 小鬼当家版呐喊** — The Scream / 呐喊 · DavidFHuerta · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vgna15/kevin_mccallister_from_home_alone_by_edvard_munch/>)<br>
+  Kevin’s startled face appears in variations on the bridge and sky of The Scream\. / 将凯文惊叫的脸放进《呐喊》的桥和天空构图。
+- **Vincent van Gogh screaming , in the Style of "The Scream" / 梵高的呐喊** — The Scream / 呐喊 · spacekiddx · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/w3xh64/vincent_van_gogh_screaming_in_the_style_of_the/>)<br>
+  Van Gogh’s face replaces the screaming figure\. / 用梵高的面容替换《呐喊》中张嘴惊叫的人物。
+- **Jabba the Hutt in Scream by Edvard Munch / 赫特人贾巴的呐喊** — The Scream / 呐喊 · Znerox · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/wtg96i/jabba_the_hutt_in_scream_by_edvard_munch/>)<br>
+  Jabba the Hutt takes the screaming figure’s place\. / 用赫特人贾巴的面容重绘《呐喊》中的惊叫。
+- **The scream painting by Edvard Munch with a dog in place of the human / 狗狗的呐喊** — The Scream / 呐喊 · that\_that\_is\_is · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xgve9c/the_scream_painting_by_edvard_munch_with_a_dog_in/>)<br>
+  An open\-mouthed dog replaces the screaming figure\. / 一只张嘴的狗取代原画中惊叫的人物。
 - **DreamUp Creation \- The Starry Night \- van Gogh / DreamUp Creation \- The Starry Night \- van Gogh** — The Starry Night / 星月夜 · ahabmo · ai-generated · [DeviantArt](<https://www.deviantart.com/ahabmo/art/DreamUp-Creation---The-Starry-Night---van-Gogh-1006712228>)<br>
   Made with DeviantArt's own DreamUp generator — a specimen of the platform's native AI ecosystem\. / 用 DeviantArt 自家 DreamUp 生成器做的官方工具示范作，平台原生 AI 生态的样本。
 - **Starry night, van gogh style c39 / Starry night, van gogh style c39** — The Starry Night / 星月夜 · Kiat\-Pro · ai-generated · [DeviantArt](<https://www.deviantart.com/kiat-pro/art/Starry-night%2C-van-gogh-style-c39-1103302502>)<br>
@@ -175,6 +275,16 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   A Viking\-flavored Starry Night titled 'Created by AI', with the description openly asking whether AI images count as art\. / 维京人版星月夜，标题直接写 Created by AI，作者还在描述里公开追问「AI 图算艺术吗」。
 - **Starry Night meets War of the Worlds / Starry Night meets War of the Worlds** — The Starry Night / 星月夜 · Amon the Purple · ai-generated · [Flickr](<https://www.flickr.com/photos/ancientamon/54707711919>)<br>
   H\.G\. Wells's Martian cylinder half\-buried under Van Gogh's sky, AI\-made and finished in Photoshop — the most narrative piece here\. / 把威尔斯《世界大战》的火星圆筒半埋进梵高的星空，AI 生成后 PS 收尾，叙事感最强的一件。
+- **Lo\-fi Girl Starry Night Van Gogh art style / 星夜中的 Lo\-fi 少女** — The Starry Night / 星月夜 · 3lacksuns · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/10tqmvr/lofi_girl_starry_night_van_gogh_art_style/>)<br>
+  The Lo\-fi Girl listens beneath the painting’s swirling night sky\. / 把听音乐的 Lo\-fi 少女放入《星夜》的旋涡天空下。
+- **Starry Night Cat / 星夜猫咪** — The Starry Night / 星月夜 · LimeJello\_ · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1t95fge/starry_night_cat/>)<br>
+  A white cat looks up at a sky painted in the manner of The Starry Night\. / 一只白猫仰望以《星夜》笔触重绘的天空。
+- **Darth Vader in Van Gogh's starry night / 星夜中的达斯·维达** — The Starry Night / 星月夜 · Dr\_Singularity · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/uja6u9/darth_vader_in_van_goghs_starry_night/>)<br>
+  Darth Vader stands before the swirling sky of The Starry Night\. / 达斯·维达站在《星夜》的漩涡天空前。
+- **Cthulhu drawn in starry night / 星夜中的克苏鲁** — The Starry Night / 星月夜 · AwareHarry99 · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vabopc/cthulhu_drawn_in_starry_night/>)<br>
+  A grid of images places Cthulhu beneath a Starry Night sky\. / 用一组画面将克苏鲁加入《星夜》的漩涡天空。
+- **The Beatles crossing Abbey Road under Van Gogh's Starry Night / 星夜下的披头士** — The Starry Night / 星月夜 · SmokinHerb · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/zn5sws/the_beatles_crossing_abbey_road_under_van_goghs/>)<br>
+  The Beatles cross Abbey Road beneath the swirling sky of The Starry Night\. / 让披头士穿过斑马线，背景换成《星夜》的漩涡天空。
 - **The Kiss \(Gustav Klimt\) / The Kiss \(Gustav Klimt\)** — The Kiss / 吻 · lilac · ai-generated · [starryai](<https://starryai.com/app/user/lilac/creation/1020026565>)<br>
   starryai user lilac repaints The Kiss in Drawing style via AI image generator, a classic\-art remake on an AI platform\. / starryai 用户 lilac 以绘画风格提示词重绘《吻》，AI 图像生成平台上的经典名画复现。
 - **VIRTUAL AMERICAN GOTHIC / VIRTUAL AMERICAN GOTHIC** — American Gothic / 美国哥特式 · gala\_mirissa · ai-generated · [SuperRare](<https://superrare.com/artwork/eth/0xb932a70a57673d89f4acffbe830e8ed7f75fb9e0/american-gothic-46212>)<br>
