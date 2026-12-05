@@ -1,0 +1,135 @@
+- id: mona-lisa
+  title:
+    en: Mona Lisa
+    zh: 蒙娜丽莎
+  artist:
+    en: Leonardo da Vinci
+    zh: 列奥纳多·达·芬奇
+  year: c. 1503–1506
+  collection:
+    en: Louvre, Paris
+    zh: 卢浮宫，巴黎
+  image: art/mona-lisa.webp
+  source: https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1519, published before 1931
+  verified: '2026-12-05'
+- id: creation-of-adam
+  title:
+    en: The Creation of Adam
+    zh: 创造亚当
+  artist:
+    en: Michelangelo
+    zh: 米开朗基罗
+  year: c. 1511–1512
+  collection:
+    en: Sistine Chapel, Vatican City
+    zh: 西斯廷礼拜堂，梵蒂冈
+  image: art/creation-of-adam.webp
+  source: https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling,_Creation_of_Adam.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1564, published before 1931
+  verified: '2026-12-05'
+- id: girl-with-a-pearl-earring
+  title:
+    en: Girl with a Pearl Earring
+    zh: 戴珍珠耳环的少女
+  artist:
+    en: Johannes Vermeer
+    zh: 约翰内斯·维米尔
+  year: c. 1665
+  collection:
+    en: Mauritshuis, The Hague
+    zh: 莫瑞泰斯皇家美术馆，海牙
+  image: art/girl-with-a-pearl-earring.webp
+  source: https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Girl_with_a_Pearl_Earring_-_670_-_Mauritshuis.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1675, published before 1931
+  verified: '2026-12-05'
+- id: great-wave
+  title:
+    en: The Great Wave off Kanagawa
+    zh: 神奈川冲浪里
+  artist:
+    en: Katsushika Hokusai
+    zh: 葛饰北斋
+  year: c. 1830–1832
+  collection:
+    en: The Metropolitan Museum of Art, New York
+    zh: 大都会艺术博物馆，纽约
+  image: art/great-wave.webp
+  source: https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_also_known_as_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141063.jpg
+  rights: CC0, Metropolitan Museum of Art open access
+  verified: '2026-12-05'
+- id: starry-night
+  title:
+    en: The Starry Night
+    zh: 星月夜
+  artist:
+    en: Vincent van Gogh
+    zh: 文森特·梵高
+  year: '1889'
+  collection:
+    en: Museum of Modern Art, New York
+    zh: 现代艺术博物馆，纽约
+  image: art/starry-night.webp
+  source: https://commons.wikimedia.org/wiki/File:TheStarryNightByVincentVanGogh.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1890, published before 1931
+  verified: '2026-12-05'
+- id: scream
+  title:
+    en: The Scream
+    zh: 呐喊
+  artist:
+    en: Edvard Munch
+    zh: 爱德华·蒙克
+  year: '1893'
+  collection:
+    en: National Museum, Oslo
+    zh: 挪威国家博物馆，奥斯陆
+  image: art/scream.webp
+  source: https://commons.wikimedia.org/wiki/File:The_Scream_by_Edvard_Munch,_1893_-_Nasjonalgalleriet.png
+  rights: Wikimedia Commons PD-Art; artist died 1944, published before 1931
+  verified: '2026-12-05'
+- id: kiss
+  title:
+    en: The Kiss
+    zh: 吻
+  artist:
+    en: Gustav Klimt
+    zh: 古斯塔夫·克林姆特
+  year: 1907–1908
+  collection:
+    en: Belvedere, Vienna
+    zh: 美景宫，维也纳
+  image: art/kiss.webp
+  source: https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1918, published before 1931
+  verified: '2026-12-05'
+- id: american-gothic
+  title:
+    en: American Gothic
+    zh: 美国哥特式
+  artist:
+    en: Grant Wood
+    zh: 格兰特·伍德
+  year: '1930'
+  collection:
+    en: Art Institute of Chicago
+    zh: 芝加哥艺术博物馆
+  image: art/american-gothic.webp
+  source: https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_(1930).jpg
+  rights: Wikimedia Commons PD-Art; artist died 1942, published before 1931
+  verified: '2026-12-05'
+- id: grande-jatte
+  title:
+    en: A Sunday on La Grande Jatte — 1884
+    zh: 大碗岛的星期天下午
+  artist:
+    en: Georges Seurat
+    zh: 乔治·修拉
+  year: 1884–1886
+  collection:
+    en: Art Institute of Chicago
+    zh: 芝加哥艺术博物馆
+  image: art/grande-jatte.webp
+  source: https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1891, published before 1931
+  verified: '2026-12-05'

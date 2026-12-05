@@ -1,0 +1,20 @@
+id: mona-lisa-reddit-11ilq2x
+artwork: mona-lisa
+title:
+  en: Mona Lisa Reimagined in Different Ethnicities (Stable Diffusion + ControlNet)
+  zh: Mona Lisa Reimagined in Different Ethnicities (Stable Diffusion + ControlNet)
+commentary:
+  en: ControlNet locks the composition while faces and dress change, a visual argument
+    that one face can belong to everyone.
+  zh: 用 ControlNet 锁住构图后换掉面容与服饰，是「同一张脸属于所有人」的视觉论证。
+creator: unitom13
+creatorProfile: https://www.reddit.com/user/unitom13/
+postedAt: '2023-03-05'
+url: https://www.reddit.com/r/StableDiffusion/comments/11ilq2x/mona_lisa_reimagined_in_different_ethnicities/
+platform: Reddit
+sourceType: collected
+tags:
+- ai-generated
+display: link-only
+rights: none
+verified: '2026-12-05'

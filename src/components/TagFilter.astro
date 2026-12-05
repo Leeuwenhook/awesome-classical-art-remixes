@@ -1,0 +1,40 @@
+---
+import { t, tagLabel } from '../lib/site.mjs';
+
+interface Props { lang: 'en' | 'zh'; tags: string[]; target: string; legend: string; counts?: Record<string, number>; total: number; unit: [string, string] }
+const { lang, tags, target, legend, counts = {}, total, unit } = Astro.props;
+---
+<div class="tag-filter" data-filter-target={target}>
+  <p class="tag-filter-legend" id={`legend-${target}`}>{legend}</p>
+  <div class="chips" role="group" aria-labelledby={`legend-${target}`}>
+    <button type="button" class="chip" data-show-all aria-pressed="true">{t(lang, 'All', '全部')}</button>
+    {tags.map(tag => <button type="button" class="chip" data-tag={tag} aria-pressed="false">{tagLabel(lang, tag)}{counts[tag] != null && <span class="chip-count">{counts[tag]}</span>}</button>)}
+  </div>
+  <p class="tag-filter-status" aria-live="polite" data-unit-one={unit[0]} data-unit-many={unit[1]} data-total={total}>{t(lang, `Showing all ${total}`, `显示全部 ${total} ${unit[1]}`)}</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.tag-filter').forEach(box => {
+    const target = box.dataset.filterTarget;
+    const items = [...document.querySelectorAll<HTMLElement>(`[data-filter-group="${target}"] [data-tags]`)];
+    const status = box.querySelector<HTMLElement>('.tag-filter-status');
+    const empty = document.querySelector<HTMLElement>(`[data-filter-empty="${target}"]`);
+    const zh = document.documentElement.lang.startsWith('zh');
+    box.querySelectorAll<HTMLButtonElement>('.chip').forEach(chip => chip.addEventListener('click', () => {
+      const tag = chip.dataset.tag;
+      box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      let shown = 0;
+      for (const item of items) {
+        const match = chip.hasAttribute('data-show-all') || (item.dataset.tags ?? '').split(' ').includes(tag ?? '');
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      if (status) {
+        const unit = shown === 1 ? status.dataset.unitOne : status.dataset.unitMany;
+        status.textContent = chip.hasAttribute('data-show-all')
+          ? (zh ? `显示全部 ${shown} ${unit}` : `Showing all ${shown}`)
+          : (zh ? `${chip.textContent?.replace(/\d+$/, '')}：${shown} ${unit}` : `${shown} ${unit} tagged “${chip.firstChild?.textContent}”`);
+      }
+    }));
+  });
+</script>

@@ -1,0 +1,22 @@
+id: mona-lisa-reddit-ydz2jz
+artwork: mona-lisa
+title:
+  en: Someone showed me a similar picture generated with modular pieces of the Mona
+    Lisa painting
+  zh: Someone showed me a similar picture generated with modular pieces of the Mona
+    Lisa painting
+commentary:
+  en: Tiles generated separately then stitched back together, an early workflow classic
+    with 1.3k upvotes and a geeky reading of Mona Lisa as pixels.
+  zh: 把画面切成小块分别生成再拼回，1.3k 赞的早期工作流经典，也是「蒙娜丽莎由像素组成」的极客式解读。
+creator: Ringerill
+creatorProfile: https://www.reddit.com/user/Ringerill/
+postedAt: '2022-10-26'
+url: https://www.reddit.com/r/StableDiffusion/comments/ydz2jz/someone_showed_me_a_similar_picture_generated/
+platform: Reddit
+sourceType: collected
+tags:
+- ai-generated
+display: link-only
+rights: none
+verified: '2026-12-05'

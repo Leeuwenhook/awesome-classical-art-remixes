@@ -1,0 +1,63 @@
+---
+import Museum from '../../layouts/Museum.astro';
+import Frame from '../../components/Frame.astro';
+import TagFilter from '../../components/TagFilter.astro';
+import { loadData } from '../../../scripts/data.mjs';
+import { t, href, roman, roomName, langs } from '../../lib/site.mjs';
+
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as 'en' | 'zh';
+const { artworks, remixes } = loadData();
+const rooms = artworks.map((a, i) => ({ a, i, works: remixes.filter(r => r.artwork === a.id) }));
+const tags = [...new Set(remixes.flatMap(r => r.tags))].sort();
+const counts = Object.fromEntries(tags.map(tag => [tag, rooms.filter(room => room.works.some(r => r.tags.includes(tag))).length]));
+const realCount = remixes.filter(r => !r.example).length;
+---
+<Museum lang={lang}>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{t(lang, 'Permanent collection · An open curation', '常设展 · 开放策展')}</p>
+      <h1 class="hero-title">{t(lang, 'The classics,', '经典名画，')}<br /><em>{t(lang, 'reimagined.', '重新想象。')}</em></h1>
+      <p class="hero-lede">{t(lang, 'Public-domain masterpieces, each given a room of its own. Inside, the originals hang beside the remixes they have inspired — credited, linked, and open to correction.', '公版名画各占一间展厅。厅内，原作与它启发的二创并肩陈列——署名清楚、来源可查、随时可更正。')}</p>
+      <dl class="hero-facts">
+        <div><dt>{t(lang, 'Rooms', '展厅')}</dt><dd>{artworks.length}</dd></div>
+        <div><dt>{t(lang, 'Remixes', '二创')}</dt><dd>{realCount}</dd></div>
+        <div><dt>{t(lang, 'Languages', '语言')}</dt><dd>2</dd></div>
+      </dl>
+      <p class="hero-note">{t(lang, 'The collection is being assembled. Example entries are clearly marked.', '馆藏正在筹备，示例条目均有明确标记。')}</p>
+    </div>
+    <nav class="directory" aria-labelledby="directory-title">
+      <p class="directory-title" id="directory-title">{t(lang, 'Floor directory', '馆内指引')}</p>
+      <ol>
+        {rooms.map(({ a, i }) => <li><a href={href(lang, `hall/${a.id}/`)}><span class="directory-no">{roman(i + 1)}</span><span class="directory-name">{a.title[lang]}</span><span class="directory-artist">{a.artist[lang]}</span></a></li>)}
+      </ol>
+    </nav>
+  </section>
+
+  <section class="halls" aria-labelledby="halls-title">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">{t(lang, 'The galleries', '展厅')}</p>
+        <h2 id="halls-title">{t(lang, 'Rooms for conversation', '展厅里的对话')}</h2>
+      </div>
+      <TagFilter lang={lang} tags={tags} target="halls" counts={counts} total={rooms.length}
+        legend={t(lang, 'Visit by theme', '按主题参观')} unit={[t(lang, 'room', '间展厅'), t(lang, 'rooms', '间展厅')]} />
+    </header>
+    <ol class="hall-grid" data-filter-group="halls">
+      {rooms.map(({ a, i, works }) => (
+        <li class="hall" data-tags={[...new Set(works.flatMap(r => r.tags))].join(' ')}>
+          <a class="hall-link" href={href(lang, `hall/${a.id}/`)}>
+            <div class="wall"><Frame image={a.image} alt={a.title[lang]} eager={i < 3} sizes="(max-width: 700px) 80vw, (max-width: 1100px) 40vw, 300px" /></div>
+            <div class="wall-label">
+              <p class="wall-label-room">{roomName(lang, i)}</p>
+              <h3 class="wall-label-title">{a.title[lang]}</h3>
+              <p class="wall-label-artist">{a.artist[lang]}<span aria-hidden="true">, </span>{a.year}</p>
+              <p class="wall-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} on view`, `${works.length} 件二创陈列中`) : t(lang, 'Awaiting its first remix', '虚位以待')}{works.some(r => r.example) && t(lang, ' (includes examples)', '（含示例）')}<span class="enter" aria-hidden="true">→</span></p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="filter-empty" data-filter-empty="halls" hidden>{t(lang, 'No rooms match this theme yet.', '暂无符合该主题的展厅。')}</p>
+  </section>
+</Museum>

@@ -1,0 +1,71 @@
+---
+import '../styles/gallery.css';
+import { t, href, repo } from '../lib/site.mjs';
+
+interface Props { lang: 'en' | 'zh'; title?: string; description?: string; path?: string; preload?: { srcset: string; sizes: string } }
+const { lang, title, description, path = '', preload } = Astro.props;
+const zh = lang === 'zh';
+const museum = t(lang, 'Classical Art Remixes', '名画二创美术馆');
+const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — a museum of the classics, reimagined', '名画二创美术馆 · 经典名画，重新想象');
+---
+<!doctype html>
+<html lang={zh ? 'zh-Hans' : 'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description ?? t(lang, 'A bilingual index of classical art and its remixes.', '古典名画与二创作品的双语索引。')} />
+  <meta name="theme-color" content="#f3eee3" />
+  <link rel="alternate" hreflang="en" href={href('en', path)} />
+  <link rel="alternate" hreflang="zh-Hans" href={href('zh', path)} />
+  {preload && <link rel="preload" as="image" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href={`https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;600&display=swap`} />
+</head>
+<body class={zh ? 'is-zh' : 'is-en'}>
+  <a class="skip" href="#main">{t(lang, 'Skip to content', '跳到正文')}</a>
+  <div class="notice-strip"><p>{t(lang, 'Open every day · Free admission · Public-domain originals', '每日开放 · 免费入场 · 原作均属公有领域')}</p></div>
+  <header class="masthead">
+    <a class="mark" href={href(lang)}>
+      <span class="mark-seal" aria-hidden="true">名</span>
+      <span class="mark-text">
+        <span class="mark-name">{museum}</span>
+        <span class="mark-sub">{t(lang, '名画二创美术馆', 'Museum of Classical Art Remixes')}</span>
+      </span>
+    </a>
+    <nav class="lang" aria-label={t(lang, 'Language', '语言')}>
+      <a href={href('zh', path)} lang="zh-Hans" aria-current={zh ? 'page' : undefined}>中文</a>
+      <span aria-hidden="true">·</span>
+      <a href={href('en', path)} lang="en" aria-current={!zh ? 'page' : undefined}>EN</a>
+    </nav>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <section class="desk" aria-labelledby="desk-title">
+        <p class="eyebrow">{t(lang, 'Visitor services', '服务台')}</p>
+        <h2 id="desk-title">{t(lang, 'Help us hang the next work', '一起布置下一面墙')}</h2>
+        <div class="desk-cards">
+          <a class="desk-card" href={`${repo}/issues/new?template=submit-remix.yml`}>
+            <span class="desk-kicker">{t(lang, 'Submissions', '投稿')}</span>
+            <strong>{t(lang, 'Submit a remix', '推荐一件二创')}</strong>
+            <span>{t(lang, 'Credit the creator, link the original post, and we will review it for the collection.', '写明作者与原帖链接，我们会审核后收入馆藏。')}</span>
+            <span class="desk-go" aria-hidden="true">→</span>
+          </a>
+          <a class="desk-card" href={`${repo}/issues/new?template=takedown.yml`}>
+            <span class="desk-kicker">{t(lang, 'Rights & corrections', '更正与下架')}</span>
+            <strong>{t(lang, 'Request a correction or removal', '申请更正或下架')}</strong>
+            <span>{t(lang, 'Creators can ask for any entry to be corrected or taken down.', '创作者可随时要求更正或撤下任何条目。')}</span>
+            <span class="desk-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="desk-links"><a href={`${repo}/blob/main/TAKEDOWN.md`}>{t(lang, 'Removal policy', '下架政策')}</a><a href={`${repo}/blob/main/CONTRIBUTING.md`}>{t(lang, 'Contribution guide', '投稿指南')}</a><a href={repo}>GitHub ↗</a></p>
+      </section>
+      <p class="fine">{museum} · {t(lang, 'Site code and metadata MIT. Originals in the public domain; remixes remain the property of their creators.', '站点代码与元数据采用 MIT 许可；原作属公有领域，二创版权归原作者所有。')}</p>
+    </div>
+  </footer>
+</body>
+</html>

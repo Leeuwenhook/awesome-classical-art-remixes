@@ -1,0 +1,16 @@
+---
+import { localImage } from '../lib/site.mjs';
+
+interface Props { image?: string; src?: string; alt: string; variant?: 'gilt' | 'ebony'; sizes?: string; eager?: boolean; class?: string; width?: number; height?: number }
+const { image, src, alt, variant = 'gilt', sizes = '(max-width: 700px) 90vw, 33vw', eager = false, class: extra = '', width, height } = Astro.props;
+// Local artworks get responsive thumbnails; external (collected) images are shown as-is.
+const img = image ? await localImage(image) : { src, srcset: undefined, width, height };
+---
+<figure class:list={['frame', `frame--${variant}`, extra]} style={img.width && img.height ? `--ar: ${img.width} / ${img.height}` : undefined}>
+  <div class="frame-mat">
+    <img src={img.src} srcset={img.srcset} sizes={img.srcset ? sizes : undefined} width={img.width} height={img.height} alt={alt}
+      loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined}
+      referrerpolicy={image ? undefined : 'no-referrer'} />
+  </div>
+  <slot />
+</figure>

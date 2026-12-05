@@ -1,0 +1,14 @@
+---
+import HallPage from '../../../../components/HallPage.astro';
+import { loadData } from '../../../../../scripts/data.mjs';
+import { langs } from '../../../../lib/site.mjs';
+
+export function getStaticPaths() {
+  const { artworks, remixes } = loadData();
+  const rooms = artworks.map((a, i) => ({ a, i, works: remixes.filter(r => r.artwork === a.id) }));
+  return langs.flatMap(lang => rooms.map((room, i) => ({ params: { lang, id: room.a.id }, props: { room, prev: rooms[i - 1], next: rooms[i + 1] } })));
+}
+const lang = Astro.params.lang as 'en' | 'zh';
+const { room, prev, next } = Astro.props;
+---
+<HallPage lang={lang} artwork={room.a} index={room.i} works={room.works} prev={prev} next={next} path={`hall/${room.a.id}/`} />
