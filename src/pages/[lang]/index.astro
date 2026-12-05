@@ -52,7 +52,7 @@ const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)
         <li class="gallery-card" data-tags={[...new Set(works.flatMap(r => r.tags))].join(' ')}>
           <a href={href(lang, `hall/${a.id}/`)}>
             <div class="thumb">
-              <Frame image={a.image} alt={a.title[lang]} eager={i < 3} sizes="(max-width: 620px) 46vw, (max-width: 900px) 30vw, 300px" class="frame--plain" />
+              <Frame image={a.image} alt={a.title[lang]} eager={i < 3} sizes="(max-width: 620px) 48vw, (max-width: 900px) 46vw, 360px" class="frame--plain" />
               <span class="count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'}`, `${works.length} 件二创`) : t(lang, 'Awaiting', '虚位以待')}{works.some(r => r.example) && t(lang, ' · examples', ' · 含示例')}</span>
             </div>
             <div class="card-copy">
