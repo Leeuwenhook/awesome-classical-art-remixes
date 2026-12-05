@@ -4,12 +4,14 @@ import Frame from './Frame.astro';
 import RemixCard from './RemixCard.astro';
 import TagFilter from './TagFilter.astro';
 import { t, href, repo, roomName, roman, localImage } from '../lib/site.mjs';
+import { submitRemixUrl } from '../lib/issues.mjs';
 
 interface Props { lang: 'en' | 'zh'; artwork: any; index: number; works: any[]; prev?: any; next?: any; path: string; srcdocs?: Record<string, string>; compareHref?: (id: string) => string }
 const { lang, artwork: a, index, works, prev, next, path, srcdocs = {}, compareHref } = Astro.props;
 const tags = [...new Set(works.flatMap(r => r.tags))].sort();
 const sizes = '(max-width: 900px) 92vw, 56vw';
 const hero = await localImage(a.image);
+const submitUrl = submitRemixUrl(a);
 ---
 <Museum lang={lang} title={a.title[lang]} path={path} preload={{ srcset: hero.srcset, sizes }}
   description={t(lang, `${a.title.en} by ${a.artist.en}, and the remixes it has inspired.`, `${a.artist.zh}《${a.title.zh}》及其二创作品。`)}>
@@ -35,6 +37,7 @@ const hero = await localImage(a.image);
       <p><a class="text-link" href={a.source} rel="noopener">{t(lang, 'Image source & public-domain basis', '图源与公版依据')} ↗</a></p>
       <p class="museum-label-count">{works.length ? t(lang, `${works.length} ${works.length === 1 ? 'remix' : 'remixes'} in this room`, `本厅陈列 ${works.length} 件二创`) : t(lang, 'No remixes hung yet', '本厅暂无二创')}{works.some(r => r.example) && t(lang, ' (includes examples)', '（含示例）')}</p>
       {works.length > 0 && <a class="btn btn--ink" href="#remixes">{t(lang, 'See the remixes', '观看二创')} ↓</a>}
+      <p><a class="text-link" href={submitUrl}>{t(lang, 'Submit a remix', '推荐一件二创')}</a></p>
     </aside>
   </section>
 
@@ -58,7 +61,7 @@ const hero = await localImage(a.image);
         <div>
           <h3>{t(lang, 'This wall is waiting', '这面墙虚位以待')}</h3>
           <p>{t(lang, 'Know a remix of this painting that deserves a place here? Tell us who made it and where it was posted.', '见过这幅画值得收藏的二创？告诉我们作者是谁、发布在哪里。')}</p>
-          <a class="btn btn--ink" href={`${repo}/issues/new?template=submit-remix.yml`}>{t(lang, 'Submit a remix', '推荐一件二创')}</a>
+          <a class="btn btn--ink" href={submitUrl}>{t(lang, 'Submit a remix', '推荐一件二创')}</a>
         </div>
       </div>
     )}

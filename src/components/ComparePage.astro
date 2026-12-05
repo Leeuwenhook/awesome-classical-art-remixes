@@ -2,7 +2,8 @@
 import Museum from '../layouts/Museum.astro';
 import Frame from './Frame.astro';
 import RemixMedia from './RemixMedia.astro';
-import { t, href, repo, roomName, tagLabel, localImage, collectedImage } from '../lib/site.mjs';
+import { t, href, roomName, tagLabel, localImage, collectedImage } from '../lib/site.mjs';
+import { takedownUrl } from '../lib/issues.mjs';
 
 interface Props { lang: 'en' | 'zh'; artwork: any; index: number; remix: any; path: string; hallHref?: string; srcdoc?: string }
 const { lang, artwork: a, index, remix: r, path, hallHref = href(lang, `hall/${a.id}/`), srcdoc } = Astro.props;
@@ -68,7 +69,7 @@ const remixSrc = downloaded ?? (r.display === 'self-hosted' && !(r.sourceType ==
     <p class="note-actions">
       <a class="btn btn--ink" href={hallHref}>← {t(lang, `Back to ${roomName(lang, index)}`, `返回${roomName(lang, index)}`)}</a>
       <a class="text-link" href={r.url} rel="noopener">{t(lang, 'Original post', '查看原帖')} ↗</a>
-      <a class="text-link text-link--quiet" href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Correction or removal', '更正或下架')}</a>
+      <a class="text-link text-link--quiet" href={takedownUrl(lang, a.id, r.id)}>{t(lang, 'Correction or removal', '更正或下架')}</a>
     </p>
     <p class="label-rights">{r.rights}</p>
   </section>
