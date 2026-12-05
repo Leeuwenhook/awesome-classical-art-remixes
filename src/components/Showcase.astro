@@ -49,7 +49,8 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     let at = 0;
     let timer = 0;
     let userPaused = reduced.matches; // reduced motion: start paused, the visitor can still press play
-    let hover = false;
+    let pointerHold = false;
+    let focusHold = false;
     const go = (to: number) => {
       at = (to + slides.length) % slides.length;
       slides.forEach((slide, i) => {
@@ -64,7 +65,7 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     };
     const sync = () => {
       clearInterval(timer);
-      const running = !userPaused && !hover && !document.hidden && slides.length > 1;
+      const running = !userPaused && !pointerHold && !focusHold && !document.hidden && slides.length > 1;
       box.classList.toggle('is-running', running);
       toggle.setAttribute('aria-pressed', String(userPaused));
       toggle.setAttribute('aria-label', (userPaused ? toggle.dataset.play : toggle.dataset.pause) ?? '');
@@ -76,10 +77,10 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     toggle.addEventListener('click', () => { userPaused = !userPaused; restartBar(); sync(); });
     // Hovering or focusing the artwork itself holds it; the controls stay responsive.
     const stage = box.querySelector<HTMLElement>('.showcase-stage')!;
-    stage.addEventListener('pointerenter', () => { hover = true; sync(); });
-    stage.addEventListener('pointerleave', () => { hover = false; restartBar(); sync(); });
-    stage.addEventListener('focusin', () => { hover = true; sync(); });
-    stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget as Node)) { hover = false; sync(); } });
+    stage.addEventListener('pointerenter', () => { pointerHold = true; sync(); });
+    stage.addEventListener('pointerleave', () => { pointerHold = false; restartBar(); sync(); });
+    stage.addEventListener('focusin', () => { focusHold = true; sync(); });
+    stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget as Node)) { focusHold = false; sync(); } });
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', () => { if (reduced.matches) userPaused = true; sync(); });
     sync();

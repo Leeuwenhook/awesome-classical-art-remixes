@@ -202,6 +202,7 @@ main { display: block; }
 
 /* Masonry: three columns, two on tablets and phones, one on the narrowest screens. */
 .masonry { column-count: 3; column-gap: 14px; }
+.masonry[aria-busy] { cursor: progress; }
 .tile { break-inside: avoid; margin: 0 0 14px; background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .2s var(--ease), border-color .2s; animation: tile-in .6s var(--ease) backwards; }
 .tile:hover { transform: translateY(-3px); border-color: var(--line-strong); }
 .tile:hover .media-link img { transform: scale(1.03); }

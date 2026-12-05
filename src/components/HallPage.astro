@@ -103,14 +103,24 @@ const count = works.length;
     const cache = new Map<string, Promise<Element | null>>();
     let current = '';
     const visible = () => [...new Set([...grid.querySelectorAll<HTMLElement>('.tile:not([hidden])')].map(tile => tile.querySelector<HTMLAnchorElement>('a[data-lightbox]')?.href).filter(Boolean) as string[])];
+    // A slow or failed request falls back to ordinary navigation after a few seconds,
+    // and is dropped from the cache so a later click tries again.
     const load = (url: string) => {
-      if (!cache.has(url)) cache.set(url, fetch(url).then(res => (res.ok ? res.text() : Promise.reject(res.status)))
-        .then(html => new DOMParser().parseFromString(html, 'text/html').querySelector('.work')).catch(() => null));
+      if (!cache.has(url)) {
+        const request = fetch(url, { signal: AbortSignal.timeout(6000) })
+          .then(res => (res.ok ? res.text() : Promise.reject(res.status)))
+          .then(html => new DOMParser().parseFromString(html, 'text/html').querySelector('.work'))
+          .catch(() => null);
+        request.then(work => { if (!work) cache.delete(url); });
+        cache.set(url, request);
+      }
       return cache.get(url)!;
     };
     const show = async (url: string) => {
       current = url;
+      grid.setAttribute('aria-busy', 'true');
       const work = await load(url);
+      grid.removeAttribute('aria-busy');
       if (current !== url) return;
       if (!work) { location.assign(url); return; }
       body.replaceChildren(document.importNode(work, true));
