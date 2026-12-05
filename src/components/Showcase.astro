@@ -16,7 +16,7 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
 {slides.length > 0 && (
   <section class="showcase" aria-roledescription="carousel" aria-labelledby="showcase-title" data-interval="5200">
     <p class="showcase-title" id="showcase-title">{t(lang, 'AI remixes on view', 'AI 二创轮展')}</p>
-    <div class="showcase-stage" aria-live="off">
+    <div class="showcase-stage" id="showcase-stage" aria-live="off">
       {slides.map(({ r, img }, i) => (
         <a class="slide" href={href(lang, workPath(r))} aria-roledescription="slide" aria-label={t(lang, `${i + 1} of ${slides.length}: ${r.title.en} by ${r.creator}`, `第 ${i + 1} 张，共 ${slides.length} 张：${r.creator}《${r.title.zh}》`)}
           data-active={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : '-1'}>
@@ -29,6 +29,12 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
           </span>
         </a>
       ))}
+      {slides.length > 1 && (
+        <>
+          <button class="showcase-nav showcase-nav--prev" type="button" data-step="-1" aria-controls="showcase-stage" aria-label={t(lang, 'Previous remix', '上一张二创')}><span aria-hidden="true">‹</span></button>
+          <button class="showcase-nav showcase-nav--next" type="button" data-step="1" aria-controls="showcase-stage" aria-label={t(lang, 'Next remix', '下一张二创')}><span aria-hidden="true">›</span></button>
+        </>
+      )}
     </div>
   </section>
 )}
@@ -77,8 +83,17 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     const stage = box.querySelector<HTMLElement>('.showcase-stage')!;
     stage.addEventListener('pointerenter', () => { pointerHold = true; sync(); });
     stage.addEventListener('pointerleave', () => { pointerHold = false; sync(); });
-    stage.addEventListener('focusin', () => { focusHold = true; sync(); });
+    // Keyboard focus holds the rotation; a mouse or touch press on the arrows does not, so the
+    // carousel resumes once the pointer leaves instead of waiting for the button to blur.
+    stage.addEventListener('focusin', event => { focusHold = (event.target as HTMLElement).matches(':focus-visible'); sync(); });
     stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget as Node)) { focusHold = false; sync(); } });
+    // Previous / next arrows: step once, announce the new slide, and restart the rotation timer.
+    box.querySelectorAll<HTMLButtonElement>('.showcase-nav').forEach(button => button.addEventListener('click', () => {
+      stage.setAttribute('aria-live', 'polite');
+      go(at + Number(button.dataset.step));
+      sync();
+    }));
+    stage.addEventListener('pointerleave', () => stage.setAttribute('aria-live', 'off'));
     document.addEventListener('visibilitychange', sync);
     sync();
   });

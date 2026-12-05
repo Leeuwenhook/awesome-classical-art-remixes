@@ -4,7 +4,7 @@ import Frame from '../../components/Frame.astro';
 import Showcase from '../../components/Showcase.astro';
 import TagFilter from '../../components/TagFilter.astro';
 import { loadData } from '../../../scripts/data.mjs';
-import { t, href, repo, roomName, cnNumber, langs } from '../../lib/site.mjs';
+import { t, href, repo, roomName, langs } from '../../lib/site.mjs';
 
 export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as 'en' | 'zh';
@@ -28,18 +28,15 @@ const realCount = remixes.filter(r => !r.example).length;
       <dl class="hero-facts">
         <div><dt>{t(lang, 'Rooms', '展厅')}</dt><dd>{artworks.length}</dd></div>
         <div><dt>{t(lang, 'Remixes', '二创')}</dt><dd>{realCount}</dd></div>
-        <div><dt>{t(lang, 'Languages', '语言')}</dt><dd>2</dd></div>
       </dl>
     </div>
     <Showcase lang={lang} artworks={artworks} remixes={remixes} />
   </section>
 
-  <section class="halls" id="galleries" aria-labelledby="halls-title">
+  <section class="halls" id="galleries" aria-labelledby="halls-label">
     <header class="section-head">
       <div>
-        <p class="eyebrow">{t(lang, 'The collection', '馆藏精选')}</p>
-        <h2 id="halls-title">{t(lang, `${artworks.length} masterpieces, countless reimaginings`, `${cnNumber(artworks.length)}幅名作，无限新想象`)}</h2>
-        <p class="section-note">{t(lang, 'Choose a painting to step inside its gallery.', '选择一幅名作，走进它的专属展厅。')}</p>
+        <p class="eyebrow" id="halls-label">{t(lang, 'The collection', '馆藏精选')}</p>
       </div>
       <TagFilter lang={lang} tags={tags} target="halls" counts={counts} total={rooms.length}
         legend={t(lang, 'Visit by theme', '按主题参观')} unit={[t(lang, 'room', '间展厅'), t(lang, 'rooms', '间展厅')]} />
