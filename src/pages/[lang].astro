@@ -1,12 +1,13 @@
 ---
 import { loadData, embedUrl } from '../../scripts/data.mjs';
+import '../styles/gallery.css';
 export function getStaticPaths() { return [{params: {lang: 'en'}}, {params: {lang: 'zh'}}]; }
 const lang = Astro.params.lang;
 const zh = lang === 'zh';
 const { artworks, remixes } = loadData();
 const t = (en, cn) => zh ? cn : en;
 const repo = 'https://github.com/Leeuwenhook/awesome-classical-art-remixes';
-const base = import.meta.env.BASE_URL;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const tags = [...new Set(remixes.flatMap(r => r.tags))].sort();
 ---
 <!doctype html>
@@ -35,8 +36,5 @@ const tags = [...new Set(remixes.flatMap(r => r.tags))].sort();
   };
   painting?.addEventListener('change', filter); tag?.addEventListener('change', filter);
 </script>
-<style>
-  :global(*){box-sizing:border-box}:global(html){scroll-behavior:smooth}:global(body){margin:0;background:#f5f2ea;color:#242720;font-family:Arial,sans-serif}:global(a){color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}header,main,footer{max-width:1440px;margin:auto}header{padding:25px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbc9bc}.brand{font-weight:bold;text-decoration:none;letter-spacing:.04em}.brand span{color:#b06545}nav{display:flex;gap:24px;font-size:13px}nav a[aria-current]{font-weight:bold}.hero{padding:100px 5% 110px;background:radial-gradient(ellipse at 82% 46%,#ded3be 0,transparent 43%)}.eyebrow,.number{font-size:11px;letter-spacing:.18em;font-weight:bold;color:#96634d}.hero h1{font:normal clamp(52px,8vw,108px)/.95 Georgia,serif;letter-spacing:-.05em;margin:28px 0}.hero h1 em{font-weight:normal;color:#a65e42}.hero>p:not(.eyebrow){max-width:550px;line-height:1.7;color:#5c6056}.button{display:inline-block;margin-top:22px;padding:15px 21px;background:#252b23;color:white;text-decoration:none;font-size:13px}#collection{padding:68px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px}.section-head h2{font:normal clamp(32px,4vw,50px) Georgia,serif;margin:12px 0}.section-head>p{color:#666b60}.filters{display:flex;gap:14px;margin:35px 0}.filters label{font-size:12px;color:#63685c}.filters select{display:block;margin-top:8px;background:transparent;border:1px solid #aaa99b;padding:10px;min-width:190px}.artwork{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #cbc9bc;padding:38px 0;gap:5%}.artwork[hidden],.remix[hidden]{display:none}.image-wrap{background:#e5dfd3;display:flex;align-items:center;justify-content:center;min-height:300px;padding:20px}.image-wrap img{max-width:100%;max-height:520px;object-fit:contain}.detail h3{font:normal clamp(29px,3vw,42px) Georgia,serif;margin:18px 0 8px}.artist,.source{color:#696e62;line-height:1.5;font-size:13px}.source{font-size:11px}.remixes{border-top:1px solid #d4d0c3;margin-top:30px}.remixes h4{font:normal 22px Georgia,serif}.empty{color:#85877e;font-style:italic}.remix{padding:20px;background:#e8e5da;line-height:1.55;font-size:14px}.remix h5{font:normal 22px Georgia,serif;margin:8px 0}.badge{font-size:10px;letter-spacing:.08em;font-weight:bold;color:#9a5138}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tags span{font-size:11px;border:1px solid #aaa99b;padding:4px 8px}footer{padding:40px 5%;border-top:1px solid #cbc9bc;display:flex;justify-content:space-between;font-size:13px}footer div{display:flex;gap:20px;flex-wrap:wrap}@media(max-width:700px){header{align-items:flex-start;gap:20px}.brand{max-width:180px}nav{gap:12px}.hero{padding:75px 5%}.section-head{display:block}.filters{flex-wrap:wrap}.artwork{grid-template-columns:1fr;gap:20px}.image-wrap{min-height:230px}footer{display:block}footer div{margin-top:25px}}
-  .remix-image{display:block;max-width:100%;max-height:380px;object-fit:contain}.remix iframe{width:100%;height:460px;border:0;background:white}
-</style>
+
 </body></html>
