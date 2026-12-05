@@ -58,10 +58,12 @@ for (const lang of ['en', 'zh']) {
     if (!html.includes(`"${path}"`)) throw new Error(`Missing ${path} in ${lang} page`);
   }
   checkSocialMeta(homeFile, html, lang);
-  if (hasEligiblePreview && (!html.includes('data-random-work') || !html.includes('id="random-work-urls"'))) {
+  const hasRandomButton = /<a\b[^>]*\bdata-random-work\b/.test(html);
+  const hasRandomList = /<script\b[^>]*\bid="random-work-urls"/.test(html);
+  if (hasEligiblePreview && (!hasRandomButton || !hasRandomList)) {
     throw new Error(`Missing random work button or URL list in ${homeFile}`);
   }
-  if (!hasEligiblePreview && (html.includes('data-random-work') || html.includes('id="random-work-urls"'))) {
+  if (!hasEligiblePreview && (hasRandomButton || hasRandomList)) {
     throw new Error(`Unexpected random work controls in ${homeFile} with no eligible previews`);
   }
 
