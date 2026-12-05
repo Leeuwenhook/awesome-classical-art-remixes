@@ -1,6 +1,7 @@
 ---
 import RemixMedia from './RemixMedia.astro';
-import { t, href, repo, tagLabel, collectedImage } from '../lib/site.mjs';
+import { t, href, tagLabel, collectedImage } from '../lib/site.mjs';
+import { takedownUrl } from '../lib/issues.mjs';
 
 interface Props { remix: any; lang: 'en' | 'zh'; artworkId: string; srcdoc?: string; compareHref?: string }
 const { remix: r, lang, artworkId, srcdoc, compareHref } = Astro.props;
@@ -22,7 +23,7 @@ const display = collectedImage(r) ? t(lang, 'Image on view', '站内陈列') : r
     <p class="label-actions">
       <a class="btn btn--ink" href={compareHref ?? href(lang, `hall/${artworkId}/compare/${r.id}/`)}>{t(lang, 'Compare side by side', '与原作并排对照')}</a>
       <a class="btn btn--ink" href={r.url} rel="noopener">{t(lang, 'View original post', '查看原帖')} ↗</a>
-      <a class="text-link text-link--quiet" href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Correction or removal', '更正或下架')}</a>
+      <a class="text-link text-link--quiet" href={takedownUrl(lang, artworkId, r.id)}>{t(lang, 'Correction or removal', '更正或下架')}</a>
     </p>
     <p class="label-rights">{r.license && <><a href={r.license.url} rel="license noopener">{r.license.name}</a><span> · </span></>}{r.rights}</p>
   </div>

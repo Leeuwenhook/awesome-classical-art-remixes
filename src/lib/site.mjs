@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { existsSync } from 'node:fs';
 import { imageSourceKey } from '../../scripts/data.mjs';
 
-export const repo = 'https://github.com/Leeuwenhook/awesome-classical-art-remixes';
+export { repo } from './issues.mjs';
 export const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 export const langs = ['en', 'zh'];
 export const thumbWidths = [480, 800];
