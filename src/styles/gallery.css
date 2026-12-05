@@ -167,6 +167,21 @@ main { display: block; }
 .chip-count { font-size: 10px; opacity: .75; }
 .tag-filter-status { font-size: 12px; color: var(--muted); }
 .filter-empty { padding: 30px; text-align: center; color: var(--muted); }
+.filter-empty .hall-filter-reset { margin-top: 10px; }
+
+/* ---------- Hall lightweight filter bar ---------- */
+.hall-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 0; margin: 0 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hall-filter-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.hall-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hall-filter-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.is-zh .hall-filter-label { letter-spacing: .12em; font-size: 11px; }
+.hall-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hall-filter .chip { min-height: 30px; padding: 3px 10px; background: var(--white); font-size: 12px; transition: background .2s, color .2s, border-color .2s; }
+.hall-filter .chip:hover { border-color: var(--green); color: var(--green); }
+.hall-filter .chip[aria-pressed='true'] { background: var(--green); border-color: var(--green); color: #fff; }
+.hall-filter-meta { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.hall-filter-status { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hall-filter-reset { background: transparent; border: 0; border-bottom: 1px solid var(--green); padding: 0 0 2px; font-size: 12px; }
 
 /* ---------- Hall (gallery room) ---------- */
 .back { display: inline-block; color: var(--green); font-size: 13px; margin: 26px 0 19px; }
@@ -370,6 +385,8 @@ main { display: block; }
   .painting-sub { font-size: 10px; }
   .detail-head { align-items: flex-start; flex-direction: column; gap: 10px; }
   .detail-head h1 { font-size: 36px; }
+  .hall-filter { gap: 10px 14px; padding: 10px 0; }
+  .hall-filter-meta { margin-left: 0; }
   .masonry { column-gap: 9px; }
   .tile { margin-bottom: 9px; }
   .tile-body { padding: 10px; }

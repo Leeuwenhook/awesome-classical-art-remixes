@@ -1,14 +1,72 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { loadData } from './data.mjs';
 
+const site = 'https://leeuwenhook.github.io';
 const base = '/awesome-classical-art-remixes/';
-const { artworks } = loadData();
+const originBase = `${site}${base}`;
+const { artworks, remixes } = loadData();
+
+function metaContent(html, attr, name) {
+  const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]+)"`, 'i');
+  const match = html.match(re);
+  if (!match) throw new Error(`Missing <meta ${attr}="${name}">`);
+  return match[1];
+}
+
+function checkSocialMeta(file, html, lang) {
+  for (const prop of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:locale']) {
+    metaContent(html, 'property', prop);
+  }
+  for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
+    metaContent(html, 'name', name);
+  }
+  const locale = metaContent(html, 'property', 'og:locale');
+  const expectedLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
+  if (locale !== expectedLocale) throw new Error(`${file}: expected og:locale ${expectedLocale}, got ${locale}`);
+
+  const card = metaContent(html, 'name', 'twitter:card');
+  if (card !== 'summary_large_image') throw new Error(`${file}: expected twitter:card summary_large_image, got ${card}`);
+
+  const ogUrl = metaContent(html, 'property', 'og:url');
+  if (!ogUrl.startsWith(originBase)) throw new Error(`${file}: og:url is not absolute under ${originBase}: ${ogUrl}`);
+
+  for (const [attr, key] of [['property', 'og:image'], ['name', 'twitter:image']]) {
+    const imgUrl = metaContent(html, attr, key);
+    if (!imgUrl.startsWith(originBase)) throw new Error(`${file}: ${key} is not absolute under ${originBase}: ${imgUrl}`);
+    const rel = imgUrl.slice(originBase.length);
+    if (!existsSync(`dist/${rel}`)) throw new Error(`${file}: ${key} target does not exist in dist/: ${rel}`);
+  }
+}
+
+if (!existsSync('dist/og-cover.jpg')) throw new Error('Missing generated dist/og-cover.jpg');
+
 for (const lang of ['en', 'zh']) {
-  const html = readFileSync(`dist/${lang}/index.html`, 'utf8');
+  const homeFile = `dist/${lang}/index.html`;
+  const html = readFileSync(homeFile, 'utf8');
   for (const path of [...artworks.map(a => `${base}${a.image}`), `${base}en/`, `${base}zh/`]) {
     if (!html.includes(`"${path}"`)) throw new Error(`Missing ${path} in ${lang} page`);
   }
+  checkSocialMeta(homeFile, html, lang);
+  if (!html.includes('data-random-work') || !html.includes('id="random-work-urls"')) {
+    throw new Error(`Missing random work button or URL list in ${homeFile}`);
+  }
+
+  for (const a of artworks) {
+    const hallFile = `dist/${lang}/hall/${a.id}/index.html`;
+    checkSocialMeta(hallFile, readFileSync(hallFile, 'utf8'), lang);
+  }
+  for (const r of remixes) {
+    const workFile = `dist/${lang}/hall/${r.artwork}/work/${r.id}/index.html`;
+    checkSocialMeta(workFile, readFileSync(workFile, 'utf8'), lang);
+  }
 }
+
 const redirect = readFileSync('dist/index.html', 'utf8');
-if (!redirect.includes(`${base}en/`)) throw new Error('Root redirect misses the repository base path');
-console.log('Built image and language paths use the Pages base.');
+if (redirect.includes('content="2;')) throw new Error('Root redirect still has a 2-second refresh delay');
+if (!redirect.includes(`content="0;url=${base}en/"`)) throw new Error('Root redirect misses 0-second noscript refresh');
+if (!redirect.includes('location.replace')) throw new Error('Root redirect misses immediate location.replace script');
+if (!redirect.includes(`${base}en/`) || !redirect.includes(`${base}zh/`)) {
+  throw new Error('Root redirect misses repository base path for en/ or zh/');
+}
+
+console.log('Built image, language, redirect, and social meta checks passed.');

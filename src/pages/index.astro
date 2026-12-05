@@ -1,3 +1,48 @@
 ---
-return Astro.redirect(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/en/`, 302);
+import { base } from '../lib/site.mjs';
+
+const enHref = `${base}en/`;
+const zhHref = `${base}zh/`;
 ---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome Classical Art Remixes · 名画二创美术馆</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <link rel="alternate" hreflang="en" href={enHref} />
+  <link rel="alternate" hreflang="zh-Hans" href={zhHref} />
+  <script is:inline define:vars={{ enHref, zhHref }}>
+    (function () {
+      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      var first = '';
+      for (var i = 0; i < list.length; i++) {
+        if (list[i]) { first = String(list[i]).toLowerCase(); break; }
+      }
+      location.replace(first.indexOf('zh') === 0 ? zhHref : enHref);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content={`0;url=${enHref}`} /></noscript>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f7f5ef; color: #252821; font-family: system-ui, -apple-system, sans-serif; padding: 24px; text-align: center; }
+    main { max-width: 420px; }
+    h1 { font-family: Georgia, serif; font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+    p { margin: 0 0 18px; font-size: 14px; color: #6e7067; }
+    nav { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    a { display: inline-block; padding: 9px 16px; border: 1px solid #465b49; color: #465b49; text-decoration: none; font-size: 14px; }
+    a:hover { background: #465b49; color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Awesome Classical Art Remixes · 名画二创美术馆</h1>
+    <p>Redirecting to the gallery… / 正在进入美术馆……</p>
+    <nav aria-label="Language">
+      <a href={enHref} hreflang="en">Enter in English</a>
+      <a href={zhHref} hreflang="zh-Hans" lang="zh-Hans">进入中文馆</a>
+    </nav>
+  </main>
+</body>
+</html>

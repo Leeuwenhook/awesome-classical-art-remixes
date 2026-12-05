@@ -2,19 +2,20 @@
 import Museum from '../layouts/Museum.astro';
 import Frame from './Frame.astro';
 import RemixCard from './RemixCard.astro';
-import TagFilter from './TagFilter.astro';
-import { t, href, repo, roomName, roman, localImage } from '../lib/site.mjs';
+import HallFilter from './HallFilter.astro';
+import { t, href, repo, roomName, roman, localImage, base } from '../lib/site.mjs';
 import { submitRemixUrl } from '../lib/issues.mjs';
 
 interface Props { lang: 'en' | 'zh'; artwork: any; index: number; works: any[]; prev?: any; next?: any; path: string; srcdocs?: Record<string, string>; detailHref?: (id: string) => string }
 const { lang, artwork: a, index, works, prev, next, path, srcdocs = {}, detailHref } = Astro.props;
-const tags = [...new Set(works.flatMap(r => r.tags))].sort();
 const sizes = '(max-width: 620px) 92vw, (max-width: 900px) 46vw, 520px';
 const hero = await localImage(a.image);
 const submitUrl = submitRemixUrl(a);
 const count = works.length;
 ---
 <Museum lang={lang} title={a.title[lang]} path={path} preload={{ srcset: hero.srcset, sizes }}
+  ogImage={`${base}${a.image}`}
+  ogImageAlt={t(lang, `${a.title.en}, ${a.artist.en}`, `《${a.title.zh}》，${a.artist.zh}`)}
   description={t(lang, `${a.title.en} by ${a.artist.en}, and the remixes it has inspired.`, `${a.artist.zh}《${a.title.zh}》及其二创作品。`)}>
   <a class="back" href={href(lang)}>← {t(lang, 'All galleries', '返回全部展厅')}</a>
   <header class="detail-head">
@@ -55,8 +56,8 @@ const count = works.length;
         <p class="eyebrow">{t(lang, 'Afterlives & reinterpretations', '再生与再诠释')}</p>
         <h2 id="remixes-title">{t(lang, 'Remixes in this gallery', '本厅二创')}</h2>
       </div>
-      {tags.length > 1 && <TagFilter lang={lang} tags={tags} target="remixes" total={count} legend={t(lang, 'Filter by tag', '按标签筛选')} unit={[t(lang, 'work', '件作品'), t(lang, 'works', '件作品')]} />}
     </header>
+    {count > 0 && <HallFilter lang={lang} works={works} target="remixes" />}
     {count ? (
       <div class="masonry" data-filter-group="remixes">
         {works.map(r => <RemixCard remix={r} lang={lang} srcdoc={srcdocs[r.id]} detailHref={detailHref?.(r.id)} />)}
@@ -71,7 +72,10 @@ const count = works.length;
         </div>
       </div>
     )}
-    <p class="filter-empty" data-filter-empty="remixes" hidden>{t(lang, 'No remixes in this room carry that tag.', '本厅没有带该标签的二创。')}</p>
+    <div class="filter-empty" data-filter-empty="remixes" hidden>
+      <p>{t(lang, 'No remixes in this room match the current filters.', '本厅没有符合当前筛选条件的二创。')}</p>
+      <button type="button" class="textlink hall-filter-reset" data-filter-reset="remixes">{t(lang, 'Show all works', '显示全部作品')}</button>
+    </div>
   </section>
 
   <nav class="room-nav" aria-label={t(lang, 'Other rooms', '其他展厅')}>

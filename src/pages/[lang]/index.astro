@@ -4,7 +4,7 @@ import Frame from '../../components/Frame.astro';
 import Showcase from '../../components/Showcase.astro';
 import TagFilter from '../../components/TagFilter.astro';
 import { loadData } from '../../../scripts/data.mjs';
-import { t, href, repo, roomName, langs } from '../../lib/site.mjs';
+import { t, href, repo, roomName, langs, base, remixImage, workPath } from '../../lib/site.mjs';
 
 export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as 'en' | 'zh';
@@ -14,11 +14,19 @@ const rooms = artworks.map((a, i) => ({ a, i, works: remixes.filter(r => r.artwo
 const tags = [...new Set(remixes.flatMap(r => r.tags))].sort();
 const counts = Object.fromEntries(tags.map(tag => [tag, rooms.filter(room => room.works.some(r => r.tags.includes(tag))).length]));
 const realCount = remixes.filter(r => !r.example).length;
+const previewWorks = (await Promise.all(
+  remixes.filter(r => !r.example).map(async r => ({ r, img: await remixImage(r) }))
+)).filter(({ img }) => Boolean(img && !img.external));
+const randomWorkUrls = previewWorks.map(({ r }) => href(lang, workPath(r)));
 // Catalogue numbers for the index strip: NO. 01–09 for nine halls, NO. 01 for one.
 const pad = (n: number) => String(n).padStart(2, '0');
 const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)}` : `NO. ${pad(artworks.length)}`;
 ---
-<Museum lang={lang}>
+<Museum
+  lang={lang}
+  ogImage={`${base}og-cover.jpg`}
+  ogImageAlt={t(lang, 'Classical masterpieces curated at Awesome Classical Art Remixes', '名画二创美术馆馆藏名画封面')}
+>
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">{t(lang, 'A living archive of art in conversation', '一座持续生长的艺术对话档案')}</p>
@@ -26,6 +34,9 @@ const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)
       <p class="hero-lede">{t(lang, 'A bilingual, community-curated gallery of contemporary remixes inspired by public-domain art. Every work is credited, linked to its original post, and open to correction.', '一个中英双语、由社区共同策展的线上画廊，收藏受公版名画启发的当代二创。每件作品都标明作者、链接原帖，并随时接受更正。')}</p>
       <div class="hero-ctas">
         <a class="btn btn--primary" href="#galleries">{t(lang, 'Enter the galleries', '进入展厅')}</a>
+        {randomWorkUrls.length > 0 && (
+          <a class="btn" href={randomWorkUrls[0]} data-random-work>{t(lang, 'Surprise Me', '随机看一件')}</a>
+        )}
         <a class="textlink" href={repo}>{t(lang, 'View the open-source project', '查看开源项目')} ↗</a>
       </div>
     </div>
@@ -69,4 +80,31 @@ const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)
     </ol>
     <p class="filter-empty" data-filter-empty="halls" hidden>{t(lang, 'No rooms match this theme yet.', '暂无符合该主题的展厅。')}</p>
   </section>
+  {randomWorkUrls.length > 0 && (
+    <script type="application/json" id="random-work-urls" set:html={JSON.stringify(randomWorkUrls).replace(/</g, '\\u003c')} />
+  )}
 </Museum>
+<script>
+  const button = document.querySelector<HTMLAnchorElement>('[data-random-work]');
+  const dataEl = document.getElementById('random-work-urls');
+  if (button && dataEl?.textContent) {
+    try {
+      const urls = JSON.parse(dataEl.textContent) as string[];
+      if (Array.isArray(urls) && urls.length > 0) {
+        const pick = () => {
+          let last = -1;
+          try { last = Number(sessionStorage.getItem('random-work-last') ?? -1); } catch {}
+          let idx = Math.floor(Math.random() * urls.length);
+          if (urls.length > 1 && idx === last) idx = (idx + 1) % urls.length;
+          try { sessionStorage.setItem('random-work-last', String(idx)); } catch {}
+          return urls[idx];
+        };
+        button.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          location.assign(pick());
+        });
+      }
+    } catch {}
+  }
+</script>

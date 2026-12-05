@@ -2,7 +2,7 @@
 import Museum from '../layouts/Museum.astro';
 import Frame from './Frame.astro';
 import RemixMedia from './RemixMedia.astro';
-import { t, href, roomName, tagLabel, localImage, remixImage, workPath } from '../lib/site.mjs';
+import { t, href, roomName, tagLabel, localImage, remixImage, workPath, base } from '../lib/site.mjs';
 import { takedownUrl } from '../lib/issues.mjs';
 
 interface Props { lang: 'en' | 'zh'; artwork: any; index: number; remix: any; path: string; hallHref?: string; srcdoc?: string }
@@ -10,8 +10,18 @@ const { lang, artwork: a, index, remix: r, path, hallHref = href(lang, `hall/${a
 const sizes = '(max-width: 760px) 92vw, 46vw';
 const original = await localImage(a.image);
 const remixSrc = await remixImage(r);
+const ogImage = remixSrc && !remixSrc.external ? remixSrc.src : `${base}${a.image}`;
 ---
-<Museum lang={lang} title={t(lang, `Compare: ${r.title.en}`, `对照：${r.title.zh}`)} path={path} preload={{ srcset: original.srcset, sizes }}>
+<Museum
+  lang={lang}
+  title={t(lang, `Compare: ${r.title.en}`, `对照：${r.title.zh}`)}
+  description={t(lang, `Side-by-side comparison of ${a.title.en} and ${r.title.en} by ${r.creator}.`, `${a.artist.zh}《${a.title.zh}》与 ${r.creator}《${r.title.zh}》并排对照。`)}
+  path={path}
+  preload={{ srcset: original.srcset, sizes }}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={t(lang, `${a.title.en} compared with ${r.title.en}`, `《${a.title.zh}》与《${r.title.zh}》对照`)}
+>
   <nav class="crumbs" aria-label={t(lang, 'Breadcrumb', '导览路径')}>
     <a href={href(lang)}>{t(lang, 'Collection', '馆藏')}</a><span aria-hidden="true">/</span><a href={hallHref}>{roomName(lang, index)}</a><span aria-hidden="true">/</span>{!r.example && <><a href={href(lang, workPath(r))}>{t(lang, 'Work', '作品')}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(lang, 'Comparison', '对照')}</span>
   </nav>
