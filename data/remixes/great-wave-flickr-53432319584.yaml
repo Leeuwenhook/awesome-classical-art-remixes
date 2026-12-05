@@ -15,7 +15,7 @@ platform: Flickr
 sourceType: collected
 tags:
 - ai-generated
-display: link-only
+display: self-hosted
 image_source_url: https://live.staticflickr.com/65535/53432319584_05e45def33_b.jpg
 license:
   name: CC BY-NC 2.0

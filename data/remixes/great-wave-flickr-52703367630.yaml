@@ -15,7 +15,7 @@ platform: Flickr
 sourceType: collected
 tags:
 - ai-generated
-display: link-only
+display: self-hosted
 image_source_url: https://live.staticflickr.com/65535/52703367630_0d3eae2982_b.jpg
 rights: All Rights Reserved
 verified: '2026-12-05'
