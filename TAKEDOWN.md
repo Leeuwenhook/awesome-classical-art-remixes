@@ -8,6 +8,6 @@ Maintainers aim to acknowledge and act on requests within 48 hours. They may tem
 
 维护者的目标是在 48 小时内确认并处理请求，并可能在核实期间暂时移除条目。此时间为处理目标，不构成保证。
 
-Maintainers remove a work by deleting its YAML entry from `data/remixes/` running `npm run readme`, and rebuilding the site. The build recreates the deployed image directory from the remaining entries, so the removed image is not included in the next deployment.
+Maintainers remove a work by deleting its YAML entry from `data/remixes/` running `npm run readme`, and rebuilding the site. For collected works, the build recreates the deployed image directory from the remaining entries, so the removed image is not included in the next deployment. For a self-generated work with a committed image in `public/art/`, also delete the image if no other entry uses it.
 
-维护者删除 `data/remixes/` 中对应的 YAML 条目运行 `npm run readme` 并重新构建，即可下架作品。构建会根据剩余条目重新生成图片目录，下次部署不再包含已下架图片。
+维护者删除 `data/remixes/` 中对应的 YAML 条目运行 `npm run readme` 并重新构建，即可下架作品。对于转载作品，构建会根据剩余条目重新生成图片目录，下次部署不再包含已下架图片。若自生成作品的图片已提交至 `public/art/`，且没有其他条目使用，也须删除该图片。
