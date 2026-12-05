@@ -24,6 +24,6 @@ const display = collectedImage(r) ? t(lang, 'Image on view', '站内陈列') : r
       <a class="btn btn--ink" href={r.url} rel="noopener">{t(lang, 'View original post', '查看原帖')} ↗</a>
       <a class="text-link text-link--quiet" href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Correction or removal', '更正或下架')}</a>
     </p>
-    <p class="label-rights">{r.rights}</p>
+    <p class="label-rights">{r.license && <><a href={r.license.url} rel="license noopener">{r.license.name}</a><span> · </span></>}{r.rights}</p>
   </div>
 </article>
