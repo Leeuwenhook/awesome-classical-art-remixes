@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parse } from 'yaml';
-import { readFileSync } from 'node:fs';
 import { remixSchema, embedUrl } from './data.mjs';
 
-const example = parse(readFileSync('data/remixes/example.yaml', 'utf8'));
+const example = { id: 'fixture', artwork: 'kiss', title: { en: 'Title', zh: '标题' }, commentary: { en: 'Note', zh: '短评' }, creator: 'Artist', url: 'https://example.org/post', platform: 'Example', sourceType: 'collected', tags: ['unknown'], display: 'link-only', rights: 'No permission', verified: '2026-12-05' };
+test('unknown creation method remains valid without claiming AI or human authorship', () => {
+  assert.equal(remixSchema.safeParse(example).success, true);
+  assert.equal(remixSchema.safeParse({ ...example, tags: ['unknown', 'ai-generated'] }).success, false);
+});
 test('human work requires permission and a displayed image', () => {
   const human = { ...example, tags: ['human-made'], example: false };
   assert.equal(remixSchema.safeParse(human).success, false);

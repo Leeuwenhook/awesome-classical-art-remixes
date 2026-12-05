@@ -4,7 +4,7 @@ import { t, href, repo, tagLabel } from '../lib/site.mjs';
 
 interface Props { remix: any; lang: 'en' | 'zh'; artworkId: string; srcdoc?: string; compareHref?: string }
 const { remix: r, lang, artworkId, srcdoc, compareHref } = Astro.props;
-const kind = r.tags.includes('human-made') ? t(lang, 'Human-made', '人工创作') : t(lang, 'AI-generated', 'AI 生成');
+const kind = r.tags.includes('human-made') ? t(lang, 'Human-made', '人工创作') : r.tags.includes('ai-generated') ? t(lang, 'AI-generated', 'AI 生成') : t(lang, 'Unknown', '创作方式未知');
 const display = { 'self-hosted': t(lang, 'Image on view', '站内陈列'), embed: t(lang, 'Official embed', '官方嵌入'), 'link-only': t(lang, 'Link only', '仅外链') }[r.display];
 ---
 <article class="remix" id={`remix-${r.id}`} data-tags={r.tags.join(' ')} data-display={r.display}>
@@ -16,7 +16,7 @@ const display = { 'self-hosted': t(lang, 'Image on view', '站内陈列'), embed
       <span class="flag flag--quiet">{display}</span>
     </p>
     <h3 class="label-title">{r.title[lang]}</h3>
-    <p class="label-meta">{r.creator}<span aria-hidden="true"> · </span>{r.platform}</p>
+    <p class="label-meta">{r.creatorProfile ? <a href={r.creatorProfile} rel="noopener">{r.creator}</a> : r.creator}<span aria-hidden="true"> · </span>{r.platform}{r.postedAt && ` · ${r.postedAt}`}</p>
     <p class="label-text">{r.commentary[lang]}</p>
     <ul class="tag-list" aria-label={t(lang, 'Tags', '标签')}>{r.tags.map(tag => <li>{tagLabel(lang, tag)}</li>)}</ul>
     <p class="label-actions">

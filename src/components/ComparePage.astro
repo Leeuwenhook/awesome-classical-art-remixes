@@ -41,7 +41,7 @@ const remixSrc = r.display === 'self-hosted' ? (r.sourceType === 'self-generated
       <div class="panel-label">
         <p class="panel-kicker" id="remix-label">{t(lang, 'The remix', '二创')}{r.example && <span class="flag flag--example">{t(lang, 'Example · not a real work', '示例 · 非真实作品')}</span>}</p>
         <h2>{r.title[lang]}</h2>
-        <p>{r.creator} · {r.platform}</p>
+        <p>{r.creatorProfile ? <a href={r.creatorProfile} rel="noopener">{r.creator}</a> : r.creator} · {r.platform}{r.postedAt && ` · ${r.postedAt}`}</p>
         <p class="panel-small">{r.tags.map(tag => tagLabel(lang, tag)).join(' · ')}</p>
       </div>
     </section>

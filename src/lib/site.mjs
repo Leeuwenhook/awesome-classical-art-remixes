@@ -21,6 +21,7 @@ export const roomName = (lang, i) => t(lang, `Room ${roman(i + 1)}`, `第${cnNum
 const TAGS = {
   'ai-generated': ['AI-generated', 'AI 生成'],
   'human-made': ['Human-made', '人工创作'],
+  unknown: ['Unknown', '创作方式未知'],
   example: ['Example', '示例'],
 };
 export const tagLabel = (lang, tag) => (TAGS[tag] ? t(lang, ...TAGS[tag]) : tag.replace(/-/g, ' '));

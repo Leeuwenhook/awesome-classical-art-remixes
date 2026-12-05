@@ -1,0 +1,19 @@
+id: the-kiss-lilac
+artwork: kiss
+title:
+  en: The Kiss (Gustav Klimt)
+  zh: The Kiss (Gustav Klimt)
+commentary:
+  en: starryai user lilac repaints The Kiss in Drawing style via AI image generator,
+    a classic-art remake on an AI platform.
+  zh: starryai 用户 lilac 以绘画风格提示词重绘《吻》，AI 图像生成平台上的经典名画复现。
+creator: lilac
+creatorProfile: https://starryai.com/app/user/lilac
+url: https://starryai.com/app/user/lilac/creation/1020026565
+platform: starryai
+sourceType: collected
+tags:
+- ai-generated
+display: link-only
+rights: starryai 服务条款 https://www.starryai.com/terms，署名 @lilac via starryai
+verified: '2026-12-05'

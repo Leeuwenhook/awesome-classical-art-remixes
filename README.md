@@ -23,8 +23,18 @@ Classical masterpieces inspire new interpretations across the web. This reposito
 ## Curated entries / 精选条目
 
 <!-- curated:start -->
-- **Example entry (not a real artwork) / 示例条目（并非真实作品）** — Mona Lisa / 蒙娜丽莎 · Example curator · ai-generated, example · [GitHub](https://github.com/Leeuwenhook/awesome-classical-art-remixes)  
-  A placeholder showing how a future remix will be credited and linked. / 这是一条占位示例，展示未来二创作品的署名和链接方式。
+- **American Gothic / American Gothic** — American Gothic / 美国哥特式 · DoraKora · unknown · [DeviantArt](https://www.deviantart.com/dorakora/art/American-Gothic-963763764)  
+  DoraKora's 2023 DeviantArt American Gothic, no AI tag on the page; one visitor comment speculates AI but unconfirmed, marked unknown. / DoraKora 2023 年在 DeviantArt 发布的《美国哥特式》，页面无 AI 标签，仅一条访客推测像 AI 且未证实，记为 unknown。
+- **American gothic by Grant Wood / American gothic by Grant Wood** — American Gothic / 美国哥特式 · hazelnutgarden · ai-generated · [DeviantArt](https://www.deviantart.com/hazelnutgarden/art/American-gothic-by-Grant-Wood-1139290722)  
+  hazelnutgarden's 2024 DeviantArt American Gothic explicitly tagged “Created using AI tools” on DeviantArt. / hazelnutgarden 2024 年在 DeviantArt 用 AI 工具生成的《美国哥特式》，页面已明确标注“Created using AI tools”。
+- **Hundertwasser American Gothic Grant Wood / Hundertwasser American Gothic Grant Wood** — American Gothic / 美国哥特式 · Wittimo · unknown · [DeviantArt](https://www.deviantart.com/wittimo/art/Hundertwasser-American-Gothic-Grant-Wood-1222249150)  
+  Wittimo's 2025 DeviantArt Hundertwasser-styled American Gothic, no AI/non-AI declaration, marked unknown. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
+- **A Modern Reimagining Of American Gothic By Grant Wood / A Modern Reimagining Of American Gothic By Grant Wood** — American Gothic / 美国哥特式 · DarkmatterSuccubus · unknown · [DeviantArt](https://www.deviantart.com/darkmattersuccubus/art/A-Modern-Reimagining-Of-American-Gothic-By-Grant-Wood-1381900357)  
+  DarkmatterSuccubus's 2026 DeviantArt modern reimagining of American Gothic, a portrait-style work with no AI/non-AI declaration, marked unknown. / DarkmatterSuccubus 2026 年在 DeviantArt 发布的《美国哥特式》现代重构，肖像画风，未声明 AI 或非 AI，记为 unknown。
+- **The Kiss (Gustav Klimt) / The Kiss (Gustav Klimt)** — The Kiss / 吻 · lilac · ai-generated · [starryai](https://starryai.com/app/user/lilac/creation/1020026565)  
+  starryai user lilac repaints The Kiss in Drawing style via AI image generator, a classic-art remake on an AI platform. / starryai 用户 lilac 以绘画风格提示词重绘《吻》，AI 图像生成平台上的经典名画复现。
+- **VIRTUAL AMERICAN GOTHIC / VIRTUAL AMERICAN GOTHIC** — American Gothic / 美国哥特式 · gala_mirissa · ai-generated · [SuperRare](https://superrare.com/artwork/eth/0xb932a70a57673d89f4acffbe830e8ed7f75fb9e0/american-gothic-46212)  
+  gala_mirissa's SuperRare AI-animated NFT of American Gothic, explicitly using AI to add movement and depth to the farmer and his daughter. / gala_mirissa 在 SuperRare 发布的《美国哥特式》AI 动画 NFT，明确以 artificial intelligence 为农民与女儿添加动态与深度。
 <!-- curated:end -->
 
 ## Develop / 本地开发
