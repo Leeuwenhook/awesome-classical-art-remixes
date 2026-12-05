@@ -5,13 +5,13 @@ import { z } from 'zod';
 const text = z.string().trim().min(1);
 const bilingual = z.object({ en: text, zh: text }).strict();
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const url = z.string().url().refine(value => ['https:', 'http:'].includes(new URL(value).protocol));
+const url = z.string().url().regex(/^https?:\/\//i);
 const date = z.string().date();
 const artworkSchema = z.object({ id, title: bilingual, artist: bilingual, year: text, collection: bilingual, image: z.string().regex(/^art\/[a-z0-9-]+\.webp$/), source: url, rights: text, verified: date }).strict();
 export const remixSchema = z.object({ id, artwork: id, title: bilingual, commentary: bilingual, creator: text, creatorProfile: url.optional(), postedAt: z.union([date, z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]).optional(), url, platform: text, sourceType: z.enum(['collected', 'self-generated']), tags: z.array(id).min(1).refine(tags => ['ai-generated', 'human-made', 'unknown'].filter(kind => tags.includes(kind)).length === 1, 'Choose exactly one of ai-generated, human-made or unknown'), display: z.enum(['self-hosted', 'embed', 'link-only']), image: z.string().optional(), permission: z.object({ evidence: url, date }).strict().optional(), rights: text, verified: date, example: z.boolean().default(false) }).strict().superRefine((entry, ctx) => {
   const issue = message => ctx.addIssue({ code: 'custom', message });
   if (entry.tags.includes('human-made') && (!entry.permission || entry.display !== 'self-hosted')) issue('Human-made entries require recorded public reuse permission and an image');
-  if (entry.tags.includes('human-made') && entry.sourceType === 'self-generated') issue('Self-generated entries must be AI-generated');
+  if (entry.sourceType === 'self-generated' && !entry.tags.includes('ai-generated')) issue('Self-generated entries must be AI-generated');
   if (entry.display === 'self-hosted') {
     if (!entry.image) issue('An image is required');
     else if (entry.sourceType === 'self-generated' && (!/^art\/[a-z0-9-]+\.webp$/.test(entry.image) || !existsSync(`public/${entry.image}`))) issue('Self-generated images must be local WebP files in public/art');
@@ -21,7 +21,8 @@ export const remixSchema = z.object({ id, artwork: id, title: bilingual, comment
 });
 
 export function embedUrl(post, platform) {
-  const u = new URL(post);
+  let u;
+  try { u = new URL(post); } catch { return null; }
   const host = u.hostname.toLowerCase().replace(/^www\./, '');
   if (platform === 'X' && ['x.com', 'twitter.com'].includes(host)) {
     const match = u.pathname.match(/^\/\w+\/status\/(\d+)\/?$/);

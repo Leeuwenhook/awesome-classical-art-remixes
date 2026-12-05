@@ -6,6 +6,8 @@ const example = { id: 'fixture', artwork: 'kiss', title: { en: 'Title', zh: '标
 test('unknown creation method remains valid without claiming AI or human authorship', () => {
   assert.equal(remixSchema.safeParse(example).success, true);
   assert.equal(remixSchema.safeParse({ ...example, tags: ['unknown', 'ai-generated'] }).success, false);
+  assert.equal(remixSchema.safeParse({ ...example, sourceType: 'self-generated' }).success, false);
+  assert.equal(remixSchema.safeParse({ ...example, url: 'not-a-url', display: 'embed' }).success, false);
 });
 test('human work requires permission and a displayed image', () => {
   const human = { ...example, tags: ['human-made'], example: false };
