@@ -4,13 +4,28 @@ import { t, href, repo, base } from '../lib/site.mjs';
 // One source for the Mona Lisa mark: the favicon file, inlined in the header.
 import monaLisa from '../../public/favicon.svg?raw';
 
-interface Props { lang: 'en' | 'zh'; title?: string; description?: string; path?: string; preload?: { srcset: string; sizes: string } }
-const { lang, title, description, path = '', preload } = Astro.props;
+interface Props {
+  lang: 'en' | 'zh';
+  title?: string;
+  description?: string;
+  path?: string;
+  preload?: { srcset: string; sizes: string };
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+const { lang, title, description, path = '', preload, ogType = 'website', ogImage, ogImageAlt } = Astro.props;
 const zh = lang === 'zh';
 const other = zh ? 'en' : 'zh';
 const switchLabel = zh ? 'Switch to English' : '切换到中文';
 const museum = t(lang, 'Classical Art Remixes', '名画二创美术馆');
+const siteName = t(lang, 'Awesome Classical Art Remixes', '名画二创美术馆');
 const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — old masterpieces, new points of view', '名画二创美术馆 · 古典名作，新生视角');
+const pageDescription = description ?? t(lang, 'A bilingual, community-curated gallery of remixes inspired by public-domain art.', '中英双语、由社区共同策展的线上画廊，收藏受公版名画启发的二创作品。');
+const siteOrigin = Astro.site ?? new URL('https://leeuwenhook.github.io');
+const canonicalUrl = new URL(href(lang, path), siteOrigin).href;
+const resolvedOgImage = new URL(ogImage ?? `${base}og-cover.jpg`, siteOrigin).href;
+const resolvedOgImageAlt = ogImageAlt ?? pageTitle;
 const brandmark = monaLisa.replace(/<title>.*?<\/title>\s*/s, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap';
 ---
@@ -20,11 +35,26 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pageTitle}</title>
-  <meta name="description" content={description ?? t(lang, 'A bilingual, community-curated gallery of remixes inspired by public-domain art.', '中英双语、由社区共同策展的线上画廊，收藏受公版名画启发的二创作品。')} />
+  <meta name="description" content={pageDescription} />
   <meta name="theme-color" content="#f7f5ef" />
   <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-  <link rel="alternate" hreflang="en" href={href('en', path)} />
-  <link rel="alternate" hreflang="zh-Hans" href={href('zh', path)} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en" href={new URL(href('en', path), siteOrigin).href} />
+  <link rel="alternate" hreflang="zh-Hans" href={new URL(href('zh', path), siteOrigin).href} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={siteName} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={resolvedOgImage} />
+  <meta property="og:image:alt" content={resolvedOgImageAlt} />
+  <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+  <meta property="og:locale:alternate" content={zh ? 'en_US' : 'zh_CN'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDescription} />
+  <meta name="twitter:image" content={resolvedOgImage} />
+  <meta name="twitter:image:alt" content={resolvedOgImageAlt} />
   {preload && <link rel="preload" as="image" imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

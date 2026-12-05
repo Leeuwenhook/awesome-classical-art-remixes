@@ -1,0 +1,154 @@
+---
+import { t, tagLabel } from '../lib/site.mjs';
+
+interface Props {
+  lang: 'en' | 'zh';
+  works: any[];
+  target: string;
+}
+
+const { lang, works, target } = Astro.props;
+const total = works.length;
+
+const KIND_ORDER = ['ai-generated', 'human-made', 'unknown'];
+const EXCLUDED_EXTRA = new Set([...KIND_ORDER, 'example']);
+
+type Option = { value: string; label: string; count: number };
+type Dimension = { key: 'kind' | 'platform' | 'tag'; label: string; options: Option[] };
+
+const dimensions: Dimension[] = [];
+
+if (total > 1) {
+  const kindOptions: Option[] = KIND_ORDER
+    .map(tag => ({
+      value: tag,
+      label: tagLabel(lang, tag),
+      count: works.filter(r => r.tags.includes(tag)).length,
+    }))
+    .filter(opt => opt.count > 0);
+  if (kindOptions.length > 1) {
+    dimensions.push({ key: 'kind', label: t(lang, 'Creation', '创作方式'), options: kindOptions });
+  }
+
+  const platformCounts = new Map<string, number>();
+  for (const r of works) {
+    if (r.platform) platformCounts.set(r.platform, (platformCounts.get(r.platform) ?? 0) + 1);
+  }
+  const platformOptions: Option[] = [...platformCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([value, count]) => ({ value, label: value, count }));
+  if (platformOptions.length > 1) {
+    dimensions.push({ key: 'platform', label: t(lang, 'Source', '来源'), options: platformOptions });
+  }
+
+  const extraTagCounts = new Map<string, number>();
+  for (const r of works) {
+    for (const tag of r.tags) {
+      if (!EXCLUDED_EXTRA.has(tag)) {
+        extraTagCounts.set(tag, (extraTagCounts.get(tag) ?? 0) + 1);
+      }
+    }
+  }
+  const extraTagOptions: Option[] = [...extraTagCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([value, count]) => ({ value, label: tagLabel(lang, value), count }));
+  if (extraTagOptions.length > 1) {
+    dimensions.push({ key: 'tag', label: t(lang, 'Theme', '主题'), options: extraTagOptions });
+  }
+}
+---
+{dimensions.length > 0 && (
+  <div class="hall-filter" data-hall-filter={target} data-total={total}>
+    <div class="hall-filter-groups">
+      {dimensions.map(dim => (
+        <div class="hall-filter-group" data-filter-dim={dim.key} role="group" aria-labelledby={`hall-filter-${target}-${dim.key}`}>
+          <span class="hall-filter-label" id={`hall-filter-${target}-${dim.key}`}>{dim.label}</span>
+          <div class="hall-filter-chips">
+            <button type="button" class="chip" data-value="" aria-pressed="true">
+              {t(lang, 'All', '全部')}<span class="chip-count">{total}</span>
+            </button>
+            {dim.options.map(opt => (
+              <button type="button" class="chip" data-value={opt.value} aria-pressed="false">
+                {opt.label}<span class="chip-count">{opt.count}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="hall-filter-meta">
+      <p class="hall-filter-status" aria-live="polite">
+        {t(lang, `Showing all ${total} works`, `显示全部 ${total} 件作品`)}
+      </p>
+      <button type="button" class="textlink hall-filter-reset" data-filter-reset={target} hidden>
+        {t(lang, 'Reset', '重置')}
+      </button>
+    </div>
+  </div>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hall-filter]').forEach(bar => {
+    const target = bar.dataset.hallFilter;
+    if (!target) return;
+    const total = Number(bar.dataset.total ?? 0);
+    const items = [...document.querySelectorAll<HTMLElement>(`[data-filter-group="${target}"] .tile`)];
+    const status = bar.querySelector<HTMLElement>('.hall-filter-status');
+    const resetButtons = [...document.querySelectorAll<HTMLButtonElement>(`[data-filter-reset="${target}"]`)];
+    const empty = document.querySelector<HTMLElement>(`[data-filter-empty="${target}"]`);
+    const zh = document.documentElement.lang.startsWith('zh');
+    const state: Record<string, string> = {};
+    const groups = [...bar.querySelectorAll<HTMLElement>('[data-filter-dim]')];
+    groups.forEach(g => { if (g.dataset.filterDim) state[g.dataset.filterDim] = ''; });
+
+    const apply = () => {
+      const active = Object.values(state).some(Boolean);
+      let shown = 0;
+      for (const item of items) {
+        const tags = (item.dataset.tags ?? '').split(' ').filter(Boolean);
+        const platform = item.dataset.platform ?? '';
+        const matchKind = !state.kind || tags.includes(state.kind);
+        const matchPlatform = !state.platform || platform === state.platform;
+        const matchTag = !state.tag || tags.includes(state.tag);
+        const match = matchKind && matchPlatform && matchTag;
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      resetButtons.forEach(btn => {
+        if (btn.closest('.hall-filter')) btn.hidden = !active;
+      });
+      if (status) {
+        if (!active) {
+          status.textContent = zh ? `显示全部 ${total} 件作品` : `Showing all ${total} works`;
+        } else {
+          status.textContent = zh
+            ? `显示 ${shown} / ${total} 件作品`
+            : `Showing ${shown} of ${total} ${total === 1 ? 'work' : 'works'}`;
+        }
+      }
+    };
+
+    groups.forEach(group => {
+      const dim = group.dataset.filterDim;
+      if (!dim) return;
+      const chips = [...group.querySelectorAll<HTMLButtonElement>('.chip')];
+      chips.forEach(chip => chip.addEventListener('click', () => {
+        state[dim] = chip.dataset.value ?? '';
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+        apply();
+      }));
+    });
+
+    resetButtons.forEach(btn => btn.addEventListener('click', () => {
+      groups.forEach(group => {
+        const dim = group.dataset.filterDim;
+        if (!dim) return;
+        state[dim] = '';
+        group.querySelectorAll<HTMLButtonElement>('.chip').forEach(c => {
+          c.setAttribute('aria-pressed', String((c.dataset.value ?? '') === ''));
+        });
+      });
+      apply();
+    }));
+  });
+</script>
