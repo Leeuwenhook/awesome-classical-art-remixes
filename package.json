@@ -1,0 +1,19 @@
+{
+  "name": "awesome-classical-art-remixes",
+  "version": "1.0.0",
+  "description": "Bilingual gallery of classical art and remixes",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "readme": "node scripts/readme.mjs",
+    "check": "node scripts/validate.mjs && node scripts/readme.mjs --check && node --test scripts/data.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "private": "true"
+}

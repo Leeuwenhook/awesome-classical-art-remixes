@@ -1,0 +1,23 @@
+name: Submit a remix / 投稿
+description: Suggest an artwork for the collection / 推荐二创作品
+title: "[Submission] "
+body:
+  - type: input
+    id: original
+    attributes:
+      label: Original painting / 原作
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Creator and original post URL / 作者与原帖链接
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Title, platform, tags, rights basis and commentary / 标题、平台、标签、授权依据与短评
+      description: For human-made works include a public reuse permission link and date, and an image URL. / 人类作品请提供公开转载许可链接、日期和图片地址。
+    validations:
+      required: true

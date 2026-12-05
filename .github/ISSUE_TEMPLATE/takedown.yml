@@ -1,0 +1,17 @@
+name: Correction or removal / 更正或下架
+description: Request a correction or removal / 申请更正或下架
+title: "[Correction or removal] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry URL / 条目链接
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Requested change and reason / 请求内容和理由
+      description: Do not include sensitive personal information in this public issue. / 请勿填写敏感个人信息。
+    validations:
+      required: true
