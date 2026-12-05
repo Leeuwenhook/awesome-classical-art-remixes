@@ -69,6 +69,13 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
       });
       counter.textContent = String(at + 1);
     };
+    // If the slide on show fails to load, hand the stage to the first image that does.
+    const broken = (i: number) => { const img = images[i]; return !!img && img.complete && img.naturalWidth === 0; };
+    images.forEach((img, i) => {
+      img?.addEventListener('error', () => { if (i === at) go(at + 1); });
+      img?.addEventListener('load', () => { if (broken(at)) go(i); });
+    });
+    if (broken(at)) go(at + 1);
     // Load every slide image once the page itself has loaded; they are small thumbnails.
     const warm = () => images.forEach(img => img?.setAttribute('loading', 'eager'));
     if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
