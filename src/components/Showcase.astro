@@ -51,8 +51,16 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
     let userPaused = reduced.matches; // reduced motion: start paused, the visitor can still press play
     let pointerHold = false;
     let focusHold = false;
+    const images = slides.map(slide => slide.querySelector('img'));
+    const ready = (i: number) => { const img = images[i]; return !!img && img.complete && img.naturalWidth > 0; };
+    // Move in the given direction to the nearest slide whose image has loaded, so the stage never
+    // fades to a pending or broken picture. If none is ready yet, stay on the current one.
     const go = (to: number) => {
-      at = (to + slides.length) % slides.length;
+      const dir = to < at ? -1 : 1;
+      let target = (to + slides.length) % slides.length;
+      for (let tries = 0; tries < slides.length && !ready(target); tries++) target = (target + dir + slides.length) % slides.length;
+      if (!ready(target)) return;
+      at = target;
       slides.forEach((slide, i) => {
         const on = i === at;
         slide.toggleAttribute('data-active', on);
@@ -60,9 +68,10 @@ const room = Object.fromEntries(artworks.map(a => [a.id, a]));
         else { slide.setAttribute('aria-hidden', 'true'); slide.tabIndex = -1; }
       });
       counter.textContent = String(at + 1);
-      // Warm the next image so the crossfade never shows a blank frame.
-      slides[(at + 1) % slides.length].querySelector('img')?.setAttribute('loading', 'eager');
     };
+    // Load every slide image once the page itself has loaded; they are small thumbnails.
+    const warm = () => images.forEach(img => img?.setAttribute('loading', 'eager'));
+    if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
     const sync = () => {
       clearInterval(timer);
       const running = !userPaused && !pointerHold && !focusHold && !document.hidden && slides.length > 1;

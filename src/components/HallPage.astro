@@ -107,8 +107,11 @@ const count = works.length;
     // and is dropped from the cache so a later click tries again.
     const load = (url: string) => {
       if (!cache.has(url)) {
-        const request = fetch(url, { signal: AbortSignal.timeout(6000) })
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        const request = Promise.resolve().then(() => fetch(url, { signal: controller.signal }))
           .then(res => (res.ok ? res.text() : Promise.reject(res.status)))
+          .finally(() => clearTimeout(timer))
           .then(html => new DOMParser().parseFromString(html, 'text/html').querySelector('.work'))
           .catch(() => null);
         request.then(work => { if (!work) cache.delete(url); });
@@ -119,8 +122,7 @@ const count = works.length;
     const show = async (url: string) => {
       current = url;
       grid.setAttribute('aria-busy', 'true');
-      const work = await load(url);
-      grid.removeAttribute('aria-busy');
+      const work = await load(url).finally(() => grid.removeAttribute('aria-busy'));
       if (current !== url) return;
       if (!work) { location.assign(url); return; }
       body.replaceChildren(document.importNode(work, true));
@@ -136,13 +138,15 @@ const count = works.length;
       const list = visible();
       if (list.length < 2) return;
       const at = Math.max(0, list.indexOf(current));
-      show(list[(at + by + list.length) % list.length]);
+      const url = list[(at + by + list.length) % list.length];
+      show(url).catch(() => location.assign(url));
     };
     grid.addEventListener('click', event => {
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-lightbox]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      show(link.href);
+      const url = link.href;
+      show(url).catch(() => location.assign(url));
     });
     dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b => b.addEventListener('click', () => step(Number(b.dataset.step))));
     dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close());
