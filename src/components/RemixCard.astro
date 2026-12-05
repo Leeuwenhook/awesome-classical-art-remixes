@@ -1,11 +1,11 @@
 ---
 import RemixMedia from './RemixMedia.astro';
-import { t, href, repo, tagLabel } from '../lib/site.mjs';
+import { t, href, repo, tagLabel, collectedImage } from '../lib/site.mjs';
 
 interface Props { remix: any; lang: 'en' | 'zh'; artworkId: string; srcdoc?: string; compareHref?: string }
 const { remix: r, lang, artworkId, srcdoc, compareHref } = Astro.props;
 const kind = r.tags.includes('human-made') ? t(lang, 'Human-made', '人工创作') : r.tags.includes('ai-generated') ? t(lang, 'AI-generated', 'AI 生成') : t(lang, 'Unknown', '创作方式未知');
-const display = { 'self-hosted': t(lang, 'Image on view', '站内陈列'), embed: t(lang, 'Official embed', '官方嵌入'), 'link-only': t(lang, 'Link only', '仅外链') }[r.display];
+const display = collectedImage(r) ? t(lang, 'Image on view', '站内陈列') : r.sourceType === 'collected' && r.image_source_url ? t(lang, 'Link only', '仅外链') : { 'self-hosted': t(lang, 'Image on view', '站内陈列'), embed: t(lang, 'Official embed', '官方嵌入'), 'link-only': t(lang, 'Link only', '仅外链') }[r.display];
 ---
 <article class="remix" id={`remix-${r.id}`} data-tags={r.tags.join(' ')} data-display={r.display}>
   <div class="remix-media"><RemixMedia remix={r} lang={lang} srcdoc={srcdoc} sizes="(max-width: 700px) 90vw, 40vw" /></div>
@@ -21,7 +21,7 @@ const display = { 'self-hosted': t(lang, 'Image on view', '站内陈列'), embed
     <ul class="tag-list" aria-label={t(lang, 'Tags', '标签')}>{r.tags.map(tag => <li>{tagLabel(lang, tag)}</li>)}</ul>
     <p class="label-actions">
       <a class="btn btn--ink" href={compareHref ?? href(lang, `hall/${artworkId}/compare/${r.id}/`)}>{t(lang, 'Compare side by side', '与原作并排对照')}</a>
-      <a class="text-link" href={r.url} rel="noopener">{t(lang, 'Source', '查看来源')} ↗</a>
+      <a class="btn btn--ink" href={r.url} rel="noopener">{t(lang, 'View original post', '查看原帖')} ↗</a>
       <a class="text-link text-link--quiet" href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Correction or removal', '更正或下架')}</a>
     </p>
     <p class="label-rights">{r.rights}</p>

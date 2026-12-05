@@ -24,3 +24,8 @@ test('official embeds accept only supported post URLs', () => {
   assert.match(embedUrl('https://www.reddit.com/r/art/comments/abc/title/', 'Reddit'), /^https:\/\/www\.redditmedia\.com\/r\/art\/comments\/abc\//);
   assert.equal(embedUrl('https://evil.example/status/123', 'X'), null);
 });
+
+test('collected image sources require HTTPS and collected authorship', () => {
+  assert.equal(remixSchema.safeParse({ ...example, image_source_url: 'https://example.org/image.jpg' }).success, true);
+  assert.equal(remixSchema.safeParse({ ...example, image_source_url: 'http://example.org/image.jpg' }).success, false);
+});

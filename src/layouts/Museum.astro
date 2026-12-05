@@ -64,6 +64,7 @@ const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remix
         </div>
         <p class="desk-links"><a href={`${repo}/blob/main/TAKEDOWN.md`}>{t(lang, 'Removal policy', '下架政策')}</a><a href={`${repo}/blob/main/CONTRIBUTING.md`}>{t(lang, 'Contribution guide', '投稿指南')}</a><a href={repo}>GitHub ↗</a></p>
       </section>
+      <p class="fine"><a href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, "Images belong to their creators. Contact us to request removal.", "图片版权归原作者，如需下架请联系。")}</a></p>
       <p class="fine">{museum} · {t(lang, 'Site code and metadata MIT. Originals in the public domain; remixes remain the property of their creators.', '站点代码与元数据采用 MIT 许可；原作属公有领域，二创版权归原作者所有。')}</p>
     </div>
   </footer>

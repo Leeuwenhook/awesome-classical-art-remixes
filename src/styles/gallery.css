@@ -468,3 +468,5 @@ main { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
   .label { padding: 1.1rem 1.1rem 1rem; }
   .vitrine iframe { height: min(var(--embed-h, 520px), 70vh); }
 }
+
+.label-meta a { color: var(--ink); font-weight: 700; text-decoration: underline; }

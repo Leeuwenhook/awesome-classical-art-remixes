@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { existsSync } from 'node:fs';
 
 export const repo = 'https://github.com/Leeuwenhook/awesome-classical-art-remixes';
 export const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
@@ -45,3 +46,8 @@ export async function localImage(path) {
 }
 
 export const embedHeight = platform => ({ X: 560, Instagram: 680, Reddit: 520 }[platform] ?? 520);
+
+export function collectedImage(r) {
+  if (r.sourceType !== 'collected' || !r.image_source_url || !existsSync(`public/remix-images/${r.id}.webp`) || !existsSync(`public/remix-images/${r.id}-thumb.webp`)) return null;
+  return { src: `${base}remix-images/${r.id}.webp`, thumb: `${base}remix-images/${r.id}-thumb.webp` };
+}
