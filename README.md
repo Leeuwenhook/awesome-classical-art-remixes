@@ -55,8 +55,6 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Minions replace the figures in the painting’s reaching scene\. / 小黄人取代原画人物，重演伸手相触的场景。
 - **The Creation of Adam, but with Shrek / 史瑞克创造亚当** — The Creation of Adam / 创造亚当 · Invisible\-Pancreas · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/17wnbmg/the_creation_of_adam_but_with_shrek/>)<br>
   Shrek characters reenact the reaching hands of The Creation of Adam\. / 以史瑞克角色重演《创造亚当》中伸手相触的场景。
-- **The video of my revisitation of the Creation of Adam / The video of my revisitation of the Creation of Adam** — The Creation of Adam / 创造亚当 · MMPhotoshop · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1fiu3tp/the_video_of_my_revisitation_of_the_creation_of_adam/>)<br>
-  Turns the Creation of Adam into moving image, the only video work in this set\. / 把《创造亚当》做成动态影像，是这组里唯一的视频作品。
 - **the creation of adam in the style of moebius / the creation of adam in the style of moebius** — The Creation of Adam / 创造亚当 · Wiskkey · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/un29xk/the_creation_of_adam_in_the_style_of_moebius/>)<br>
   Moebius linework turns the Sistine ceiling into a sci\-fi comic panel, a clean and legible style transfer\. / 墨比斯的线条把西斯廷天顶画变成科幻漫画分镜，风格迁移做得干净利落。
 - **The Creation of Adam by Michelangelo but the humans are cyborgs / The Creation of Adam by Michelangelo but the humans are cyborgs** — The Creation of Adam / 创造亚当 · Remarkable\-Ad\-1092 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/urg3qc/the_creation_of_adam_by_michelangelo_but_the/>)<br>
@@ -103,8 +101,6 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   The turned portrait becomes a close\-up of the sitter’s face\. / 将原画的回眸肖像裁切成少女面部特写。
 - **Mona Lisa Pearl Earrings / 蒙娜丽莎与珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · sudomatrix · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1nqv8fo/mona_lisa_pearl_earrings/>)<br>
   The Mona Lisa and the headscarf\-wearing girl walk together on a city street\. / 让蒙娜丽莎和戴头巾的珍珠耳环少女并肩走在街头。
-- **Vermeer's Girl With A Pearl Earring comes to life with a wink and a smile / Vermeer's Girl With A Pearl Earring comes to life with a wink and a smile** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Expensive\-Tie\-9092 · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1nstyf0/vermeer_girl_with_a_pearl_earring_comes_to_life/>)<br>
-  Makes the sitter wink and smile, the moment a static portrait first answers back\. / 让画中人眨眼微笑，静态肖像第一次在观众面前「回应」。
 - **Robot girl with a pearl earring, by Johannes Vermeer / Robot girl with a pearl earring, by Johannes Vermeer** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · cench · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/ugtw9s/robot_girl_with_a_pearl_earring_by_johannes/>)<br>
   A robot girl wears the pearl, folding the human\-machine question back into a 17th\-century portrait format\. / 机械少女戴着珍珠耳环，把「人机」议题塞回十七世纪的肖像格式。
 - **Vermeer's Gorilla with a Pearl Earring / Vermeer's Gorilla with a Pearl Earring** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · eddiewhorl · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vgjbvl/vermeers_gorilla_with_a_pearl_earring/>)<br>
@@ -191,6 +187,20 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   The gallery extends The Great Wave beyond its original frame\. / 相册以向外扩展的方式续画《神奈川冲浪里》。
 - **Hundertwasser American Gothic Grant Wood / Hundertwasser American Gothic Grant Wood** — American Gothic / 美国哥特式 · Wittimo · unknown · [DeviantArt](<https://www.deviantart.com/wittimo/art/Hundertwasser-American-Gothic-Grant-Wood-1222249150>)<br>
   Wittimo's 2025 DeviantArt Hundertwasser\-styled American Gothic, no AI/non\-AI declaration, marked unknown\. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
+- **The Android’s Kiss / 仿生人的吻** — The Kiss / 吻 · Obskuro · ai-generated, science-fiction · [Reddit](<https://www.reddit.com/r/aiArt/comments/12ojh9y/the_androids_kiss/>)<br>
+  A golden android recasts the embrace as a meeting of flesh and machine\. / 金色仿生人拥抱恋人，让亲吻成为人与机器的相遇。
+- **The Kiss for Halloween / 万圣节的吻** — The Kiss / 吻 · shoota60 · ai-generated, fantasy · [Reddit](<https://www.reddit.com/r/aiArt/comments/17losij/halloween_version_of_the_kiss/>)<br>
+  Skeletons and autumn colors give the golden embrace a macabre setting\. / 骷髅与秋日色彩为金色的拥抱添上一丝幽暗。
+- **A Kiss Beyond Life / 超越生死的吻** — The Kiss / 吻 · balianone · ai-generated, fantasy · [Reddit](<https://www.reddit.com/r/aiArt/comments/17m4chv/digital_painting_inspired_by_gustav_klimts_the/>)<br>
+  A skeletal figure and a woman meet beneath a luminous golden disc\. / 骷髅与女子相吻，身后是一轮明亮的金色圆月。
+- **The Kiss, Reimagined / 《吻》的新想象** — The Kiss / 吻 · a5roseb · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1w9rhs9/the_kiss_reimagined/>)<br>
+  The familiar embrace unfolds amid a field of flowers and warm light\. / 熟悉的拥抱在花丛与暖光中重新展开。
+- **Into The Kiss / 走进《吻》** — The Kiss / 吻 · IamIfOnly · ai-generated · [Reddit](<https://www.reddit.com/r/generativeAI/comments/1wh0q0k/if_only_you_could_dive_into_a_masterpiece_part_2/>)<br>
+  A journey into the painting imagines its golden surface as a world to explore\. / 这段旅程走入画作，将金色画面想象为可以探索的世界。
+- **A DJ in the Style of The Kiss / 《吻》风格的 DJ** — The Kiss / 吻 · Sardanapalo · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/vubi7x/painting_of_a_dj_playing_in_a_club_in_the_style/>)<br>
+  Golden pattern and color carry Klimt’s visual language into a club\. / 金色纹样与色彩将克林姆特的视觉语言带入夜店。
+- **A Giant Klimt Outpainting / 克林姆特画作的扩展** — The Kiss / 吻 · yamkaz · ai-generated, outpainting · [Reddit](<https://www.reddit.com/r/dalle2/comments/x323ru/giant_new_klimt_painting_outpainting/>)<br>
+  Outpainting spreads figures and ornaments across an expansive golden scene\. / 扩图让人物与装饰在一片广阔的金色场景中延伸。
 - **A Modern Reimagining Of American Gothic By Grant Wood / A Modern Reimagining Of American Gothic By Grant Wood** — American Gothic / 美国哥特式 · DarkmatterSuccubus · unknown · [DeviantArt](<https://www.deviantart.com/darkmattersuccubus/art/A-Modern-Reimagining-Of-American-Gothic-By-Grant-Wood-1381900357>)<br>
   DarkmatterSuccubus's 2026 DeviantArt modern reimagining of American Gothic, a portrait\-style work with no AI/non\-AI declaration, marked unknown\. / DarkmatterSuccubus 2026 年在 DeviantArt 发布的《美国哥特式》现代重构，肖像画风，未声明 AI 或非 AI，记为 unknown。
 - **Mona Lisa, Photograph, 1503 / Mona Lisa, Photograph, 1503** — Mona Lisa / 蒙娜丽莎 · piggledy · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/10xiour/mona_lisa_photograph_1503/>)<br>
@@ -221,8 +231,6 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Thirty styles side by side, ready\-made for a same\-face\-by\-style wall\. / 三十种画风的并置，正好可以做成「同一张脸 × 风格」的墙面。
 - **The Mona Lisa drawn by a 1 vs 5 vs 10 vs 15 year old / The Mona Lisa drawn by a 1 vs 5 vs 10 vs 15 year old** — Mona Lisa / 蒙娜丽莎 · Technical\_Constant79 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/x245sv/the_mona_lisa_drawn_by_a_1_vs_5_vs_10_vs_15_year/>)<br>
   Four age stages of the same drawing in one image, the most direct answer to whether AI can really draw\. / 一张图里四个年龄段的笔触递进，是「AI 会不会画画」这个问题最直观的答案。
-- **Cut together some outpaintings to reveal the world of Mona Lisa / Cut together some outpaintings to reveal the world of Mona Lisa** — Mona Lisa / 蒙娜丽莎 · hndi321 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/x5u5nn/cut_together_some_outpaintings_to_reveal_the/>)<br>
-  Repeated outpainting completes the world beyond the frame, a model for the beyond\-the\-frame theme\. / 一次次向外扩图，把画框之外的世界补全，是「画框之外」这一策展母题的范本。
 - **Someone showed me a similar picture generated with modular pieces of the Mona Lisa painting / Someone showed me a similar picture generated with modular pieces of the Mona Lisa painting** — Mona Lisa / 蒙娜丽莎 · Ringerill · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/ydz2jz/someone_showed_me_a_similar_picture_generated/>)<br>
   Tiles generated separately then stitched back together, an early workflow classic with 1\.3k upvotes and a geeky reading of Mona Lisa as pixels\. / 把画面切成小块分别生成再拼回，1\.3k 赞的早期工作流经典，也是「蒙娜丽莎由像素组成」的极客式解读。
 - **A copy of the Mona Lisa drawn completely from memory / 凭记忆画蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · JorWat · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/zymlxc/a_copy_of_the_mona_lisa_drawn_completely_from/>)<br>
@@ -257,8 +265,6 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Melting ice cream forms the open\-mouthed face from The Scream\. / 用融化的冰淇淋塑造《呐喊》人物张嘴的脸。
 - **Edvard Munch's The Scream breaks into the real world / 呐喊走出画框** — The Scream / 呐喊 · DarthWalker\-34381 · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1ui3umu/edvard_munchs_the_scream_breaks_into_the_real/>)<br>
   The screaming figure and painted lines spill out of the frame into a room\. / 画中呐喊的人物和线条从画框延伸到现实房间。
-- **\[uncrop\] The Scream by Munch / 呐喊续画** — The Scream / 呐喊 · danielbln · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/u8gbbk/uncrop_the_scream_by_munch/>)<br>
-  The Scream is extended beyond the edges of the original composition\. / 向原画边缘之外扩展《呐喊》的场景。
 - **The Scream by Munch, children's coloring book / 儿童填色版呐喊** — The Scream / 呐喊 · grasputin · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/v1406b/the_scream_by_munch_childrens_coloring_book/>)<br>
   The Scream becomes black\-and\-white line art for a children’s coloring book\. / 将《呐喊》变为儿童填色书的黑白线稿。
 - **Kevin McCallister from Home Alone by Edvard Munch / 小鬼当家版呐喊** — The Scream / 呐喊 · DavidFHuerta · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vgna15/kevin_mccallister_from_home_alone_by_edvard_munch/>)<br>
