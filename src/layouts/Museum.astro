@@ -5,6 +5,8 @@ import { t, href, repo } from '../lib/site.mjs';
 interface Props { lang: 'en' | 'zh'; title?: string; description?: string; path?: string; preload?: { srcset: string; sizes: string } }
 const { lang, title, description, path = '', preload } = Astro.props;
 const zh = lang === 'zh';
+const other = zh ? 'en' : 'zh';
+const switchLabel = zh ? 'Switch to English' : '切换到中文';
 const museum = t(lang, 'Classical Art Remixes', '名画二创美术馆');
 const pageTitle = title ? `${title} · ${museum}` : t(lang, 'Classical Art Remixes — old masterpieces, new points of view', '名画二创美术馆 · 古典名作，新生视角');
 const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap';
@@ -36,7 +38,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
   <header class="shell nav">
     <a class="brand" href={href(lang)}>
       <span class="brandmark" aria-hidden="true">美</span>
-      <span class="brandname" lang="zh-Hans">名画二创美术馆<small lang="en">Awesome Classical Art Remixes</small></span>
+      <span class="brandname" lang={zh ? 'zh-Hans' : 'en'}>{t(lang, 'Awesome Classical Art Remixes', '名画二创美术馆')}</span>
     </a>
     <nav class="navlinks" aria-label={t(lang, 'Site', '站点')}>
       <a href={`${href(lang)}#galleries`}>{t(lang, 'Explore galleries', '探索展厅')}</a>
@@ -45,9 +47,11 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
     </nav>
     <div class="navright">
       <nav class="lang" aria-label={t(lang, 'Language', '语言')}>
-        <a href={href('zh', path)} lang="zh-Hans" aria-current={zh ? 'page' : undefined}>中</a>
-        <span aria-hidden="true">/</span>
-        <a href={href('en', path)} lang="en" aria-current={!zh ? 'page' : undefined}>EN</a>
+        <a class="lang-switch" href={href(other, path)} hreflang={zh ? 'en' : 'zh-Hans'} lang={zh ? 'en' : 'zh-Hans'} aria-label={switchLabel} title={switchLabel}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z" />
+          </svg>
+        </a>
       </nav>
       <a class="github" href={repo}><span aria-hidden="true">☆ </span>{t(lang, 'Star on GitHub', 'GitHub 点星')}</a>
     </div>
