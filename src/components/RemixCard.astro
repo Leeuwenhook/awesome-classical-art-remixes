@@ -1,0 +1,49 @@
+---
+import Art from './Art.astro';
+import { embedUrl } from '../../scripts/data.mjs';
+import { base, issues, tagLabel, translator } from '../lib/site.mjs';
+interface Props { lang: string; remix: any; number: string }
+const { lang, remix: r, number } = Astro.props;
+const t = translator(lang);
+const mode = r.display;
+const embed = mode === 'embed' ? (r.embedSrc ? `${base}${r.embedSrc}` : embedUrl(r.url, r.platform)) : null;
+const localImage = mode === 'self-hosted' && r.sourceType === 'self-generated';
+const modeLabel = { embed: t('Official embed', '官方嵌入'), 'self-hosted': t('Image on site', '站内放图'), 'link-only': t('Link only', '只放外链') }[mode as string];
+---
+<figure class={`remix remix-${mode}`}>
+  <figcaption class="plate-label">
+    <span>{t('Remix', '二创')} {number}</span>
+    <span class="plate-mode">{modeLabel}</span>
+  </figcaption>
+  {mode === 'self-hosted' && (
+    <div class="plate-mat">
+      {localImage && r.image.startsWith('art/')
+        ? <Art path={r.image} alt={r.title[lang]} sizes="(max-width: 760px) 92vw, 45vw" />
+        : <img class="art" src={localImage ? `${base}${r.image}` : r.image} alt={r.title[lang]} loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+    </div>
+  )}
+  {mode === 'embed' && (
+    <div class="embed-frame">
+      <p class="embed-via">{t(`Embedded from ${r.platform}`, `来自 ${r.platform} 的官方嵌入`)}</p>
+      <iframe title={t(`${r.title.en} — embedded post from ${r.platform}`, `${r.title.zh} —— ${r.platform} 嵌入帖子`)} src={embed} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  )}
+  {mode === 'link-only' && (
+    <a class="link-plate" href={r.url}>
+      <span class="link-plate-note">{t('Image not reproduced here', '本站不转载这张图')}</span>
+      <span class="link-plate-quote">“{r.commentary[lang]}”</span>
+      <span class="link-plate-cta">{t(`View it on ${r.platform}`, `去 ${r.platform} 看原帖`)}<span aria-hidden="true"> ↗</span></span>
+    </a>
+  )}
+</figure>
+<div class="remix-text">
+  {r.example && <p class="badge">{t('Example · not a real work', '示例 · 非真实作品')}</p>}
+  <h3 class="remix-title">{r.title[lang]}</h3>
+  <p class="remix-credit"><span class="kicker">{t('By', '作者')}</span> {r.creator} <span class="sep">/</span> {r.platform}</p>
+  {mode !== 'link-only' && <p class="remix-commentary">{r.commentary[lang]}</p>}
+  <ul class="tags" aria-label={t('Tags', '标签')}>{r.tags.map((tag: string) => <li>{tagLabel(tag, lang)}</li>)}</ul>
+  <p class="remix-links">
+    <a href={r.url}>{t('View source', '查看来源')}<span aria-hidden="true"> ↗</span></a>
+    <a href={issues.takedown}>{t('Correction or removal', '更正或下架')}</a>
+  </p>
+</div>

@@ -1,0 +1,25 @@
+---
+import Art from './Art.astro';
+import { base, toneStyle, translator } from '../lib/site.mjs';
+interface Props { lang: string; room: any; layout: string; eager?: boolean }
+const { lang, room, layout, eager } = Astro.props;
+const t = translator(lang);
+const count = room.remixes.length;
+---
+<article class={`room-card ${layout}`} style={toneStyle(room.index)} data-tags={[...new Set(room.remixes.flatMap((r: any) => r.tags))].join(' ')}>
+  <a href={`${base}${lang}/${room.id}/`} class="room-card-link">
+    <div class="room-card-mat">
+      <span class="room-card-number" aria-hidden="true">{room.number}</span>
+      <Art path={room.image} alt={room.title[lang]} sizes="(max-width: 760px) 92vw, 50vw" eager={eager} />
+    </div>
+    <div class="room-card-text">
+      <p class="kicker">{t('Room', '展厅')} {room.number} · {room.year}</p>
+      <h3 class="room-card-title">{room.title[lang]}</h3>
+      <p class="room-card-artist">{room.artist[lang]}</p>
+      <p class={`room-card-count${count ? '' : ' is-empty'}`}>
+        {count ? t(`${count} remix${count > 1 ? 'es' : ''}`, `${count} 件二创`) : t('Awaiting its first remix', '等待第一件二创')}
+        <span aria-hidden="true"> →</span>
+      </p>
+    </div>
+  </a>
+</article>

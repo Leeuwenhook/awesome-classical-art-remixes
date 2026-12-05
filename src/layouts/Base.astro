@@ -1,0 +1,58 @@
+---
+import '../styles/gallery.css';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { translator } from '../lib/site.mjs';
+
+interface Props { lang: string; title?: string; description?: string; alternate: string; self: string }
+const { lang, title, description, alternate, self } = Astro.props;
+const t = translator(lang);
+const siteName = t('Classical Art Remixes', '名画二创美术馆');
+const fonts = lang === 'zh'
+  ? 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,100,400&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;700&display=swap'
+  : 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,100,400&family=Instrument+Serif:ital@0;1&display=swap';
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : 'en'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} — ${siteName}` : siteName}</title>
+  <meta name="description" content={description ?? t('A bilingual index of classical art and its remixes.', '古典名画与二创作品的双语索引。')} />
+  <meta name="theme-color" content="#F3EFE7" />
+  <link rel="alternate" hreflang={lang === 'zh' ? 'en' : 'zh-Hans'} href={alternate} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href={fonts} />
+</head>
+<body class={`lang-${lang}`}>
+  <a class="skip" href="#main">{t('Skip to content', '跳到正文')}</a>
+  <Masthead lang={lang} alternate={alternate} self={self} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+  <script>
+    // Chip filters: buttons with data-filter-tag inside [data-filter] scope; items carry data-tags.
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach(scope => {
+      const chips = [...scope.querySelectorAll<HTMLButtonElement>('[data-filter-tag]')];
+      const items = [...document.querySelectorAll<HTMLElement>(scope.dataset.filter ?? '')];
+      const count = scope.querySelector<HTMLElement>('[data-filter-count]');
+      const empty = document.querySelector<HTMLElement>(scope.dataset.empty ?? '#none');
+      chips.forEach(chip => chip.addEventListener('click', () => {
+        const tag = chip.dataset.filterTag;
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+        let shown = 0;
+        items.forEach(item => {
+          const match = tag === 'all' || (item.dataset.tags ?? '').split(' ').includes(tag ?? '');
+          item.hidden = !match; if (match) shown++;
+        });
+        if (count) count.textContent = String(shown).padStart(2, '0');
+        if (empty) empty.hidden = shown > 0;
+      }));
+    });
+    document.querySelectorAll<HTMLImageElement>('img.art').forEach(img => {
+      if (img.complete) img.classList.add('is-loaded');
+      else img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+    });
+  </script>
+</body>
+</html>

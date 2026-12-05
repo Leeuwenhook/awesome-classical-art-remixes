@@ -1,0 +1,41 @@
+---
+/**
+ * A painting image. Keeps the original public path as `src` (the build check relies on it),
+ * adds smaller WebP widths through srcset, reserves space with width/height, and paints the
+ * image's dominant colour underneath while it loads.
+ */
+import { getImage } from 'astro:assets';
+import sharp from 'sharp';
+import { base } from '../lib/site.mjs';
+
+interface Props { path: string; alt: string; sizes: string; eager?: boolean; class?: string }
+const { path, alt, sizes, eager = false, class: className } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('../../public/art/*.webp', { eager: true, import: 'default' });
+const meta = files[`../../public/${path}`];
+let srcset: string | undefined;
+let width: number | undefined;
+let height: number | undefined;
+let placeholder = 'transparent';
+if (meta) {
+  width = meta.width; height = meta.height;
+  const widths = [480, 800].filter(w => w < meta.width);
+  const variants = await getImage({ src: meta, widths, format: 'webp', quality: 78 });
+  srcset = `${variants.srcSet.attribute}, ${base}${path} ${meta.width}w`;
+  const { dominant } = await sharp(`public/${path}`).stats();
+  placeholder = `rgb(${dominant.r} ${dominant.g} ${dominant.b})`;
+}
+---
+<img
+  class:list={['art', className]}
+  src={`${base}${path}`}
+  srcset={srcset}
+  sizes={srcset ? sizes : undefined}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+  style={`--placeholder:${placeholder}`}
+/>

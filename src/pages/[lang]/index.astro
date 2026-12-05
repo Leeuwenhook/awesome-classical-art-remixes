@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import TagChips from '../../components/TagChips.astro';
+import { base, gallery, pad, toneStyle, translator } from '../../lib/site.mjs';
+
+export function getStaticPaths() { return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }]; }
+const { lang } = Astro.params;
+const zh = lang === 'zh';
+const t = translator(lang);
+const { rooms, remixes, tags } = gallery();
+const layouts = ['w7', 'w5 drop', 'w4', 'w4 drop-sm', 'w4', 'w5', 'w7 drop-up', 'w6', 'w6 drop'];
+const modes = [
+  { key: 'embed', n: 'A', title: t('Official embed', '官方嵌入'), body: t('Most remixes are shown through the platform’s own embed from X, Instagram or Reddit, with the creator credited.', '大多数二创通过 X、Instagram 或 Reddit 的官方嵌入展示，并署名作者。') },
+  { key: 'image', n: 'B', title: t('Image on site', '站内放图'), body: t('Images we host ourselves: remixes we generated from public-domain originals, or work with recorded permission.', '站内托管的图片：用公版原作自行生成的二创，或有转载许可记录的作品。') },
+  { key: 'link', n: 'C', title: t('Link only', '只放外链'), body: t('When an image can’t be reproduced, we describe the work and send you to the original post.', '不能转载图片时，只写介绍并链接到原帖。') },
+];
+---
+<Base lang={lang} self={`${base}${lang}/`} alternate={`${base}${zh ? 'en' : 'zh'}/`}>
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="cover-head">
+      <p class="kicker cover-kicker"><span class="dot" aria-hidden="true"></span>{t('An open collection · 9 rooms', '开放策展 · 九间展厅')}</p>
+      <h1 id="cover-title" class="cover-title">
+        {zh
+          ? <><span class="line">经典名画，</span><span class="line line-accent">重新<em>想象</em>。</span></>
+          : <><span class="line">The classics,</span><span class="line line-accent"><em>reimagined.</em></span></>}
+      </h1>
+    </div>
+    <div class="cover-lede">
+      <p class="lede">{t('A bilingual gallery that hangs public-domain masterpieces next to the new work they inspire — mostly AI remixes collected from across the web, each one credited and linked.', '一座双语美术馆：把公版名画和它们激发的新作品挂在一起——以网上收集的 AI 二创为主，每件都署名并链接原帖。')}</p>
+      <p class="notice"><strong>{t('In preparation', '馆藏筹备中')}</strong> {t('Example entries are clearly marked and are not real artworks.', '示例条目均有标记，并非真实作品。')}</p>
+    </div>
+    <nav class="strip" aria-label={t('The nine rooms', '九间展厅')}>
+      {rooms.map(room => (
+        <a class="strip-slice" href={`${base}${lang}/${room.id}/`} style={toneStyle(room.index)}>
+          <Art path={room.image} alt="" sizes="(max-width: 760px) 34vw, 22vw" eager={room.index < 4} />
+          <span class="strip-label"><span class="strip-number">{room.number}</span><span class="strip-title">{room.title[lang]}</span></span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  <section class="facts" aria-label={t('The collection in numbers', '馆藏数字')}>
+    <dl class="facts-list">
+      <div><dt>{t('Paintings', '幅名画')}</dt><dd>{pad(rooms.length)}</dd></div>
+      <div><dt>{t('Remixes', '件二创')}</dt><dd>{pad(remixes.length)}</dd></div>
+      <div><dt>{t('Languages', '种语言')}</dt><dd>02</dd></div>
+      <div><dt>{t('Public domain originals', '公版原作')}</dt><dd>100<small>%</small></dd></div>
+    </dl>
+    <div class="modes">
+      <h2 class="modes-title">{t('How a remix is shown', '二创的三种展示方式')}</h2>
+      <ol class="modes-list">
+        {modes.map((m, i) => <li class={`mode mode-${m.key}`}><span class="mode-n" aria-hidden="true">{m.n}</span><h3>{m.title}</h3><p>{m.body}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="contents" class="contents" aria-labelledby="contents-title">
+    <header class="section-head">
+      <h2 id="contents-title" class="section-title">{zh ? <>目录<em>Contents</em></> : <>Contents<em>目录</em></>}</h2>
+      <p class="section-dek">{t('Nine rooms, one painting each. Every room hangs the original beside its remixes. Filter by tag, or step inside.', '九间展厅，一幅名画一间。每间展厅里，原作和二创并排挂着。可以按标签筛选，也可以直接走进去。')}</p>
+      <TagChips lang={lang} tags={tags} target=".room-card" empty="#no-rooms" total={rooms.length} noun={['rooms', '间展厅']} />
+    </header>
+    <div class="rooms">
+      {rooms.map((room, i) => <RoomCard lang={lang} room={room} layout={layouts[i % layouts.length]} />)}
+    </div>
+    <p id="no-rooms" class="empty-note" hidden>{t('No rooms have remixes with this tag yet.', '还没有展厅收录带这个标签的二创。')}</p>
+  </section>
+</Base>

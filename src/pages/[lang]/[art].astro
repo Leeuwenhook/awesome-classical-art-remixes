@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import RemixCard from '../../components/RemixCard.astro';
+import TagChips from '../../components/TagChips.astro';
+import { base, gallery, issues, pad, toneStyle, translator } from '../../lib/site.mjs';
+
+export function getStaticPaths() {
+  const { rooms } = gallery();
+  return ['en', 'zh'].flatMap(lang => rooms.map(room => ({ params: { lang, art: room.id }, props: { room } })));
+}
+const { lang } = Astro.params;
+const { room } = Astro.props;
+const zh = lang === 'zh';
+const t = translator(lang);
+const { rooms } = gallery();
+const next = rooms[(room.index + 1) % rooms.length];
+const prev = rooms[(room.index + rooms.length - 1) % rooms.length];
+const tags = [...new Set(room.remixes.flatMap((r: any) => r.tags))].sort() as string[];
+const total = pad(rooms.length);
+---
+<Base lang={lang} title={room.title[lang]} description={t(`${room.title.en} by ${room.artist.en}, hung beside its remixes.`, `${room.artist.zh}《${room.title.zh}》与它的二创作品。`)} self={`${base}${lang}/${room.id}/`} alternate={`${base}${zh ? 'en' : 'zh'}/${room.id}/`}>
+  <article class="room" style={toneStyle(room.index)}>
+    <nav class="crumbs" aria-label={t('Breadcrumb', '面包屑')}>
+      <a href={`${base}${lang}/#contents`}>{t('Contents', '目录')}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{t('Room', '展厅')} {room.number} <span class="of">{t('of', '／')} {total}</span></span>
+    </nav>
+
+    <header class="room-open">
+      <div class="room-plate">
+        <p class="room-number" aria-hidden="true">{room.number}</p>
+        <p class="kicker">{t('Room', '展厅')} {room.number} — {room.year}</p>
+        <h1 class="room-title">{room.title[lang]}</h1>
+        <p class="room-artist">{room.artist[lang]}</p>
+        <dl class="room-meta">
+          <div><dt>{t('Date', '年代')}</dt><dd>{room.year}</dd></div>
+          <div><dt>{t('Collection', '收藏')}</dt><dd>{room.collection[lang]}</dd></div>
+          <div><dt>{t('Rights', '版权')}</dt><dd>{room.rights}</dd></div>
+        </dl>
+        <a class="room-source" href={room.source}>{t('Image source & public-domain basis', '图源与公版依据')}<span aria-hidden="true"> ↗</span></a>
+      </div>
+      <figure class="room-hero">
+        <Art path={room.image} alt={t(`${room.title.en} by ${room.artist.en}`, `${room.artist.zh}《${room.title.zh}》`)} sizes="(max-width: 760px) 100vw, 60vw" eager />
+        <figcaption>{room.artist[lang]}, <cite>{room.title[lang]}</cite>, {room.year}. {room.collection[lang]}.</figcaption>
+      </figure>
+    </header>
+
+    <section class="hang" aria-labelledby="hang-title">
+      <header class="section-head">
+        <h2 id="hang-title" class="section-title">{zh ? <>对照<em>Side by side</em></> : <>Side by side<em>对照</em></>}</h2>
+        <p class="section-dek">{t('The original on the left, the remix on the right. Every remix is credited and linked to where it was first published.', '左边是原作，右边是二创。每件二创都署名，并链接到最初发布的地方。')}</p>
+        {room.remixes.length > 0 && <TagChips lang={lang} tags={tags} target=".spread" empty="#no-remixes" total={room.remixes.length} noun={['remixes', '件二创']} />}
+      </header>
+
+      {room.remixes.length ? (
+        <div class="hang-grid">
+          <figure class="hang-original">
+            <figcaption class="plate-label"><span>{t('Original', '原作')}</span><span class="plate-mode">{room.year}</span></figcaption>
+            <div class="plate-mat"><Art path={room.image} alt={t(`Original: ${room.title.en}`, `原作：《${room.title.zh}》`)} sizes="(max-width: 760px) 30vw, 40vw" /></div>
+            <p class="hang-original-caption"><span class="hang-original-title">{room.title[lang]}</span> {room.artist[lang]}</p>
+          </figure>
+          <span class="spread-x" aria-hidden="true">×</span>
+          <ol class="spreads">
+            {room.remixes.map((remix: any, i: number) => (
+              <li class="spread" data-tags={remix.tags.join(' ')}><RemixCard lang={lang} remix={remix} number={pad(i + 1)} /></li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <div class="awaiting">
+          <p class="awaiting-big">{t('This wall is still empty.', '这面墙还空着。')}</p>
+          <p>{t(`No remix of ${room.title.en} has been collected yet. Seen a good one? Send it in.`, `还没有收录《${room.title.zh}》的二创。见过好作品？欢迎投稿。`)}</p>
+          <a class="button" href={issues.submit}>{t('Submit a remix', '投稿一件二创')}<span aria-hidden="true"> →</span></a>
+        </div>
+      )}
+      <p id="no-remixes" class="empty-note" hidden>{t('No remixes in this room have this tag.', '本展厅没有带这个标签的二创。')}</p>
+    </section>
+
+    <nav class="room-nav" aria-label={t('More rooms', '其他展厅')}>
+      <a class="room-nav-prev" href={`${base}${lang}/${prev.id}/`} style={toneStyle(prev.index)}>
+        <span class="kicker">{t('Previous room', '上一间')} · {prev.number}</span>
+        <span class="room-nav-title">{prev.title[lang]}</span>
+      </a>
+      <a class="room-nav-next" href={`${base}${lang}/${next.id}/`} style={toneStyle(next.index)}>
+        <span class="kicker">{t('Next room', '下一间')} · {next.number}</span>
+        <span class="room-nav-title">{next.title[lang]}<span aria-hidden="true"> →</span></span>
+        <Art path={next.image} alt="" sizes="(max-width: 760px) 40vw, 20vw" class="room-nav-thumb" />
+      </a>
+    </nav>
+  </article>
+</Base>

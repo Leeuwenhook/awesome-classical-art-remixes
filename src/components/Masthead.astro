@@ -1,0 +1,25 @@
+---
+import { base, repo, issues, translator } from '../lib/site.mjs';
+interface Props { lang: string; alternate: string; self: string }
+const { lang, alternate, self } = Astro.props;
+const zh = lang === 'zh';
+const t = translator(lang);
+const en = zh ? alternate : self;
+const cn = zh ? self : alternate;
+---
+<header class="masthead">
+  <a class="wordmark" href={`${base}${lang}/`} aria-label={t('Classical Art Remixes, home', '名画二创美术馆，首页')}>
+    <span class="wordmark-mark">ACAR</span>
+    <span class="wordmark-name">{t('Classical Art Remixes', '名画二创美术馆')}</span>
+  </a>
+  <p class="masthead-issue" aria-hidden="true">{t('Vol. 01 — An open, bilingual collection', '第 01 期 — 开放的双语馆藏')}</p>
+  <nav class="masthead-nav" aria-label={t('Site', '站点')}>
+    <a class="nav-wide" href={`${base}${lang}/#contents`}>{t('Rooms', '展厅')}</a>
+    <a href={issues.submit}>{t('Submit', '投稿')}</a>
+    <a class="nav-wide" href={repo}>GitHub<span aria-hidden="true"> ↗</span></a>
+    <span class="lang-switch" role="group" aria-label={t('Language', '语言')}>
+      <a href={en} lang="en" hreflang="en" aria-current={!zh ? 'page' : undefined}>EN</a>
+      <a href={cn} lang="zh-Hans" hreflang="zh-Hans" aria-current={zh ? 'page' : undefined}>中文</a>
+    </span>
+  </nav>
+</header>

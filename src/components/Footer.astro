@@ -1,0 +1,36 @@
+---
+import { base, repo, issues, translator } from '../lib/site.mjs';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+<footer class="colophon">
+  <section class="call" aria-labelledby="call-title">
+    <p class="kicker">{t('Open call', '公开征集')}</p>
+    <h2 id="call-title" class="call-title">
+      {lang === 'zh' ? <>见过值得收录的<em>二创</em>？</> : <>Seen a remix that <em>belongs here?</em></>}
+    </h2>
+    <div class="call-actions">
+      <a class="button button-invert" href={issues.submit}>{t('Submit a remix', '投稿一件二创')}<span aria-hidden="true"> →</span></a>
+      <p>{t('Every entry credits its creator and links to the original post. Human-made work needs recorded permission to reuse.', '每件作品都署名并链接原帖。人类创作需有可核验的公开转载许可。')}</p>
+    </div>
+  </section>
+  <div class="colophon-grid">
+    <div>
+      <p class="kicker">{t('Rights', '权利')}</p>
+      <p>{t('Creators or rights holders can ask for a correction or removal at any time; we act on it quickly.', '作者或权利人随时可以要求更正或下架，我们会尽快处理。')}</p>
+      <p class="colophon-links">
+        <a href={issues.takedown}>{t('Correction or removal', '更正或下架')}<span aria-hidden="true"> ↗</span></a>
+        <a href={issues.policy}>{t('Removal policy', '下架政策')}<span aria-hidden="true"> ↗</span></a>
+      </p>
+    </div>
+    <div>
+      <p class="kicker">{t('Licence', '许可')}</p>
+      <p>{t('Curation and code: MIT. Original paintings: public domain. Remixes: © their creators, linked with credit.', '策展数据与代码：MIT。古典原作：公有领域。二创：版权归各自作者，署名链接。')}</p>
+    </div>
+    <div>
+      <p class="kicker">{t('Colophon', '版权页')}</p>
+      <p>ACAR / {t('Classical Art Remixes', '名画二创美术馆')}<br /><a href={repo}>{t('Source on GitHub', 'GitHub 源码')}<span aria-hidden="true"> ↗</span></a> · <a href={`${base}${lang === 'zh' ? 'en' : 'zh'}/`}>{lang === 'zh' ? 'English' : '中文版'}</a></p>
+    </div>
+  </div>
+</footer>
