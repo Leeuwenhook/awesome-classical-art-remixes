@@ -189,10 +189,16 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Wittimo's 2025 DeviantArt Hundertwasser\-styled American Gothic, no AI/non\-AI declaration, marked unknown\. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
 - **The Android’s Kiss / 仿生人的吻** — The Kiss / 吻 · Obskuro · ai-generated, science-fiction · [Reddit](<https://www.reddit.com/r/aiArt/comments/12ojh9y/the_androids_kiss/>)<br>
   A golden android recasts the embrace as a meeting of flesh and machine\. / 金色仿生人拥抱恋人，让亲吻成为人与机器的相遇。
+- **Klimt meets Miyazaki / 克林姆特遇见宫崎骏** — The Kiss / 吻 · FLYING\-FINN · ai-generated, miyazaki, fusion · [Reddit](<https://www.reddit.com/r/dalle2/comments/1724k3l/klimt_meets_miyazaki/>)<br>
+  A creative fusion that reimagines Klimt's iconic embrace through the whimsical, nature\-rich lens of Studio Ghibli's Miyazaki, breathing new life into the classic composition\. / 将克林姆特标志性的相拥构图融入宫崎骏吉卜力式的诗意自然美学，为经典名画注入温暖奇幻的新生命。
 - **The Kiss for Halloween / 万圣节的吻** — The Kiss / 吻 · shoota60 · ai-generated, fantasy · [Reddit](<https://www.reddit.com/r/aiArt/comments/17losij/halloween_version_of_the_kiss/>)<br>
   Skeletons and autumn colors give the golden embrace a macabre setting\. / 骷髅与秋日色彩为金色的拥抱添上一丝幽暗。
 - **A Kiss Beyond Life / 超越生死的吻** — The Kiss / 吻 · balianone · ai-generated, fantasy · [Reddit](<https://www.reddit.com/r/aiArt/comments/17m4chv/digital_painting_inspired_by_gustav_klimts_the/>)<br>
   A skeletal figure and a woman meet beneath a luminous golden disc\. / 骷髅与女子相吻，身后是一轮明亮的金色圆月。
+- **Tarot set 1\.0 \- 'technology, contrast to the world we live in' / 塔罗牌 1\.0：科技与现实世界的对照** — The Kiss / 吻 · spliffthemagicdragon · ai-generated, tarot, modern · [Reddit](<https://www.reddit.com/r/aiArt/comments/1auq80m/tarot_set_10_technology_weird_in_contrast_to_the/>)<br>
+  An earlier tarot\-themed reworking of Klimt's style that interprets The Kiss through a modern technological lens juxtaposed with mystical elements\. / 以早期塔罗牌风格重塑克林姆特《吻》的华丽装饰美学，将现代科技意象与神秘主义视觉并置对照。
+- **Tarot set 2\.0 \- 'life, death, rebirth' / 塔罗牌 2\.0：生命、死亡与轮回** — The Kiss / 吻 · spliffthemagicdragon · ai-generated, tarot, klimt-style · [Reddit](<https://www.reddit.com/r/aiArt/comments/1av1c6t/tarot_set_20_life_death_rebirth_by_gustav_klimt/>)<br>
+  A compelling tarot\-inspired reimagining of Klimt's The Kiss, transforming the embracing couple into symbolic figures of cyclical transformation\. / 以塔罗牌意象重构克林姆特的《吻》，将相拥的恋人化为象征生命循环与重生的神秘符号。
 - **The Kiss, Reimagined / 《吻》的新想象** — The Kiss / 吻 · a5roseb · ai-generated · [Reddit](<https://www.reddit.com/r/aiArt/comments/1w9rhs9/the_kiss_reimagined/>)<br>
   The familiar embrace unfolds amid a field of flowers and warm light\. / 熟悉的拥抱在花丛与暖光中重新展开。
 - **Into The Kiss / 走进《吻》** — The Kiss / 吻 · IamIfOnly · ai-generated · [Reddit](<https://www.reddit.com/r/generativeAI/comments/1wh0q0k/if_only_you_could_dive_into_a_masterpiece_part_2/>)<br>
