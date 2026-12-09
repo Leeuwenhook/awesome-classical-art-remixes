@@ -27,10 +27,20 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   DoraKora's 2023 DeviantArt American Gothic, no AI tag on the page; one visitor comment speculates AI but unconfirmed, marked unknown\. / DoraKora 2023 年在 DeviantArt 发布的《美国哥特式》，页面无 AI 标签，仅一条访客推测像 AI 且未证实，记为 unknown。
 - **American gothic by Grant Wood / American gothic by Grant Wood** — American Gothic / 美国哥特式 · hazelnutgarden · ai-generated · [DeviantArt](<https://www.deviantart.com/hazelnutgarden/art/American-gothic-by-Grant-Wood-1139290722>)<br>
   hazelnutgarden's 2024 DeviantArt American Gothic explicitly tagged “Created using AI tools” on DeviantArt\. / hazelnutgarden 2024 年在 DeviantArt 用 AI 工具生成的《美国哥特式》，页面已明确标注“Created using AI tools”。
+- **Goku and Chi Chi as American Gothic / 悟空与琪琪的美国哥特式** — American Gothic / 美国哥特式 · HablaDotNexus · ai-generated, anime, crossover · [Reddit](<https://www.reddit.com/r/aiArt/comments/18ng2mi/goku_and_chi_chi_by_van_gogh_a_la_american_gothic/>)<br>
+  Goku and Chi Chi reimagine Grant Wood's iconic composition, blending anime characters with American Gothic's stoic formalism\. / 悟空与琪琪重新诠释格兰特·伍德的标志性构图，将动漫人物与《美国哥特式》的肃穆形式感融合。
 - **American Gothic with goths / 哥特风美国哥特式** — American Gothic / 美国哥特式 · RadioActiveSE · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/1bjmbqy/american_gothic_with_goths/>)<br>
   Two goth figures recreate the portrait in front of the farmhouse\. / 让两位哥特风人物在农舍前重演原画肖像。
+- **American Gothic Without Americans / 没有美国人的美国哥特式** — American Gothic / 美国哥特式 · introsp3ctor · ai-generated, conceptual, style-remix · [Reddit](<https://www.reddit.com/r/aiArt/comments/1brdyoe/american_gothic_with_no_americans_gemini_style/>)<br>
+  Removing the figures' American identity exposes the composition's underlying archetypes, turning it into a universal human portrait\. / 去除人物的美国身份，凸显构图背后的原型，将其转化为一幅普世的人物肖像。
 - **American Gothic / 写实版美国哥特式** — American Gothic / 美国哥特式 · Jackimatic · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1gm5w69/american_gothic/>)<br>
   The pair, pitchfork and farmhouse are rendered as a realistic image\. / 把原画中的两人、干草叉和农舍改成写实影像。
+- **American Gothic Modernized / 现代化的美国哥特式** — American Gothic / 美国哥特式 · Comfortable\_Bird\_340 · ai-generated, modern, update · [Reddit](<https://www.reddit.com/r/aiArt/comments/1q5zcl1/american_gothicmodernized/>)<br>
+  A contemporary update reimagines the farming couple through modern fashion and sensibilities, bridging 1930s archetype with 21st\-century life\. / 这幅当代改编以现代时尚与审美重新塑造乡村人物，将 20 世纪 30 年代的形象带入 21 世纪生活。
+- **The Farmer Wants a Wife: American Gothic Edition / 农夫寻妻：美国哥特式版** — American Gothic / 美国哥特式 · DarthWalker\-34381 · ai-generated, crossover, parody · [Reddit](<https://www.reddit.com/r/aiArt/comments/1su7gty/the_farmer_wants_a_wife_meets_american_gothic/>)<br>
+  A crossover with The Farmer Wants a Wife reality show recontextualizes American Gothic's rural rigidity as matchmaking drama\. / 与真人秀《农夫寻妻》跨界，将《美国哥特式》拘谨的乡村形象转化为相亲故事。
+- **Spock and Chapel as American Gothic / 斯波克和查佩尔的美国哥特式** — American Gothic / 美国哥特式 · DarthWalker\-34381 · ai-generated, star-trek, crossover · [Reddit](<https://www.reddit.com/r/aiArt/comments/1sypbta/what_if_spock_and_nurse_chapel_from_star_trek_snw/>)<br>
+  Star Trek characters inhabit Grant Wood's composition, using sci\-fi icons to satirize and celebrate the original's archetypal rigidity\. / 《星际迷航》角色走入格兰特·伍德的构图，以科幻人物讽刺并致敬原作典型的拘谨姿态。
 - **“a painting by Grant Wood of an astronaut couple, american gothic style” / 宇航员版美国哥特式** — American Gothic / 美国哥特式 · Wiskkey · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/uhvssk/a_painting_by_grant_wood_of_an_astronaut_couple/>)<br>
   Two astronauts take the place of the pair in front of the farmhouse\. / 两名宇航员取代原画中站在农舍前的双人肖像。
 - **A\.I\. fills in blank space “American gothic by Grant wood”\. First three images have ‘taking a selfie’ added\. / 美国哥特式自拍续画** — American Gothic / 美国哥特式 · WeAreMeat · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/v9lwry/ai_fills_in_blank_space_american_gothic_by_grant/>)<br>
