@@ -1,0 +1,23 @@
+id: grande-jatte-vimeo-391930962
+artwork: grande-jatte
+title:
+  en: "An Atypical Sunday Afternoon on the Island of La Grande Jatte"
+  zh: "大碗岛上不寻常的星期天下午"
+commentary:
+  en: "Daniel Ambrosi runs Seurat’s painting through a scaled-up version of Google’s DeepDream. In this still from the work, enlarged silhouettes break into dense clusters of tiny colored forms."
+  zh: "丹尼尔·安布罗西用放大处理尺度的 Google DeepDream 重构修拉的画。在这张作品静帧里，被放大的人物轮廓分解成密集的细小色斑。"
+creator: "Daniel Ambrosi"
+creatorProfile: https://www.danielambrosi.com/
+postedAt: '2020-02-17'
+url: https://vimeo.com/391930962
+platform: Vimeo
+sourceType: collected
+tags:
+  - ai-generated
+  - deepdream
+  - pointillism
+kind_evidence: "Ambrosi’s original Vimeo description identifies a scaled-up version of Google DeepDream, and Vimeo supplies a static image from the work."
+display: link-only
+rights: none
+verified: '2026-12-10'
+image_source_url: https://i.vimeocdn.com/video/856929524-d1726f16b7d90ffec593bce06d162b78d1cc868abd038b38f37c8fefe3818958-d_1280x720?region=us
