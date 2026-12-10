@@ -1,0 +1,23 @@
+id: starry-night-reddit-17f3h57
+artwork: starry-night
+title:
+  en: "The Starry Night from a Description"
+  zh: "用文字重构《星月夜》"
+commentary:
+  en: "Working from a written description, DALL-E brings back the cypress, the church spire and the coiling sky, with brighter halos and a bank of clouds over the village."
+  zh: "DALL-E 从文字描述重构了柏树、教堂尖塔和盘旋的夜空，并在村庄上方添了一带云层，星月的光晕也更明亮。"
+creator: UnknownEssence
+creatorProfile: https://www.reddit.com/user/UnknownEssence/
+postedAt: 2023-10-24
+url: https://www.reddit.com/r/ChatGPT/comments/17f3h57/i_asked_chatgpt_for_a_detailed_description_of/
+platform: Reddit
+sourceType: collected
+tags:
+  - ai-generated
+  - landscape
+  - text-to-image
+kind_evidence: "The author says they fed a ChatGPT description of the painting into DALL-E after removing the title and artist name."
+display: link-only
+rights: none
+verified: '2026-12-10'
+image_source_url: https://i.redd.it/uuvi2sh2m2wb1.jpg

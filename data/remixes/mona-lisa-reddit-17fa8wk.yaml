@@ -1,0 +1,26 @@
+id: mona-lisa-reddit-17fa8wk
+artwork: mona-lisa
+title:
+  en: Mona Lisa, Retold by DALL·E
+  zh: 经 DALL·E 转述的蒙娜丽莎
+commentary:
+  en: The sequence opens with a familiar pose and misty hills. In the original gallery,
+    each new image is generated from a description of the previous one, and the portrait
+    gradually drifts away from Leonardo’s composition.
+  zh: 图组从熟悉的坐姿与雾中山峦开始。原帖每一轮都把上一张图的文字描述交给 DALL·E 重新生成，肖像也在反复转述中逐渐偏离达·芬奇的构图。
+creator: BinaryPill
+creatorProfile: https://www.reddit.com/user/BinaryPill/
+postedAt: '2023-10-24'
+url: https://www.reddit.com/r/ChatGPT/comments/17fa8wk/i_asked_chatgpt_for_a_detailed_description_of/
+image_source_url: https://i.redd.it/tta20wh9v4wb1.png
+platform: Reddit
+sourceType: collected
+tags:
+- ai-generated
+- iterative-generation
+- portrait
+kind_evidence: The author documents the alternating ChatGPT-V description and DALL·E
+  generation workflow in the thread.
+display: link-only
+rights: none
+verified: '2026-12-10'

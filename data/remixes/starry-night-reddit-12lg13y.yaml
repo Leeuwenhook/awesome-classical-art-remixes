@@ -1,0 +1,23 @@
+id: starry-night-reddit-12lg13y
+artwork: starry-night
+title:
+  en: "Stars in a Bottle"
+  zh: "瓶中星月夜"
+commentary:
+  en: "A round glass bottle holds a miniature nightscape. Gold stars and deep blue foliage glow around the dark trees."
+  zh: "圆玻璃瓶里装着一片微缩夜景，金色星点与深蓝枝叶映着幽暗的树影。"
+creator: evelryu
+creatorProfile: https://www.reddit.com/user/evelryu/
+postedAt: 2023-04-14
+url: https://www.reddit.com/r/StableDiffusion/comments/12lg13y/stars_in_a_bottle_inspired_by_the_art_of_van_gogh/
+platform: Reddit
+sourceType: collected
+tags:
+  - ai-generated
+  - glass
+  - miniature
+kind_evidence: "The creator shares the Stable Diffusion settings and a prompt that places The Starry Night inside a round glass bottle."
+display: link-only
+rights: none
+verified: '2026-12-10'
+image_source_url: https://i.redd.it/t6oq1brxarta1.png

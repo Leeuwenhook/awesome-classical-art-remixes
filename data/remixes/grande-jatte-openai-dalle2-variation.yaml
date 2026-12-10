@@ -1,0 +1,23 @@
+id: grande-jatte-openai-dalle2-variation
+artwork: grande-jatte
+title:
+  en: "La Grande Jatte, a DALL·E 2 Variation"
+  zh: "大碗岛的 DALL·E 2 变奏"
+commentary:
+  en: "In OpenAI’s DALL·E 2 variation, the river and parasols frame a square composition. A pink dog crosses the foreground among loosely grouped faces and figures."
+  zh: "在 OpenAI 用 DALL·E 2 生成的变体中，河流和阳伞围出一个方形构图。一只粉红色的狗穿过前景，周围的人三三两两地坐着。"
+creator: "OpenAI"
+creatorProfile: https://openai.com/about/
+postedAt: '2022-04'
+url: https://web.archive.org/web/20220427035200/https://openai.com/dall-e-2/
+platform: OpenAI
+sourceType: collected
+tags:
+  - ai-generated
+  - image-variation
+  - pointillism
+kind_evidence: "The archived DALL·E 2 launch demo references OpenAI’s variations_final.json, which lists seurat.jpg as the input and modified/seurat as the output directory."
+display: link-only
+rights: none
+verified: '2026-12-10'
+image_source_url: https://cdn.openai.com/dall-e-2/demos/variations/modified/seurat/0.jpg

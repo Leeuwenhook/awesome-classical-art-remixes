@@ -1,0 +1,23 @@
+id: american-gothic-reddit-1691kre
+artwork: american-gothic
+title:
+  en: American Gothic in Photographic Detail
+  zh: 照片质感的《美国哥特式》
+commentary:
+  en: The farmhouse window and the pair’s rigid poses carry over into a photographic rendering. The bent pitchfork tine breaks the symmetry of this unusually familiar scene.
+  zh: 农舍的尖拱窗和两人笔直的姿态都被保留，画面则呈现出照片质感。干草叉上一根弯折的叉齿，在熟悉的构图中打破了对称。
+creator: enormousaardvark
+creatorProfile: https://www.reddit.com/user/enormousaardvark/
+postedAt: 2023-09-03
+url: https://www.reddit.com/r/StableDiffusion/comments/1691kre/american_gothic/
+image_source_url: https://i.redd.it/sjughv7dj2mb1.jpg
+platform: Reddit
+sourceType: collected
+tags:
+  - ai-generated
+  - photorealism
+  - portrait
+kind_evidence: The creator shares the Stable Diffusion and ControlNet workflow and names the painting as the reference.
+display: link-only
+rights: none
+verified: 2026-12-10

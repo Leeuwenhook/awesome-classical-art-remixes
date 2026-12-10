@@ -1,0 +1,23 @@
+id: starry-night-reddit-yli2zr
+artwork: starry-night
+title:
+  en: "Starry Octopus Night"
+  zh: "章鱼星月夜"
+commentary:
+  en: "Octopuses fill a grid of tiles that reconstructs the painting. Their curling arms trace the contours of the cypress and the eddies in the sky."
+  zh: "一格格章鱼图像拼回《星月夜》的构图，卷曲的触腕勾出柏树轮廓，也接续了夜空中的旋涡。"
+creator: sutrik
+creatorProfile: https://www.reddit.com/user/sutrik/
+postedAt: 2022-11-03
+url: https://www.reddit.com/r/StableDiffusion/comments/yli2zr/starry_octopus_night/
+platform: Reddit
+sourceType: collected
+tags:
+  - ai-generated
+  - collage
+  - animals
+kind_evidence: "The author describes generating and upscaling the Stable Diffusion tiles, then assembling them by hand."
+display: link-only
+rights: none
+verified: '2026-12-10'
+image_source_url: https://i.redd.it/sitgzos8jtx91.jpg

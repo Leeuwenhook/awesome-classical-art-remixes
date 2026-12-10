@@ -1,0 +1,23 @@
+id: grande-jatte-google-deepdream-2015
+artwork: grande-jatte
+title:
+  en: "Four Neural Variations of La Grande Jatte"
+  zh: "深梦中的四幅大碗岛"
+commentary:
+  en: "Four early DeepDream variations keep Seurat’s riverside composition in view while a neural network brings out different patterns in the trees, clothes and grass. The original appears alongside the four results."
+  zh: "四幅早期 DeepDream 变体保留了修拉的河畔构图，神经网络让树木、衣服和草地浮现出不同的纹理。图中并列展示了原作与四幅变体。"
+creator: "Matthew McNaughton"
+creatorProfile: https://www.cs.cmu.edu/~mmcnaugh/
+postedAt: '2015-06-18'
+url: https://research.google/blog/inceptionism-going-deeper-into-neural-networks/
+platform: Google Research
+sourceType: collected
+tags:
+  - ai-generated
+  - deepdream
+  - pointillism
+kind_evidence: "The original Google Research post credits Matthew McNaughton for the neural-network-processed images in the Seurat comparison."
+display: link-only
+rights: none
+verified: '2026-12-10'
+image_source_url: https://4.bp.blogspot.com/-PK_bEYY91cw/VYIVBYw63uI/AAAAAAAAAlo/iUsA4leua10/s1600/seurat-layout.png

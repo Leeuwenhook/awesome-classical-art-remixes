@@ -1,0 +1,26 @@
+id: mona-lisa-reddit-1196vyi
+artwork: mona-lisa
+title:
+  en: Mona Lisa Revisited
+  zh: 蒙娜丽莎再想象
+commentary:
+  en: Four variations sit beside Leonardo’s portrait. The folded hands and angled pose
+    carry across the panel, even as the clothing and lighting shift from soft shadow to
+    neon.
+  zh: 四幅变体与达·芬奇原作并排。衣着和光线从柔和的暗调切换到霓虹色，交叠的双手和微微侧转的坐姿依然清晰可辨。
+creator: metover
+creatorProfile: https://www.reddit.com/user/metover/
+postedAt: '2023-02-22'
+url: https://www.reddit.com/r/StableDiffusion/comments/1196vyi/mona_lisa_revisited/
+image_source_url: https://i.redd.it/oqs5d2lm7sja1.jpg
+platform: Reddit
+sourceType: collected
+tags:
+- ai-generated
+- cyberpunk
+- portrait
+kind_evidence: The author shares Stable Diffusion settings and a ControlNet depth
+  workflow in the original thread.
+display: link-only
+rights: none
+verified: '2026-12-10'
