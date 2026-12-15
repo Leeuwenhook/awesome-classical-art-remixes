@@ -1,0 +1,21 @@
+id: woman-with-a-parasol-note-ai-bijutsuken-photoreal
+artwork: woman-with-a-parasol
+title:
+  en: Woman with a Parasol, Re-staged in Photorealism
+  zh: 写实重演《撑阳伞的女人》
+commentary:
+  en: Generated locally with "brute-force prompting" and no ControlNet, this photoreal restaging catches the worm's-eye angle, sunlit clouds and billowing white dress; the author notes with a laugh that the child was forgotten.
+  zh: 作者在本地模型上不借助 ControlNet、只靠「硬核提示词」生成，这张写实重演抓住了仰视角度、逆光云团与被风鼓起的白裙；作者也自嘲把画中的孩子给忘了。
+creator: AI美術研
+creatorProfile: https://note.com/ai_bijutsuken
+postedAt: '2025-09-23'
+url: https://note.com/ai_bijutsuken/n/n259a32f476fe
+image_source_url: https://assets.st-note.com/img/1758623122-qpA6bukd4ogFSIWTy9xRKtOf.jpg?width=1600
+platform: note
+sourceType: collected
+tags:
+  - ai-generated
+  - photorealistic
+display: link-only
+rights: none
+verified: '2026-12-15'
