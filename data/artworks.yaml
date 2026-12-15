@@ -133,3 +133,18 @@
   source: https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg
   rights: Wikimedia Commons PD-Art; artist died 1891, published before 1931
   verified: '2026-12-05'
+- id: woman-with-a-parasol
+  title:
+    en: Woman with a Parasol — Madame Monet and Her Son
+    zh: 撑阳伞的女人——莫奈夫人和她的儿子
+  artist:
+    en: Claude Monet
+    zh: 克劳德·莫奈
+  year: '1875'
+  collection:
+    en: National Gallery of Art, Washington, D.C.
+    zh: 美国国家美术馆，华盛顿
+  image: art/woman-with-a-parasol.webp
+  source: https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg
+  rights: Wikimedia Commons PD-Art; artist died 1926, published 1875; National Gallery of Art Open Access
+  verified: '2026-12-15'

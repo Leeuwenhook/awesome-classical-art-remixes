@@ -1,0 +1,23 @@
+id: woman-with-a-parasol-reddit-xm9u6m
+artwork: woman-with-a-parasol
+title:
+  en: Woman with a Parasol IRL
+  zh: 现实摄影版《撑阳伞的女人》
+commentary:
+  en: Stable Diffusion img2img and Photoshop translate Monet’s breezy brushwork into a sunlit photograph. Camille’s lace-trimmed green parasol, windswept veil, white gown, and Jean’s straw hat reappear against crisp clouds and tall meadow grass.
+  zh: 作者借助 Stable Diffusion img2img 与 Photoshop，将莫奈笔下迎风飞舞的笔触转译为日光清澈的实景照片。蕾丝边绿阳伞、随风飘动的薄纱、白裙与草丛中的小男孩都在蓝天白云下重现。
+creator: DGSpitzer
+creatorProfile: https://www.reddit.com/user/DGSpitzer/
+postedAt: '2022-09-23'
+url: https://www.reddit.com/r/StableDiffusion/comments/xm9u6m/woman_with_a_parasol_irl_i_tried_to_play_around/
+image_source_url: https://i.redd.it/nouk56vbfop91.png
+platform: Reddit
+sourceType: collected
+tags:
+  - ai-generated
+  - photorealism
+  - portrait
+kind_evidence: Posted on r/StableDiffusion with the creator describing their Stable Diffusion img2img and Photoshop restoration workflow.
+display: link-only
+rights: none
+verified: '2026-12-15'
