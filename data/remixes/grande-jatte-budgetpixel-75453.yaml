@@ -1,0 +1,23 @@
+id: grande-jatte-budgetpixel-75453
+artwork: grande-jatte
+title:
+  en: Same Prompt, Five Crowds on La Grande Jatte
+  zh: 同一提示词下的大碗岛人群
+commentary:
+  en: justrob gave five image models one prompt describing Seurat's scene, from the monkey on a leash to the woman with a parasol. The first result, from gpt-image-2, comes closest to the painting, with its stippled lawn, sailboats and the black-clad lady at the right.
+  zh: justrob 把描述修拉画面的同一段提示词交给五个图像模型，从牵着的小猴到撑伞的女士都写进了提示。第一张由 gpt-image-2 生成，最接近原画：点彩草坪、帆船和右侧一身黑衣的女士都在。
+creator: justrob
+creatorProfile: https://budgetpixel.com/u/justrob
+postedAt: '2026-08-23'
+url: https://budgetpixel.com/p/75453
+platform: BudgetPixel
+sourceType: collected
+tags:
+  - ai-generated
+  - model-comparison
+  - pointillism
+kind_evidence: The post lists the five models used (gpt-image-2, flux-1.1-pro, seedream-5.0-pro, grok-imagine-image-2, nano-banana-2-lite) and includes the shared prompt.
+display: link-only
+image_source_url: https://cdn.budgetpixel.com/posts/2917/1787519088512327577-763875b6-8e5a-42c1-8fce-898870b51d66.png
+rights: none
+verified: '2026-12-15'
