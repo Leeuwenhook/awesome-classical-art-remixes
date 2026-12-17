@@ -2,7 +2,6 @@
 import Museum from '../../layouts/Museum.astro';
 import Frame from '../../components/Frame.astro';
 import Showcase from '../../components/Showcase.astro';
-import TagFilter from '../../components/TagFilter.astro';
 import { loadData } from '../../../scripts/data.mjs';
 import { t, href, repo, roomName, langs, base, remixImage, workPath } from '../../lib/site.mjs';
 
@@ -11,8 +10,6 @@ const lang = Astro.params.lang as 'en' | 'zh';
 const other = lang === 'zh' ? 'en' : 'zh';
 const { artworks, remixes } = loadData();
 const rooms = artworks.map((a, i) => ({ a, i, works: remixes.filter(r => r.artwork === a.id) }));
-const tags = [...new Set(remixes.flatMap(r => r.tags))].sort();
-const counts = Object.fromEntries(tags.map(tag => [tag, rooms.filter(room => room.works.some(r => r.tags.includes(tag))).length]));
 const realCount = remixes.filter(r => !r.example).length;
 const previewWorks = (await Promise.all(
   remixes.filter(r => !r.example).map(async r => ({ r, img: await remixImage(r) }))
@@ -52,15 +49,11 @@ const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)
 
   <section class="halls" id="galleries" aria-labelledby="halls-label">
     <header class="section-head">
-      <div>
-        <p class="eyebrow" id="halls-label">{t(lang, 'The collection', '馆藏精选')}</p>
-      </div>
-      <TagFilter lang={lang} tags={tags} target="halls" counts={counts} total={rooms.length}
-        legend={t(lang, 'Visit by theme', '按主题参观')} unit={[t(lang, 'room', '间展厅'), t(lang, 'rooms', '间展厅')]} />
+      <p class="eyebrow" id="halls-label">{t(lang, 'The collection', '馆藏精选')}</p>
     </header>
-    <ol class="gallery-grid" data-filter-group="halls">
+    <ol class="gallery-grid">
       {rooms.map(({ a, i, works }) => (
-        <li class="gallery-card" data-tags={[...new Set(works.flatMap(r => r.tags))].join(' ')}>
+        <li class="gallery-card">
           <a href={href(lang, `hall/${a.id}/`)}>
             <div class="thumb">
               <Frame image={a.image} alt={a.title[lang]} eager={i < 3} sizes="(max-width: 620px) 48vw, (max-width: 900px) 46vw, 360px" class="frame--plain" />
@@ -78,7 +71,6 @@ const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)
         </li>
       ))}
     </ol>
-    <p class="filter-empty" data-filter-empty="halls" hidden>{t(lang, 'No rooms match this theme yet.', '暂无符合该主题的展厅。')}</p>
   </section>
   {randomWorkUrls.length > 0 && (
     <script type="application/json" id="random-work-urls" set:html={JSON.stringify(randomWorkUrls).replace(/</g, '\\u003c')} />
