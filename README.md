@@ -233,6 +233,8 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   The park scene is extended beyond the edges of the original painting\. / 向原画边缘之外扩展大碗岛的公园景色。
 - **Outpainting combination of two paintings by Georges Seurat / 修拉两幅画的扩图拼接** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · grrumblebee · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/x3cl11/outpainting_combination_of_two_paintings_by/>)<br>
   Outpainting joins two of Seurat’s riverside paintings into one panorama\. / 通过扩图将修拉两幅河畔作品连接成一幅横向画面。
+- **Below the Frame of La Grande Jatte / 《大碗岛》画框之下** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · cantypeist · ai-generated, outpainting, seurat, dalle · [Reddit](<https://www.reddit.com/r/aiArt/comments/x45y64/out_painting_sunday_afternoon_by_georges_seurat/>)<br>
+  AI outpainting continues Seurat's riverside scene below its original edge, where the shaded lawn opens onto a sunlit path crowded with new picnickers and strollers\. / 用 AI 扩画把修拉笔下的河岸向下延伸：树荫下的草坪之外，多出一条阳光照耀的小路，路上满是新添的游人。
 - **A Sunday Afternoon on the Island of La Grande Jatte / 大碗岛星期天下午再绘** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · micahdjt1221 · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xfpszw/a_sunday_afternoon_on_the_island_of_la_grande/>)<br>
   The riverside crowd, trees and lawn are redrawn in a new version of the painting\. / 重新绘制公园里休憩的人群、树木与河岸。
 - **Chicago as if painted by Georges Seurat / 修拉笔下的芝加哥** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · Elliot McGowan · ai-generated · [Secret Chicago \(article\)](<https://secretchicago.com/chicago-by-famous-painters-artificial-intelligence/>)<br>
@@ -513,18 +515,24 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Van Gogh's composition is redrawn as a sepia study on toned paper\. The cypress, the church spire and the coiling stars are all still there, rendered in the soft smoky shading of a Renaissance notebook\. / 梵高的构图被重画成色纸上的一幅棕褐色素描习作。柏树、教堂尖塔和盘旋的星辰都还在，只是换成了文艺复兴手稿那种柔和如烟的晕涂明暗。
 - **Starry Night Cat / 星夜猫咪** — The Starry Night / 星月夜 · LimeJello\_ · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1t95fge/starry_night_cat/>)<br>
   A white cat looks up at a sky painted in the manner of The Starry Night\. / 一只白猫仰望以《星夜》笔触重绘的天空。
+- **Starry Night Meets Hollow Knight / 《星月夜》遇上《空洞骑士》** — The Starry Night / 星月夜 · jeanpopoldu92 · ai-generated, crossover, video-game · [Reddit](<https://www.reddit.com/r/aiArt/comments/s14iq1/starry_night_and_hollow_knight_mixed_with_an_ai/>)<br>
+  An AI blend of Van Gogh's swirling sky and the shadowy world of the game Hollow Knight\. / AI 把梵高的漩涡夜空与游戏《空洞骑士》的幽暗世界融为一体。
 - **Darth Vader in Van Gogh's starry night / 星夜中的达斯·维达** — The Starry Night / 星月夜 · Dr\_Singularity · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/uja6u9/darth_vader_in_van_goghs_starry_night/>)<br>
   Darth Vader stands before the swirling sky of The Starry Night\. / 达斯·维达站在《星夜》的漩涡天空前。
 - **Cthulhu drawn in starry night / 星夜中的克苏鲁** — The Starry Night / 星月夜 · AwareHarry99 · ai-generated · [Reddit](<https://www.reddit.com/r/weirddalle/comments/vabopc/cthulhu_drawn_in_starry_night/>)<br>
   A grid of images places Cthulhu beneath a Starry Night sky\. / 用一组画面将克苏鲁加入《星夜》的漩涡天空。
 - **Edinburgh Starry Night / 爱丁堡的星月夜** — The Starry Night / 星月夜 · Neradis · ai-generated, cityscape, architecture · [Reddit](<https://www.reddit.com/r/Edinburgh/comments/xawsuo/edinburgh_starry_night_ai_generated/>)<br>
   Edinburgh Castle takes the place of the distant village\. Its floodlit stone walls sit beneath Van Gogh’s blue swirls and yellow stars\. / 爱丁堡城堡取代了远处的村庄。灯光照亮石墙，上方是梵高笔下盘旋的蓝色夜空与金黄星辰。
+- **Starry Night as Pop Art / 波普风《星月夜》** — The Starry Night / 星月夜 · Dwolf45 · ai-generated, pop-art · [Reddit](<https://www.reddit.com/r/aiArt/comments/xztxm7/van_goghs_starry_night_as_pop_art/>)<br>
+  Van Gogh's night sky recast in the bold look of pop art\. / 用波普艺术的鲜明画风重新演绎梵高的夜空。
 - **Starry Octopus Night / 章鱼星月夜** — The Starry Night / 星月夜 · sutrik · ai-generated, collage, animals · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/yli2zr/starry_octopus_night/>)<br>
   Octopuses fill a grid of tiles that reconstructs the painting\. Their curling arms trace the contours of the cypress and the eddies in the sky\. / 一格格章鱼图像拼回《星月夜》的构图，卷曲的触腕勾出柏树轮廓，也接续了夜空中的旋涡。
 - **A Starry and Romantic Night / 星月夜里的双猫** — The Starry Night / 星月夜 · Shivamsinghh31 · ai-generated, animals, romance · [Reddit](<https://www.reddit.com/r/dalle2/comments/ytqdli/a_starry_and_romantic_night_prompt_in_comments/>)<br>
   Two cats touch noses in the foreground, their golden coats picking up the color of the stars against a deep blue sky\. / 两只猫在画面前景碰了碰鼻尖，金黄的毛色呼应着深蓝夜空中的星光。
 - **The Beatles crossing Abbey Road under Van Gogh's Starry Night / 星夜下的披头士** — The Starry Night / 星月夜 · SmokinHerb · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/zn5sws/the_beatles_crossing_abbey_road_under_van_goghs/>)<br>
   The Beatles cross Abbey Road beneath the swirling sky of The Starry Night\. / 让披头士穿过斑马线，背景换成《星夜》的漩涡天空。
+- **Starry Night, Extended by DALL·E / DALL·E 续画《星月夜》** — The Starry Night / 星月夜 · jmhessel · ai-generated, outpainting, dalle · [X](<https://x.com/jmhessel/status/1517230680727441408>)<br>
+  DALL·E carries Van Gogh's night beyond the canvas, imagining what might lie outside the famous view\. / DALL·E 把梵高的夜色延伸到画布之外，想象那片著名景色周围还有什么。
 - **The Starry Night, Reimagined as Star Wars / 星球大战版《星月夜》** — The Starry Night / 星月夜 · Min Choi · ai-generated, science-fiction, crossover · [X](<https://x.com/minchoi/status/1786779015769919529>)<br>
   Two dark planets hang above desert dunes\. A cluster of domed buildings takes the place of Van Gogh’s village, and blue ribbons of light sweep across the sky\. / 两颗暗色行星悬在沙丘上方，圆顶建筑群取代了梵高笔下的村庄，蓝色光带掠过夜空。
 - **The Starry Night, Squeezed from the Tube / 从颜料管里挤出来的《星月夜》** — The Starry Night / 星月夜 · Gadgetify · ai-generated, surreal, miniature · [X](<https://x.com/Gdgtify/status/2005754197392908781>)<br>

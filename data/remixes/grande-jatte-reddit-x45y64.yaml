@@ -1,0 +1,24 @@
+id: grande-jatte-reddit-x45y64
+artwork: grande-jatte
+title:
+  en: Below the Frame of La Grande Jatte
+  zh: 《大碗岛》画框之下
+commentary:
+  en: AI outpainting continues Seurat's riverside scene below its original edge, where the shaded lawn opens onto a sunlit path crowded with new picnickers and strollers.
+  zh: 用 AI 扩画把修拉笔下的河岸向下延伸：树荫下的草坪之外，多出一条阳光照耀的小路，路上满是新添的游人。
+creator: cantypeist
+creatorProfile: https://www.reddit.com/user/cantypeist/
+postedAt: '2022-09-02'
+url: https://www.reddit.com/r/aiArt/comments/x45y64/out_painting_sunday_afternoon_by_georges_seurat/
+image_source_url: https://i.redd.it/lshon16r2hl91.jpg
+platform: Reddit
+sourceType: collected
+tags:
+  - ai-generated
+  - outpainting
+  - seurat
+  - dalle
+kind_evidence: The post is flaired DALL E 2, and its title says the creator left Dalle "to do its thing on the bottom half".
+display: link-only
+rights: none
+verified: '2026-12-18'
