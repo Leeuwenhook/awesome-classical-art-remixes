@@ -4,6 +4,8 @@
 >
 > 收录古典名画的二创、致敬与重构作品，以 AI 二创为主的中英双语开源策展站。
 
+**Visit the gallery / 访问美术馆：** <https://remixmuseum.vercel.app>
+
 🚧 **Collection in progress / 馆藏筹备中** — Example entries are placeholders, not real artworks. / 示例条目并非真实作品。
 
 ## Why This Project / 项目初衷
@@ -573,6 +575,6 @@ Classical masterpieces inspire new interpretations across the web. This reposito
 
 ## Develop / 本地开发
 
-Run `npm ci`, then `npm run dev`. Run `npm run check` and `npm run build` before submitting changes. The production site uses the repository path `/awesome-classical-art-remixes/`; `npm run preview` serves the built site locally at that path. See [CONTRIBUTING.md](CONTRIBUTING.md) for data and image requirements.
+Run `npm ci`, then `npm run dev`. Run `npm run check` and `npm run build` before submitting changes. The production site is deployed by Vercel to <https://remixmuseum.vercel.app> at the root path `/`: every push to `main` goes live, and each pull request gets a preview deployment. `npm run preview` serves the built site locally. See [CONTRIBUTING.md](CONTRIBUTING.md) for data and image requirements.
 
-运行 `npm ci` 和 `npm run dev` 可在本地开发。提交前运行 `npm run check` 和 `npm run build`；`npm run preview` 可预览带仓库路径的构建结果。投稿要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+运行 `npm ci` 和 `npm run dev` 可在本地开发。提交前运行 `npm run check` 和 `npm run build`；`npm run preview` 可在本地预览构建结果。正式站点由 Vercel 部署在 <https://remixmuseum.vercel.app>（根路径 `/`）：合入 `main` 即自动上线，每个 PR 会生成预览部署。投稿要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。

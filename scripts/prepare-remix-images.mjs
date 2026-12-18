@@ -27,7 +27,7 @@ async function prepare(r) {
     catch {
       const temp = `${cached}.${r.id}.tmp`;
       try {
-        await exec('curl', ['--fail', '--location', '--silent', '--show-error', '--max-time', '30', '--max-filesize', '25000000', '--user-agent', 'ClassicalArtRemixes/1.0 (GitHub Pages image builder)', '--output', temp, r.image_source_url]);
+        await exec('curl', ['--fail', '--location', '--silent', '--show-error', '--max-time', '30', '--max-filesize', '25000000', '--user-agent', 'ClassicalArtRemixes/1.0 (static site image builder)', '--output', temp, r.image_source_url]);
         input = await readFile(temp);
         await sharp(input, { limitInputPixels: 100000000 }).metadata();
         await writeFile(cached, input);
