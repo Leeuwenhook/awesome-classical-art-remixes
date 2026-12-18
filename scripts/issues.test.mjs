@@ -12,6 +12,6 @@ test('issue form links encode non-ASCII titles and spaces', () => {
 test('takedown links prefill the live compare page and the remix id', () => {
   const params = new URL(takedownUrl('zh', 'mona-lisa', 'mona-lisa-reddit-x5u5nn')).searchParams;
   assert.equal(params.get('template'), 'takedown.yml');
-  assert.equal(params.get('entry'), 'https://leeuwenhook.github.io/awesome-classical-art-remixes/zh/hall/mona-lisa/compare/mona-lisa-reddit-x5u5nn/');
+  assert.equal(params.get('entry'), 'https://remixmuseum.vercel.app/zh/hall/mona-lisa/compare/mona-lisa-reddit-x5u5nn/');
   assert.equal(params.get('title'), '[Correction or removal] mona-lisa-reddit-x5u5nn');
 });

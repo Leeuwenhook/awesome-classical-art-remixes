@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { imageSourceKey, loadData } from './data.mjs';
 
-const site = 'https://leeuwenhook.github.io';
-const base = '/awesome-classical-art-remixes/';
+const site = 'https://remixmuseum.vercel.app';
+const base = '/';
 const originBase = `${site}${base}`;
 const { artworks, remixes } = loadData();
 
@@ -82,7 +82,7 @@ if (redirect.includes('content="2;')) throw new Error('Root redirect still has a
 if (!redirect.includes(`content="0;url=${base}en/"`)) throw new Error('Root redirect misses 0-second noscript refresh');
 if (!redirect.includes('location.replace')) throw new Error('Root redirect misses immediate location.replace script');
 if (!redirect.includes(`${base}en/`) || !redirect.includes(`${base}zh/`)) {
-  throw new Error('Root redirect misses repository base path for en/ or zh/');
+  throw new Error('Root redirect misses en/ or zh/ path');
 }
 
 console.log('Built image, language, redirect, and social meta checks passed.');

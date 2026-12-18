@@ -1,5 +1,5 @@
 export const repo = 'https://github.com/Leeuwenhook/awesome-classical-art-remixes';
-export const liveSite = 'https://leeuwenhook.github.io/awesome-classical-art-remixes';
+export const liveSite = 'https://remixmuseum.vercel.app';
 
 /** GitHub issue form link; each field id in `fields` is prefilled with its value. */
 export function issueUrl(template, fields = {}) {
