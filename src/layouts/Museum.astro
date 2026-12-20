@@ -1,5 +1,6 @@
 ---
 import '../styles/gallery.css';
+import Analytics from '@vercel/analytics/astro';
 import { t, href, repo, base } from '../lib/site.mjs';
 // One source for the Mona Lisa mark: the favicon file, inlined in the header.
 import monaLisa from '../../public/favicon.svg?raw';
@@ -120,6 +121,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
       </div>
     </div>
   </footer>
+  <Analytics />
 </body>
 </html>
 <script>
