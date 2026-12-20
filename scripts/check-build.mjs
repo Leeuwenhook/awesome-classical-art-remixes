@@ -49,6 +49,11 @@ function checkSocialMeta(file, html, lang) {
   }
 }
 
+function checkAnalytics(file, html) {
+  if (!html.includes('<vercel-analytics')) throw new Error(`${file}: missing <vercel-analytics> element`);
+  if (!html.includes('/_vercel/insights/script.js')) throw new Error(`${file}: missing Vercel Web Analytics script`);
+}
+
 if (!existsSync('dist/og-cover.jpg')) throw new Error('Missing generated dist/og-cover.jpg');
 
 for (const lang of ['en', 'zh']) {
@@ -58,6 +63,7 @@ for (const lang of ['en', 'zh']) {
     if (!html.includes(`"${path}"`)) throw new Error(`Missing ${path} in ${lang} page`);
   }
   checkSocialMeta(homeFile, html, lang);
+  checkAnalytics(homeFile, html);
   const hasRandomButton = /<a\b[^>]*\bdata-random-work\b/.test(html);
   const hasRandomList = /<script\b[^>]*\bid="random-work-urls"/.test(html);
   if (hasEligiblePreview && (!hasRandomButton || !hasRandomList)) {
@@ -69,11 +75,17 @@ for (const lang of ['en', 'zh']) {
 
   for (const a of artworks) {
     const hallFile = `dist/${lang}/hall/${a.id}/index.html`;
-    checkSocialMeta(hallFile, readFileSync(hallFile, 'utf8'), lang);
+    const hallHtml = readFileSync(hallFile, 'utf8');
+    checkSocialMeta(hallFile, hallHtml, lang);
+    checkAnalytics(hallFile, hallHtml);
   }
   for (const r of remixes) {
     const workFile = `dist/${lang}/hall/${r.artwork}/work/${r.id}/index.html`;
-    checkSocialMeta(workFile, readFileSync(workFile, 'utf8'), lang);
+    const workHtml = readFileSync(workFile, 'utf8');
+    checkSocialMeta(workFile, workHtml, lang);
+    checkAnalytics(workFile, workHtml);
+    const compareFile = `dist/${lang}/hall/${r.artwork}/compare/${r.id}/index.html`;
+    checkAnalytics(compareFile, readFileSync(compareFile, 'utf8'));
   }
 }
 
