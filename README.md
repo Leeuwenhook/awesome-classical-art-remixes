@@ -313,6 +313,10 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Godzilla surfs through a wave modeled on the print\. / 让哥斯拉踩着冲浪板驶过原画式的巨浪。
 - **The Great Wave off Kanagawa, a 3D render by Hokusai / 三维版神奈川冲浪里** — The Great Wave off Kanagawa / 神奈川冲浪里 · tidamz · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/12ifbhv/the_great_wave_off_kanagawa_a_3d_render_by_hokusai/>)<br>
   The curling wave is recast as a three\-dimensional ocean scene\. / 将卷曲的巨浪转为立体渲染的海景。
+- **The Great Wave, Seen from Inland / 从内陆望见的巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · SGI256 · ai-generated, landscape, fish · [Reddit](<https://www.reddit.com/r/aiArt/comments/18a7gx2/great_wave_inland_view/>)<br>
+  A figure in a blue robe stands in a flooded field with a basket, facing the wave as it rises over the rooftops\. Carp crowd the shallows and winged fish cross the sunset sky\. / 身穿蓝袍的人提着竹篮，站在被水淹没的田里，望着巨浪越过屋顶。鱼群挤满浅水，长着翅膀的鱼飞过落日的天空。
+- **The Great Wave of Cthulhu / 克苏鲁的巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · Civil\_Purple9637 · ai-generated, cthulhu, horror · [Reddit](<https://www.reddit.com/r/aiArt/comments/1ejzbap/the_great_wave_of_cthulhu/>)<br>
+  A red\-eyed Cthulhu emerges from the crest, its tentacles hanging where the foam should break\. Below, a boatload of passengers rides the swell towards a tiny Mount Fuji under a pink sky\. / 红眼的克苏鲁从浪尖探出头来，垂下的触手取代了将要拍落的浪花。粉色天空下，一船乘客正随浪起伏，远处是小小的富士山。
 - **The Great Wave / 写实版神奈川冲浪里** — The Great Wave off Kanagawa / 神奈川冲浪里 · Jackimatic · ai-generated · [Reddit](<https://www.reddit.com/r/midjourney/comments/1glg9xy/the_great_wave/>)<br>
   The wave, distant mountain and boats are remade as a realistic seascape\. / 将巨浪、远山和小船改绘成写实海景。
 - **Dystopian Great Wave off Kanagawa as Godzilla eating Tokyo\. / 哥斯拉巨浪吞噬东京** — The Great Wave off Kanagawa / 神奈川冲浪里 · Veedrac · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/u8t0yj/dystopian_great_wave_off_kanagawa_as_godzilla/>)<br>
@@ -325,6 +329,10 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   A plume of luminous gas curls like Hokusai’s wave\. Bright blue filaments trace the crest, and warm dust gathers where the wave would break\. / 发光的气体卷成北斋笔下的巨浪。蓝色光丝勾勒浪峰，暖色星尘聚在浪花将要破碎的地方。
 - **The great wave off Kanagawa continuation / 神奈川冲浪里续画** — The Great Wave off Kanagawa / 神奈川冲浪里 · Mawgnus · ai-generated · [Reddit](<https://www.reddit.com/r/dalle2/comments/xaoy90/the_great_wave_off_kanagawa_continuation/>)<br>
   The gallery extends The Great Wave beyond its original frame\. / 相册以向外扩展的方式续画《神奈川冲浪里》。
+- **Godzilla off Kanagawa / 神奈川冲哥斯拉** — The Great Wave off Kanagawa / 神奈川冲浪里 · hardmaru · ai-generated, dalle, kaiju · [X](<https://x.com/hardmaru/status/1515723883567058954>)<br>
+  The wave itself has become Godzilla, its foam forming the jaws and spine as it looms over a dark city skyline\. A huge red sun on a yellow sky takes the place of Mount Fuji\. / 巨浪本身长成了哥斯拉：浪花化作利齿与背脊，俯身逼近暗沉的城市天际线。黄色天空上的一轮红日，取代了远处的富士山。
+- **The Great Wave in Stained Glass / 彩绘玻璃上的神奈川巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · edwardmiller · ai-generated, midjourney, stained-glass · [X](<https://x.com/edwardmiller/status/1612524599220244480>)<br>
+  Hokusai's wave is set in a round stained\-glass window, with dark leading tracing every curl of foam\. The sky turns into rippling grey and amber panes, and Mount Fuji becomes the snowy roof of a small pavilion\. / 北斋的巨浪嵌进一扇圆形彩绘玻璃窗，深色铅条勾出每一朵浪花。天空化作灰色与琥珀色的层层玻璃，富士山则成了一座小亭的雪白屋顶。
 - **Hundertwasser American Gothic Grant Wood / Hundertwasser American Gothic Grant Wood** — American Gothic / 美国哥特式 · Wittimo · unknown · [DeviantArt](<https://www.deviantart.com/wittimo/art/Hundertwasser-American-Gothic-Grant-Wood-1222249150>)<br>
   Wittimo's 2025 DeviantArt Hundertwasser\-styled American Gothic, no AI/non\-AI declaration, marked unknown\. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
 - **The Painted Kiss / 描妆之吻** — The Kiss / 吻 · Tonytaio · ai-generated, graphic · [DeviantArt](<https://www.deviantart.com/tonytaio/art/The-painted-kiss-by-Gustav-Klimt%2C-1027867173>)<br>
