@@ -77,10 +77,18 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   Indigenous figures replace the pair posing with a tool in front of the farmhouse\. / 用原住民人物替换农舍前手持工具的双人肖像。
 - **American Gothic bt Grant Wood outpainted using Stable Diffusion / 美国哥特式扩图** — American Gothic / 美国哥特式 · Yacben · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/xfckza/american_gothic_bt_grant_wood_outpainted_using/>)<br>
   Generative outpainting extends the scene around the farmhouse and sitters\. / 用生成式扩图延伸农舍与人物周围的场景。
+- **American Gothic after Magritte / 马格利特式的美国哥特式** — American Gothic / 美国哥特式 · OwainEvans\_UK · ai-generated, dalle, surrealism · [X](<https://x.com/OwainEvans_UK/status/1553442027567661056>)<br>
+  Grant Wood's couple lose their faces to smooth blank ovals, each split by a wooden handle\. A bare tree grows out of the little house with the red door\. / 格兰特·伍德的夫妇没有了五官，光滑的脸上各竖着一根木柄；一棵枯树从红门小屋的背后伸向天空。
 - **American Gothic Under a Surreal Sky / 超现实天空下的《美国哥特式》** — American Gothic / 美国哥特式 · Bogdan · ai-generated, outpainting, surrealism · [X](<https://x.com/Gen_Evg/status/1565837770597310467>)<br>
   DALL·E 2 expands the portrait into a surreal landscape\. A radiant, branching form fills the sky, while a third figure joins the two original sitters\. / DALL·E 2 将原画向外延展成超现实风景。放射状的奇异形体铺满天空，第三个人物出现在原画两位主角身旁。
 - **The Hulk in American Gothic / 绿巨人版《美国哥特式》** — American Gothic / 美国哥特式 · Stefan Grund · ai-generated, crossover, comics · [X](<https://x.com/eay/status/1566448205797146626>)<br>
   The Hulk takes the farmer’s place beside a stern woman\. The pointed window still anchors the composition as the green face and purple jacket bring comic\-book colors to the farmhouse\. / 绿巨人站在神情严肃的女子身旁，取代原画中的农夫。尖拱窗依然是构图的中心，绿色面孔和紫色外套则带来了漫画的配色。
+- **American Gothic by Moonlight / 月下的美国哥特式** — American Gothic / 美国哥特式 · KibagamiYomi · ai-generated, midjourney, horror · [X](<https://x.com/KibagamiYomi/status/1682030672809193474>)<br>
+  The farm is gone, leaving a teal swamp under a full moon\. Two skeletal figures in red and black keep the pose, and the pitchfork has turned into a dripping bone\-like staff\. / 农舍消失了，只剩满月下的青绿色沼泽。两个枯骨般的人身着红黑衣袍，保持着原作的站姿，干草叉变成了滴着黏液的骨杖。
+- **Bulma and Vegeta's American Gothic / 布尔玛与贝吉塔的美国哥特式** — American Gothic / 美国哥特式 · KibagamiYomi · ai-generated, midjourney, anime · [X](<https://x.com/KibagamiYomi/status/1682034451692552196>)<br>
+  The Dragon Ball couple take over the farm, scowling on either side of a giant fork that has replaced the pitchfork, with a red barn behind them\. / 《龙珠》里的这对夫妻接管了农场，板着脸分立两侧，中间的干草叉换成了一把巨大的餐叉，身后是红色谷仓。
+- **American Gothic, Rewired / 通电的美国哥特式** — American Gothic / 美国哥特式 · LinusEkenstam · ai-generated, midjourney, cyberpunk · [X](<https://x.com/LinusEkenstam/status/1763730124308951106>)<br>
+  The couple still stand before their white farmhouse, but their faces are now glowing circuit\-board skulls, with golden traces running down their dark clothes\. / 夫妇俩仍站在白色农舍前，面孔却成了发光的电路骷髅，金色线路沿着深色衣装一路垂下。
 - **The Creation of Adam in a Crowd / 众人围观的《创造亚当》** — The Creation of Adam / 创造亚当 · Danni Dromi · ai-generated, renaissance, fresco · [Fine Chariot](<https://finechariot.com/index.php/2023/02/05/artificial-inspiration-can-ai-recreate-great-works-of-art/>)<br>
   Two hands reach across a crowded scene of robed figures\. The gap remains visible amid the pointing fingers and gathered onlookers\. / 两只手隔着一道空隙伸向彼此，身披长袍的众人围在四周。交错的手势和围观的人群衬出两手之间的留白。
 - **A Human Hand Meets a Digital One / 人类之手与数字之手** — The Creation of Adam / 创造亚当 · 電猫 · ai-generated, human-and-ai, digital · [note](<https://note.com/denneko999/n/n3a5d2ae7c1a3>)<br>
@@ -503,6 +511,8 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   The screamer becomes a skull clutched in skeletal hands, while the fjord turns into a dark torrent beneath a burning dusk in the dystopian manner of Zdzisław Beksiński\. / 惊叫者化作被枯骨双手捧住的骷髅，峡湾变成燃烧暮色下的黑色激流，带着兹齐斯瓦夫·贝克辛斯基式的末世气息。
 - **The Scream, Uncropped / 画框之外的《呐喊》** — The Scream / 呐喊 · Carlos Santana \(DotCSV\) · ai-generated, outpainting, surrealism · [X](<https://x.com/DotCSV/status/1544960170652041216>)<br>
   DALL·E 2 extends the bridge and sunset beyond Munch’s frame, where grinning faces crowd in from both sides\. / DALL·E 2 把桥和晚霞延伸到了蒙克的画框之外，咧嘴怪笑的脸从画面两侧挤了进来。
+- **New and Improved Scream / 新版呐喊** — The Scream / 呐喊 · oosten\_ronald · ai-generated, midjourney, portrait · [X](<https://x.com/oosten_ronald/status/1682647473200742400>)<br>
+  The hollow ghost of Munch's figure becomes a flesh\-and\-bone old man, hands clamped to his gaunt cheeks\. The swirling sky has drained to black and dirty gold\. / 蒙克笔下幽灵般的人形长出了皮肉和皱纹，成了一位双手紧捂脸颊的枯瘦老人。翻卷的天空褪去血红，只剩墨黑与暗金。
 - **DreamUp Creation \- The Starry Night \- van Gogh / DreamUp Creation \- The Starry Night \- van Gogh** — The Starry Night / 星月夜 · ahabmo · ai-generated · [DeviantArt](<https://www.deviantart.com/ahabmo/art/DreamUp-Creation---The-Starry-Night---van-Gogh-1006712228>)<br>
   Made with DeviantArt's own DreamUp generator — a specimen of the platform's native AI ecosystem\. / 用 DeviantArt 自家 DreamUp 生成器做的官方工具示范作，平台原生 AI 生态的样本。
 - **Starry night, van gogh style c39 / Starry night, van gogh style c39** — The Starry Night / 星月夜 · Kiat\-Pro · ai-generated · [DeviantArt](<https://www.deviantart.com/kiat-pro/art/Starry-night%2C-van-gogh-style-c39-1103302502>)<br>
@@ -561,6 +571,8 @@ Classical masterpieces inspire new interpretations across the web. This reposito
   The Beatles cross Abbey Road beneath the swirling sky of The Starry Night\. / 让披头士穿过斑马线，背景换成《星夜》的漩涡天空。
 - **Starry Night, Extended by DALL·E / DALL·E 续画《星月夜》** — The Starry Night / 星月夜 · jmhessel · ai-generated, outpainting, dalle · [X](<https://x.com/jmhessel/status/1517230680727441408>)<br>
   DALL·E carries Van Gogh's night beyond the canvas, imagining what might lie outside the famous view\. / DALL·E 把梵高的夜色延伸到画布之外，想象那片著名景色周围还有什么。
+- **Starry Night with a Burning Car / 星月夜与燃烧的汽车** — The Starry Night / 星月夜 · derhagemann · ai-generated, dalle, diptych · [X](<https://x.com/derhagemann/status/1596065637616750592>)<br>
+  Two takes on one prompt: a car burns under Van Gogh's whirling blue sky, and the smoke and flames curl up into the same thick strokes as the stars\. / 同一句提示词生成的两幅画面：汽车在梵高的蓝色漩涡夜空下燃烧，火焰与浓烟顺着厚重的笔触卷入星光。
 - **The Starry Night, Reimagined as Star Wars / 星球大战版《星月夜》** — The Starry Night / 星月夜 · Min Choi · ai-generated, science-fiction, crossover · [X](<https://x.com/minchoi/status/1786779015769919529>)<br>
   Two dark planets hang above desert dunes\. A cluster of domed buildings takes the place of Van Gogh’s village, and blue ribbons of light sweep across the sky\. / 两颗暗色行星悬在沙丘上方，圆顶建筑群取代了梵高笔下的村庄，蓝色光带掠过夜空。
 - **The Starry Night, Squeezed from the Tube / 从颜料管里挤出来的《星月夜》** — The Starry Night / 星月夜 · Gadgetify · ai-generated, surreal, miniature · [X](<https://x.com/Gdgtify/status/2005754197392908781>)<br>
