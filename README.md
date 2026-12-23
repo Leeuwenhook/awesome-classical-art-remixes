@@ -702,3 +702,13 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
 Run `npm ci`, then `npm run dev`. Run `npm run check` and `npm run build` before submitting changes. The production site is deployed by Vercel to <https://remixmuseum.vercel.app> at the root path `/`: every push to `main` goes live, and each pull request gets a preview deployment. `npm run preview` serves the built site locally. See [CONTRIBUTING.md](CONTRIBUTING.md) for data and image requirements.
 
 运行 `npm ci` 和 `npm run dev` 可在本地开发。提交前运行 `npm run check` 和 `npm run build`；`npm run preview` 可在本地预览构建结果。正式站点由 Vercel 部署在 <https://remixmuseum.vercel.app>（根路径 `/`）：合入 `main` 即自动上线，每个 PR 会生成预览部署。投稿要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## Privacy & Voting Data / 隐私与投票数据说明
+
+- **Anonymous voting**: Voting requires no account. When a visitor casts a vote, the API sets a signed, `HttpOnly`, `SameSite=Lax` cookie (`rm_voter`) containing a random anonymous ID so the same browser can undo or change its vote. Passive browsing does not set this cookie.
+- **Stored data**: Only real upvote/downvote tallies per work and salted HMAC hashes of the anonymous voter ID are persisted (Neon Serverless Postgres, partitioned by environment so preview and production votes stay separate). Rate limiting uses salted HMAC hashes of the client IP with short automatic expiration; raw IP addresses are never stored.
+- **Web analytics**: Aggregate page-view analytics are provided by Vercel Web Analytics without advertising trackers.
+
+- **匿名投票**：投票无需注册。仅在访客点击投票时，服务端会写入一个经签名校验的 `HttpOnly`、`SameSite=Lax` Cookie（`rm_voter`），内含随机匿名标识，用于在同一浏览器内撤销或改票；仅浏览不投票不会写入该 Cookie。
+- **存储内容**：后端仅持久化每件作品的真实向上/向下票数以及匿名标识的加盐 HMAC 哈希（使用 Neon Serverless Postgres，并按环境隔离，预览与正式票数互不混用）。限流仅保存客户端 IP 的加盐哈希并设短周期自动过期，不保存原始 IP。
+- **访问统计**：站点使用 Vercel Web Analytics 做聚合访问统计，不接入广告追踪。

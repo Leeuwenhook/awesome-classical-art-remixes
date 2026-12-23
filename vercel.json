@@ -4,5 +4,16 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "functions": {
+    "api/votes.mjs": {
+      "includeFiles": "data/remixes/*.yaml"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/votes/",
+      "destination": "/api/votes"
+    }
+  ]
 }

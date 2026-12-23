@@ -125,6 +125,9 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
 </body>
 </html>
 <script>
+  import { initVotes } from '../scripts/votes-client';
+  initVotes();
+
   // Official embeds: show the "load" button only when JavaScript can act on it, then swap the
   // poster for the platform's iframe on request. Works for cards, detail pages and the lightbox.
   const armEmbeds = (root: ParentNode) => root.querySelectorAll<HTMLElement>('.vitrine-load').forEach(el => { el.hidden = false; });
