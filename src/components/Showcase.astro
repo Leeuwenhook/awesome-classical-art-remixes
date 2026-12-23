@@ -14,8 +14,7 @@ const title = (a: any) => a.title[lang];
 const room = Object.fromEntries(artworks.map(a => [a.id, a]));
 ---
 {slides.length > 0 && (
-  <section class="showcase" aria-roledescription="carousel" aria-labelledby="showcase-title" data-interval="5200">
-    <p class="showcase-title" id="showcase-title">{t(lang, 'AI remixes on view', 'AI 二创轮展')}</p>
+  <section class="showcase" aria-roledescription="carousel" aria-label={t(lang, 'AI remixes on view', 'AI 二创轮展')} data-interval="5200">
     <div class="showcase-stage" id="showcase-stage" aria-live="off">
       {slides.map(({ r, img }, i) => (
         <a class="slide" href={href(lang, workPath(r))} aria-roledescription="slide" aria-label={t(lang, `${i + 1} of ${slides.length}: ${r.title.en} by ${r.creator}`, `第 ${i + 1} 张，共 ${slides.length} 张：${r.creator}《${r.title.zh}》`)}

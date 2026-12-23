@@ -3,7 +3,7 @@ import Museum from '../../layouts/Museum.astro';
 import Frame from '../../components/Frame.astro';
 import Showcase from '../../components/Showcase.astro';
 import { loadData } from '../../../scripts/data.mjs';
-import { t, href, repo, roomName, langs, base, remixImage, workPath } from '../../lib/site.mjs';
+import { t, href, roomName, langs, base, remixImage, workPath } from '../../lib/site.mjs';
 
 export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as 'en' | 'zh';
@@ -34,7 +34,6 @@ const indexRange = artworks.length > 1 ? `NO. ${pad(1)}–${pad(artworks.length)
         {randomWorkUrls.length > 0 && (
           <a class="btn" href={randomWorkUrls[0]} data-random-work>{t(lang, 'Surprise Me', '随机看一件')}</a>
         )}
-        <a class="textlink" href={repo}>{t(lang, 'View the open-source project', '查看开源项目')} ↗</a>
       </div>
     </div>
     <Showcase lang={lang} artworks={artworks} remixes={remixes} />
