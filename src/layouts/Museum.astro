@@ -2,6 +2,7 @@
 import '../styles/gallery.css';
 import Analytics from '@vercel/analytics/astro';
 import { t, href, repo, base } from '../lib/site.mjs';
+import { relatedProjects } from '../lib/related-projects.mjs';
 // One source for the Mona Lisa mark: the favicon file, inlined in the header.
 import monaLisa from '../../public/favicon.svg?raw';
 
@@ -114,6 +115,22 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
       <p class="fine"><a href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, "Images belong to their creators. Contact us to request removal.", "图片版权归原作者，如需下架请联系。")}</a></p>
       <p class="fine">{t(lang, 'Site code and metadata MIT. Originals in the public domain; remixes remain the property of their creators.', '站点代码与元数据采用 MIT 许可；原作属公有领域，二创版权归原作者所有。')}</p>
     </div>
+    {relatedProjects.length > 0 && (
+      <nav class="footer-related" aria-labelledby="footer-related-title">
+        <div class="shell footer-related-inner">
+          <span id="footer-related-title" class="footer-related-label">{t(lang, 'Related Projects', '友情链接')}</span>
+          <ul class="footer-related-list">
+            {relatedProjects.map(item => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener">{item.name} ↗</a>
+                <span class="footer-related-sep" aria-hidden="true"> · </span>
+                <span class="footer-related-desc">{item.description[lang]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    )}
     <div class="footer-tagline">
       <div class="shell">
         <span>{t(lang, 'Independent, open-source collection · Curated with care', '独立开源馆藏 · 用心策展')}</span>
