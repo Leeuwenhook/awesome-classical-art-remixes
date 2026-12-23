@@ -1,0 +1,20 @@
+id: mona-lisa-x-1713603557046276334
+artwork: mona-lisa
+title:
+  en: "Mona Lisa, Retold Again and Again"
+  zh: "被转述的蒙娜丽莎"
+commentary:
+  en: "GPT-4V describes the painting, DALL-E 3 redraws it from the words, and the loop repeats. Over the rounds the faint smile disappears, the make-up thickens and roses gather at the collar."
+  zh: "GPT-4V 用文字描述画面，DALL-E 3 再照着文字重画，如此反复。几轮下来，那抹浅笑不见了，妆容越来越浓，领口还开出了玫瑰。"
+creator: stanislavfort
+creatorProfile: https://x.com/stanislavfort
+postedAt: '2023-10-15'
+url: https://x.com/stanislavfort/status/1713603557046276334
+image_source_url: https://pbs.twimg.com/media/F8ft8GtWQAAAtSC?format=jpg&name=large
+platform: X
+sourceType: collected
+tags: [ai-generated, dall-e, iterative]
+kind_evidence: "The creator explains in the original X post that DALL-E 3 generated each image from a GPT-4(V) description of the previous one."
+display: link-only
+rights: none
+verified: '2026-12-23'
