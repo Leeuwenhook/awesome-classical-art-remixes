@@ -9,6 +9,31 @@ interface VoteState {
 
 const ENDPOINT = '/api/votes/';
 const BATCH_SIZE = 100;
+const RECOVERY_KEY = 'rm_pending_voter_id';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function getOrCreateRecoveryId(): string | null {
+  try {
+    const existing = sessionStorage.getItem(RECOVERY_KEY);
+    if (existing && UUID_RE.test(existing)) return existing;
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      const id = crypto.randomUUID();
+      sessionStorage.setItem(RECOVERY_KEY, id);
+      return id;
+    }
+  } catch {
+    // sessionStorage unavailable (e.g. restricted browsing mode); server generates UUID.
+  }
+  return null;
+}
+
+function clearRecoveryId() {
+  try {
+    sessionStorage.removeItem(RECOVERY_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 export function initVotes() {
   const stateById = new Map<string, VoteState>();
@@ -17,6 +42,7 @@ export function initVotes() {
   const latestSeqById = new Map<string, number>();
   const errorTimers = new WeakMap<HTMLElement, number>();
   let postQueue: Promise<void> = Promise.resolve();
+  let cookieConfirmed = false;
 
   const zh = document.documentElement.lang.startsWith('zh');
   const errorCopy = (status?: number) => {
@@ -93,20 +119,36 @@ export function initVotes() {
     return id;
   };
 
+  const releaseRequested = (ids: string[]) => {
+    for (const id of ids) requestedIds.delete(id);
+  };
+
   const fetchBatch = async (ids: string[]) => {
     for (let i = 0; i < ids.length; i += BATCH_SIZE) {
       const chunk = ids.slice(i, i + BATCH_SIZE);
+      const seqSnapshot = new Map<string, number>();
+      for (const id of chunk) {
+        seqSnapshot.set(id, latestSeqById.get(id) ?? 0);
+      }
       try {
         const query = encodeURIComponent(chunk.join(','));
         const res = await fetch(`${ENDPOINT}?ids=${query}`, {
           credentials: 'same-origin',
           headers: { Accept: 'application/json' },
         });
-        if (!res.ok) continue;
+        if (!res.ok) {
+          releaseRequested(chunk);
+          continue;
+        }
         const data = await res.json();
         const votes = data?.votes;
-        if (!votes || typeof votes !== 'object') continue;
+        if (!votes || typeof votes !== 'object') {
+          releaseRequested(chunk);
+          continue;
+        }
         for (const id of chunk) {
+          // Guard both confirmedById and stateById against any local mutation since GET started.
+          if ((latestSeqById.get(id) ?? 0) !== seqSnapshot.get(id)) continue;
           const entry = votes[id];
           const existing = confirmedById.get(id);
           if (!entry || !existing) continue;
@@ -116,14 +158,17 @@ export function initVotes() {
             down: Number(entry.down ?? 0),
             myVote: entry.myVote === 1 ? 1 : entry.myVote === -1 ? -1 : 0,
           };
-          confirmedById.set(id, updated);
-          if (!latestSeqById.has(id)) {
-            stateById.set(id, { ...updated });
-            renderWork(id);
+          if (updated.myVote !== 0) {
+            cookieConfirmed = true;
+            clearRecoveryId();
           }
+          confirmedById.set(id, updated);
+          stateById.set(id, { ...updated });
+          renderWork(id);
         }
       } catch {
-        // Keep initial deterministic seed scores if the vote API is unreachable.
+        // Release failed chunk so later scans, lightbox opens, or online recovery can re-hydrate.
+        releaseRequested(chunk);
       }
     }
   };
@@ -148,6 +193,7 @@ export function initVotes() {
   };
 
   scanRoot(document);
+  window.addEventListener('online', () => scanRoot(document));
   new MutationObserver(records => {
     records.forEach(record => {
       record.addedNodes.forEach(node => {
@@ -187,6 +233,11 @@ export function initVotes() {
     postQueue = postQueue.then(async () => {
       if (latestSeqById.get(id) !== seq) return;
       try {
+        const body: Record<string, string> = { id, action };
+        if (!cookieConfirmed) {
+          const clientId = getOrCreateRecoveryId();
+          if (clientId) body.clientId = clientId;
+        }
         const res = await fetch(ENDPOINT, {
           method: 'POST',
           credentials: 'same-origin',
@@ -194,12 +245,14 @@ export function initVotes() {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({ id, action }),
+          body: JSON.stringify(body),
         });
         if (!res.ok) {
           throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
         }
         const data = await res.json();
+        cookieConfirmed = true;
+        clearRecoveryId();
         const confirmed: VoteState = {
           seed: current.seed,
           up: Number(data.up ?? 0),

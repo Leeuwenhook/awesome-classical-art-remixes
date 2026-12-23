@@ -216,7 +216,8 @@ export function createVoteHandler({
         let voterId = verifyVoterCookie(cookies[VOTER_COOKIE_NAME], secret);
         let issuedCookie = false;
         if (!voterId) {
-          voterId = randomUUID();
+          const clientId = typeof payload?.clientId === 'string' ? payload.clientId.trim() : '';
+          voterId = VOTER_ID_RE.test(clientId) ? clientId.toLowerCase() : randomUUID();
           issuedCookie = true;
         }
         const voterHash = hashIdentifier(secret, 'voter', voterId);

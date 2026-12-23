@@ -104,11 +104,62 @@ test('loadValidRemixIds loads real works and skips example placeholders', () => 
   const dir = mkdtempSync(join(tmpdir(), 'remix-ids-'));
   try {
     writeFileSync(join(dir, 'real-work.yaml'), 'id: real-work\nexample: false\n');
+    writeFileSync(
+      join(dir, 'commentary-with-example.yaml'),
+      'id: commentary-with-example\ncommentary:\n  en: |\n    example: true inside commentary text\n',
+    );
     writeFileSync(join(dir, 'placeholder-work.yaml'), 'id: placeholder-work\nexample: true\n');
+    writeFileSync(join(dir, 'placeholder-quoted.yaml'), 'id: placeholder-quoted\n"example": true\n');
     const loaded = loadValidRemixIds({ dir, useCache: false });
-    assert.deepEqual([...loaded].sort(), ['real-work']);
+    assert.deepEqual([...loaded].sort(), ['commentary-with-example', 'real-work']);
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('HTTP vote API: interrupted first vote retry with clientId is idempotent and ignored once cookie exists', async () => {
+  const validIds = new Set(['work-retry']);
+  const store = new MemoryVoteStore({ namespace: 'retry' });
+  const secret = 'retry-secret';
+  const handler = createVoteHandler({ store, validIds, secret, isSecure: false });
+  const srv = await startTestServer(handler);
+
+  try {
+    const clientId = '22222222-3333-4444-8555-666666666666';
+    // First POST commits on server, suppose response dropped before client received cookie.
+    const first = await fetch(`${srv.baseUrl}/api/votes/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: 'work-retry', action: 'up', clientId }),
+    });
+    assert.equal(first.status, 200);
+    assert.deepEqual(await first.json(), { id: 'work-retry', up: 1, down: 0, myVote: 1 });
+
+    // Retry without cookie using same clientId does NOT double-count and re-issues cookie.
+    const retry = await fetch(`${srv.baseUrl}/api/votes/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: 'work-retry', action: 'up', clientId }),
+    });
+    assert.equal(retry.status, 200);
+    assert.deepEqual(await retry.json(), { id: 'work-retry', up: 1, down: 0, myVote: 1 });
+    const cookie = extractCookiePair(retry.headers.get('set-cookie'));
+    assert.ok(cookie.includes(`${VOTER_COOKIE_NAME}=`));
+
+    // Once cookie exists, a different clientId in body is ignored; cookie identity wins.
+    const clear = await fetch(`${srv.baseUrl}/api/votes/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({
+        id: 'work-retry',
+        action: 'clear',
+        clientId: '99999999-8888-4777-8666-555555555555',
+      }),
+    });
+    assert.equal(clear.status, 200);
+    assert.deepEqual(await clear.json(), { id: 'work-retry', up: 0, down: 0, myVote: 0 });
+  } finally {
+    await srv.close();
   }
 });
 

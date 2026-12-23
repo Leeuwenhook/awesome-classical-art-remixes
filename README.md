@@ -706,9 +706,9 @@ Run `npm ci`, then `npm run dev`. Run `npm run check` and `npm run build` before
 ## Privacy & Voting Data / 隐私与投票数据说明
 
 - **Anonymous voting**: Voting requires no account. When a visitor casts a vote, the API sets a signed, `HttpOnly`, `SameSite=Lax` cookie (`rm_voter`) containing a random anonymous ID so the same browser can undo or change its vote. Passive browsing does not set this cookie.
-- **Stored data**: Only real upvote/downvote tallies per work and salted HMAC hashes of the anonymous voter ID are persisted (Neon Serverless Postgres, partitioned by environment so preview and production votes stay separate). Rate limiting uses salted HMAC hashes of the client IP with short automatic expiration; raw IP addresses are never stored.
+- **Stored data**: The database (Neon Serverless Postgres, partitioned by environment so preview and production votes stay separate) stores per-work upvote/downvote totals alongside per-voter vote records containing the salted HMAC hash of the anonymous voter ID, the voted work ID, the vote direction, and the update timestamp. Rate limiting stores salted HMAC hashes of the client IP and voter ID with a 10-minute expiration window; expired records are purged on subsequent vote requests rather than by a background timer, and raw IP addresses are never stored.
 - **Web analytics**: Aggregate page-view analytics are provided by Vercel Web Analytics without advertising trackers.
 
 - **匿名投票**：投票无需注册。仅在访客点击投票时，服务端会写入一个经签名校验的 `HttpOnly`、`SameSite=Lax` Cookie（`rm_voter`），内含随机匿名标识，用于在同一浏览器内撤销或改票；仅浏览不投票不会写入该 Cookie。
-- **存储内容**：后端仅持久化每件作品的真实向上/向下票数以及匿名标识的加盐 HMAC 哈希（使用 Neon Serverless Postgres，并按环境隔离，预览与正式票数互不混用）。限流仅保存客户端 IP 的加盐哈希并设短周期自动过期，不保存原始 IP。
+- **存储内容**：后端数据库（Neon Serverless Postgres，按环境隔离，预览与正式票数互不混用）保存每件作品的真实向上/向下总票数，以及用于去重和回显状态的投票记录（匿名标识的加盐 HMAC 哈希、作品 ID、投票方向与更新时间）。限流记录保存客户端 IP 与匿名标识的加盐哈希并设 10 分钟过期窗口，过期记录在后续投票请求到来时一并清理（非后台定时清理），不保存原始 IP。
 - **访问统计**：站点使用 Vercel Web Analytics 做聚合访问统计，不接入广告追踪。

@@ -94,7 +94,11 @@ for (const lang of ['en', 'zh']) {
     if (!r.example && !workHtml.includes(`data-vote-work="${r.id}"`)) {
       throw new Error(`Missing detail vote widget in ${workFile}`);
     }
-    if (workHtml.includes('AggregateRating') || workHtml.includes('schema.org')) {
+    if (
+      /<script[^>]+type=["']application\/ld\+json["'][^>]*>[\s\S]*?(AggregateRating|ratingValue|ratingCount)[\s\S]*?<\/script>/i.test(workHtml)
+      || /\bitemtype=["']https?:\/\/schema\.org\/(?:Aggregate)?Rating\b/i.test(workHtml)
+      || /\bitemprop=["'](?:ratingValue|ratingCount|aggregateRating)["']/i.test(workHtml)
+    ) {
       throw new Error(`Unexpected schema.org rating markup in ${workFile}`);
     }
     const compareFile = `dist/${lang}/hall/${r.artwork}/compare/${r.id}/index.html`;
