@@ -22,6 +22,14 @@ Classical masterpieces inspire new interpretations across the web. This reposito
 - Classical original artworks: Public Domain (Wikimedia Commons / Met Open Access / Rijksmuseum)
 - Featured artist remixes: Copyright remains with their respective creators; linked with attribution.
 
+The MIT License in [LICENSE](LICENSE) covers only the site code and curated metadata. Remix images are not licensed under it.
+
+- 策展元数据与站点代码：MIT 许可证
+- 古典原作：公有领域（Wikimedia Commons / Met Open Access / Rijksmuseum）
+- 收录的二创作品：版权归各自作者所有；收录时附来源链接并署名。
+
+[LICENSE](LICENSE) 中的 MIT 许可证仅覆盖站点代码和策展元数据，二创图片不在其授权范围内。
+
 ## Curated entries / 精选条目
 
 <!-- curated:start -->
