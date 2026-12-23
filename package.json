@@ -2,6 +2,7 @@
   "name": "awesome-classical-art-remixes",
   "version": "1.0.0",
   "description": "Bilingual gallery of classical art and remixes",
+  "license": "MIT",
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/prepare-remix-images.mjs && astro build && node scripts/check-build.mjs",
