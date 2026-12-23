@@ -133,7 +133,7 @@ test('HTTP vote API: interrupted first vote retry with clientId is idempotent an
       body: JSON.stringify({ id: 'work-retry', action: 'up', clientId }),
     });
     assert.equal(first.status, 200);
-    assert.deepEqual(await first.json(), { id: 'work-retry', up: 1, down: 0, myVote: 1 });
+    assert.deepEqual(await first.json(), { id: 'work-retry', up: 1, down: 0, myVote: 1, sessionConfirmed: false });
 
     // Retry without cookie using same clientId does NOT double-count and re-issues cookie.
     const retry = await fetch(`${srv.baseUrl}/api/votes/`, {
@@ -142,7 +142,7 @@ test('HTTP vote API: interrupted first vote retry with clientId is idempotent an
       body: JSON.stringify({ id: 'work-retry', action: 'up', clientId }),
     });
     assert.equal(retry.status, 200);
-    assert.deepEqual(await retry.json(), { id: 'work-retry', up: 1, down: 0, myVote: 1 });
+    assert.deepEqual(await retry.json(), { id: 'work-retry', up: 1, down: 0, myVote: 1, sessionConfirmed: false });
     const cookie = extractCookiePair(retry.headers.get('set-cookie'));
     assert.ok(cookie.includes(`${VOTER_COOKIE_NAME}=`));
 
@@ -157,7 +157,7 @@ test('HTTP vote API: interrupted first vote retry with clientId is idempotent an
       }),
     });
     assert.equal(clear.status, 200);
-    assert.deepEqual(await clear.json(), { id: 'work-retry', up: 0, down: 0, myVote: 0 });
+    assert.deepEqual(await clear.json(), { id: 'work-retry', up: 0, down: 0, myVote: 0, sessionConfirmed: true });
   } finally {
     await srv.close();
   }
@@ -233,7 +233,7 @@ test('HTTP vote API: vote, undo, switch, batch GET, invalid IDs, and cookie pers
     assert.ok(setCookie && setCookie.includes(`${VOTER_COOKIE_NAME}=`));
     assert.ok(setCookie.includes('HttpOnly'));
     assert.ok(setCookie.includes('SameSite=Lax'));
-    assert.deepEqual(await upRes.json(), { id: 'work-a', up: 1, down: 0, myVote: 1 });
+    assert.deepEqual(await upRes.json(), { id: 'work-a', up: 1, down: 0, myVote: 1, sessionConfirmed: false });
     const cookie = extractCookiePair(setCookie);
 
     // Reload (GET with cookie) preserves myVote.
@@ -255,7 +255,7 @@ test('HTTP vote API: vote, undo, switch, batch GET, invalid IDs, and cookie pers
     });
     assert.equal(switchRes.status, 200);
     assert.equal(switchRes.headers.get('set-cookie'), null);
-    assert.deepEqual(await switchRes.json(), { id: 'work-a', up: 0, down: 1, myVote: -1 });
+    assert.deepEqual(await switchRes.json(), { id: 'work-a', up: 0, down: 1, myVote: -1, sessionConfirmed: true });
 
     // Undo vote (clear).
     const clearRes = await fetch(`${srv.baseUrl}/api/votes/`, {
@@ -264,7 +264,7 @@ test('HTTP vote API: vote, undo, switch, batch GET, invalid IDs, and cookie pers
       body: JSON.stringify({ id: 'work-a', action: 'clear' }),
     });
     assert.equal(clearRes.status, 200);
-    assert.deepEqual(await clearRes.json(), { id: 'work-a', up: 0, down: 0, myVote: 0 });
+    assert.deepEqual(await clearRes.json(), { id: 'work-a', up: 0, down: 0, myVote: 0, sessionConfirmed: true });
   } finally {
     await srv.close();
   }

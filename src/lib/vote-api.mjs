@@ -267,7 +267,7 @@ export function createVoteHandler({
             isSecureRequest(headers, isSecure),
           );
         }
-        return sendJson(res, 200, result, extraHeaders);
+        return sendJson(res, 200, { ...result, sessionConfirmed: !issuedCookie }, extraHeaders);
       }
 
       return sendJson(res, 405, { error: 'method_not_allowed' }, { Allow: 'GET, POST' });

@@ -12,27 +12,20 @@ const BATCH_SIZE = 100;
 const RECOVERY_KEY = 'rm_pending_voter_id';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function getOrCreateRecoveryId(): string | null {
-  try {
-    const existing = sessionStorage.getItem(RECOVERY_KEY);
-    if (existing && UUID_RE.test(existing)) return existing;
-    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      const id = crypto.randomUUID();
-      sessionStorage.setItem(RECOVERY_KEY, id);
-      return id;
-    }
-  } catch {
-    // sessionStorage unavailable (e.g. restricted browsing mode); server generates UUID.
+function generateUuidV4(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
   }
-  return null;
-}
-
-function clearRecoveryId() {
-  try {
-    sessionStorage.removeItem(RECOVERY_KEY);
-  } catch {
-    // ignore
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
   }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 export function initVotes() {
@@ -40,9 +33,48 @@ export function initVotes() {
   const confirmedById = new Map<string, VoteState>();
   const requestedIds = new Set<string>();
   const latestSeqById = new Map<string, number>();
+  const versionById = new Map<string, number>();
+  const pendingPostsById = new Map<string, number>();
   const errorTimers = new WeakMap<HTMLElement, number>();
   let postQueue: Promise<void> = Promise.resolve();
   let cookieConfirmed = false;
+  let memoryRecoveryId: string | null = null;
+
+  const getOrCreateRecoveryId = (): string => {
+    try {
+      const existing = sessionStorage.getItem(RECOVERY_KEY);
+      if (existing && UUID_RE.test(existing)) {
+        memoryRecoveryId = existing;
+        return existing;
+      }
+    } catch {
+      // sessionStorage unavailable; fall through to in-memory recovery ID.
+    }
+    if (!memoryRecoveryId || !UUID_RE.test(memoryRecoveryId)) {
+      memoryRecoveryId = generateUuidV4();
+    }
+    try {
+      sessionStorage.setItem(RECOVERY_KEY, memoryRecoveryId);
+    } catch {
+      // keep memoryRecoveryId for the duration of the page session
+    }
+    return memoryRecoveryId;
+  };
+
+  const clearRecoveryId = () => {
+    memoryRecoveryId = null;
+    try {
+      sessionStorage.removeItem(RECOVERY_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  const bumpVersion = (id: string) => {
+    const next = (versionById.get(id) ?? 0) + 1;
+    versionById.set(id, next);
+    return next;
+  };
 
   const zh = document.documentElement.lang.startsWith('zh');
   const errorCopy = (status?: number) => {
@@ -126,9 +158,9 @@ export function initVotes() {
   const fetchBatch = async (ids: string[]) => {
     for (let i = 0; i < ids.length; i += BATCH_SIZE) {
       const chunk = ids.slice(i, i + BATCH_SIZE);
-      const seqSnapshot = new Map<string, number>();
+      const versionSnapshot = new Map<string, number>();
       for (const id of chunk) {
-        seqSnapshot.set(id, latestSeqById.get(id) ?? 0);
+        versionSnapshot.set(id, versionById.get(id) ?? 0);
       }
       try {
         const query = encodeURIComponent(chunk.join(','));
@@ -147,8 +179,9 @@ export function initVotes() {
           continue;
         }
         for (const id of chunk) {
-          // Guard both confirmedById and stateById against any local mutation since GET started.
-          if ((latestSeqById.get(id) ?? 0) !== seqSnapshot.get(id)) continue;
+          // Guard against both in-flight mutations and any POST confirmed since this GET started.
+          if ((pendingPostsById.get(id) ?? 0) > 0) continue;
+          if ((versionById.get(id) ?? 0) !== versionSnapshot.get(id)) continue;
           const entry = votes[id];
           const existing = confirmedById.get(id);
           if (!entry || !existing) continue;
@@ -182,7 +215,7 @@ export function initVotes() {
     const toFetch: string[] = [];
     for (const widget of found) {
       const id = ensureEntry(widget);
-      if (id && !requestedIds.has(id)) {
+      if (id && !requestedIds.has(id) && (pendingPostsById.get(id) ?? 0) === 0) {
         requestedIds.add(id);
         toFetch.push(id);
       }
@@ -229,14 +262,15 @@ export function initVotes() {
 
     const seq = (latestSeqById.get(id) ?? 0) + 1;
     latestSeqById.set(id, seq);
+    bumpVersion(id);
+    pendingPostsById.set(id, (pendingPostsById.get(id) ?? 0) + 1);
 
     postQueue = postQueue.then(async () => {
-      if (latestSeqById.get(id) !== seq) return;
       try {
+        if (latestSeqById.get(id) !== seq) return;
         const body: Record<string, string> = { id, action };
         if (!cookieConfirmed) {
-          const clientId = getOrCreateRecoveryId();
-          if (clientId) body.clientId = clientId;
+          body.clientId = getOrCreateRecoveryId();
         }
         const res = await fetch(ENDPOINT, {
           method: 'POST',
@@ -251,14 +285,18 @@ export function initVotes() {
           throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
         }
         const data = await res.json();
-        cookieConfirmed = true;
-        clearRecoveryId();
+        if (data?.sessionConfirmed === true) {
+          cookieConfirmed = true;
+          clearRecoveryId();
+        }
         const confirmed: VoteState = {
           seed: current.seed,
           up: Number(data.up ?? 0),
           down: Number(data.down ?? 0),
           myVote: data.myVote === 1 ? 1 : data.myVote === -1 ? -1 : 0,
         };
+        requestedIds.add(id);
+        bumpVersion(id);
         confirmedById.set(id, confirmed);
         if (latestSeqById.get(id) === seq) {
           stateById.set(id, { ...confirmed });
@@ -274,6 +312,10 @@ export function initVotes() {
           const status = typeof err === 'object' && err && 'status' in err ? Number(err.status) : undefined;
           showError(id, errorCopy(status));
         }
+      } finally {
+        const remaining = Math.max(0, (pendingPostsById.get(id) ?? 1) - 1);
+        if (remaining === 0) pendingPostsById.delete(id);
+        else pendingPostsById.set(id, remaining);
       }
     });
   });
