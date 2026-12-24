@@ -97,6 +97,9 @@ for (const lang of ['en', 'zh']) {
     if (hallRemixes.length > 0 && !hallHtml.includes(`data-vote-work="${hallRemixes[0].id}"`)) {
       throw new Error(`Missing compact vote widget in ${hallFile}`);
     }
+    if (hallHtml.includes('© the creator') || hallHtml.includes('© 原作者')) {
+      throw new Error(`Unexpected card copyright span in ${hallFile}`);
+    }
   }
   for (const r of remixes) {
     const workFile = `dist/${lang}/hall/${r.artwork}/work/${r.id}/index.html`;

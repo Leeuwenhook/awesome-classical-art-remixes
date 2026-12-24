@@ -19,7 +19,7 @@ const ai = r.tags.includes('ai-generated');
     <div class="tile-foot">
       <p class="tile-source">
         <a href={r.url} rel="noopener">{t(lang, 'Original post', '原帖')} ↗</a>
-        {r.license ? <a class="tile-license" href={r.license.url} rel="license noopener">{r.license.name}</a> : <span>{t(lang, '© the creator', '© 原作者')}</span>}
+        {r.license && <a class="tile-license" href={r.license.url} rel="license noopener">{r.license.name}</a>}
       </p>
       <VoteControl remix={r} lang={lang} variant="compact" />
     </div>
