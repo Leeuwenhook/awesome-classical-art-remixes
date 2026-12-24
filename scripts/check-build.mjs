@@ -81,6 +81,10 @@ for (const lang of ['en', 'zh']) {
   checkSocialMeta(submitFile, submitHtml, lang);
   checkAnalytics(submitFile, submitHtml);
   if (!submitHtml.includes('id="submit-form"')) throw new Error(`Missing submission form in ${submitFile}`);
+  // The service desk invites a recommendation, so it is left off the page where one is being made.
+  if (submitHtml.includes('class="shell callout"')) throw new Error(`Unexpected service desk in ${submitFile}`);
+  if (!html.includes('class="shell callout"')) throw new Error(`Missing service desk in ${homeFile}`);
+  if (!submitHtml.includes('template=takedown.yml')) throw new Error(`Missing footer removal link in ${submitFile}`);
   for (const a of artworks) {
     if (!submitHtml.includes(`value="${a.id}"`)) throw new Error(`Missing ${a.id} choice in ${submitFile}`);
   }

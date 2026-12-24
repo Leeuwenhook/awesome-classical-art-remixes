@@ -1,0 +1,24 @@
+---
+import Museum from '../../../layouts/Museum.astro';
+import { t, langs } from '../../../lib/site.mjs';
+import { relatedProjects } from '../../../lib/related-projects.mjs';
+
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as 'en' | 'zh';
+const title = t(lang, 'Related Projects', '友情链接');
+---
+<Museum lang={lang} title={title} path="related-projects/">
+  <section class="related-page" aria-labelledby="related-title">
+    <h1 id="related-title">{title}</h1>
+    <ul class="related-list">
+      {relatedProjects.map(item => (
+        <li>
+          <a href={item.url} target="_blank" rel="noopener">
+            <span>{item.name}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Museum>
