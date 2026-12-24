@@ -1,6 +1,7 @@
 ---
 import Frame from './Frame.astro';
 import RemixMedia from './RemixMedia.astro';
+import VoteControl from './VoteControl.astro';
 import { t, href, repo, roomName, tagLabel, kindLabel, comparePath } from '../lib/site.mjs';
 import { takedownUrl } from '../lib/issues.mjs';
 
@@ -35,6 +36,7 @@ const hide = t(lang, 'Hide the original', '收起原作');
       <a class="btn btn--primary" href={compareHref} data-compare-toggle aria-controls={`original-${r.id}`} aria-expanded="false" data-show={show} data-hide={hide}><span data-label>{show}</span></a>
       <a class="btn" href={r.url} rel="noopener">{t(lang, 'View original post', '查看原帖')} ↗</a>
     </div>
+    <VoteControl remix={r} lang={lang} variant="detail" />
     <p class="work-compare-more"><a class="textlink" href={compareHref}>{t(lang, 'Full comparison with overlay', '完整对照（含叠映）')} →</a></p>
     <dl class="facts">
       <div class="fact"><dt>{t(lang, 'Creator', '作者')}</dt><dd>{r.creator}</dd></div>

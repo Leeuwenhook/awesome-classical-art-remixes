@@ -64,6 +64,9 @@ for (const lang of ['en', 'zh']) {
   }
   checkSocialMeta(homeFile, html, lang);
   checkAnalytics(homeFile, html);
+  if (html.includes('data-vote-work=')) {
+    throw new Error(`Unexpected vote control on homepage ${homeFile}`);
+  }
   const hasRandomButton = /<a\b[^>]*\bdata-random-work\b/.test(html);
   const hasRandomList = /<script\b[^>]*\bid="random-work-urls"/.test(html);
   if (hasEligiblePreview && (!hasRandomButton || !hasRandomList)) {
@@ -78,12 +81,29 @@ for (const lang of ['en', 'zh']) {
     const hallHtml = readFileSync(hallFile, 'utf8');
     checkSocialMeta(hallFile, hallHtml, lang);
     checkAnalytics(hallFile, hallHtml);
+    const hallRemixes = remixes.filter(r => r.artwork === a.id && !r.example);
+    if (hallRemixes.length > 0 && !hallHtml.includes(`data-vote-work="${hallRemixes[0].id}"`)) {
+      throw new Error(`Missing compact vote widget in ${hallFile}`);
+    }
+    if (hallHtml.includes('© the creator') || hallHtml.includes('© 原作者')) {
+      throw new Error(`Unexpected card copyright span in ${hallFile}`);
+    }
   }
   for (const r of remixes) {
     const workFile = `dist/${lang}/hall/${r.artwork}/work/${r.id}/index.html`;
     const workHtml = readFileSync(workFile, 'utf8');
     checkSocialMeta(workFile, workHtml, lang);
     checkAnalytics(workFile, workHtml);
+    if (!r.example && !workHtml.includes(`data-vote-work="${r.id}"`)) {
+      throw new Error(`Missing detail vote widget in ${workFile}`);
+    }
+    if (
+      /<script[^>]+type=["']application\/ld\+json["'][^>]*>[\s\S]*?(AggregateRating|ratingValue|ratingCount)[\s\S]*?<\/script>/i.test(workHtml)
+      || /\bitemtype=["']https?:\/\/schema\.org\/(?:Aggregate)?Rating\b/i.test(workHtml)
+      || /\bitemprop=["'](?:ratingValue|ratingCount|aggregateRating)["']/i.test(workHtml)
+    ) {
+      throw new Error(`Unexpected schema.org rating markup in ${workFile}`);
+    }
     const compareFile = `dist/${lang}/hall/${r.artwork}/compare/${r.id}/index.html`;
     checkAnalytics(compareFile, readFileSync(compareFile, 'utf8'));
   }

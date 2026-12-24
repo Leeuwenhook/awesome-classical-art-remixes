@@ -1,5 +1,6 @@
 ---
 import RemixMedia from './RemixMedia.astro';
+import VoteControl from './VoteControl.astro';
 import { t, href, kindLabel, workPath } from '../lib/site.mjs';
 
 interface Props { remix: any; lang: 'en' | 'zh'; srcdoc?: string; detailHref?: string }
@@ -15,9 +16,12 @@ const ai = r.tags.includes('ai-generated');
     </p>
     <h3 class="tile-title"><a href={detailHref} data-lightbox>{r.title[lang]}</a></h3>
     <p class="tile-meta">{r.creatorProfile ? <a href={r.creatorProfile} rel="noopener">{r.creator}</a> : r.creator}<span aria-hidden="true"> · </span>{r.platform}{r.postedAt && <><span aria-hidden="true"> · </span>{r.postedAt}</>}</p>
-    <p class="tile-source">
-      <a href={r.url} rel="noopener">{t(lang, 'Original post', '原帖')} ↗</a>
-      {r.license ? <a class="tile-license" href={r.license.url} rel="license noopener">{r.license.name}</a> : <span>{t(lang, '© the creator', '© 原作者')}</span>}
-    </p>
+    <div class="tile-foot">
+      <p class="tile-source">
+        <a href={r.url} rel="noopener">{t(lang, 'Original post', '原帖')} ↗</a>
+        {r.license && <a class="tile-license" href={r.license.url} rel="license noopener">{r.license.name}</a>}
+      </p>
+      <VoteControl remix={r} lang={lang} variant="compact" />
+    </div>
   </div>
 </article>

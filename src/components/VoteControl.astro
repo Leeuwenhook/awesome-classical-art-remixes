@@ -1,0 +1,58 @@
+---
+import { t } from '../lib/site.mjs';
+import { voteSeed } from '../lib/votes.mjs';
+
+interface Props {
+  remix: any;
+  lang: 'en' | 'zh';
+  variant?: 'compact' | 'detail';
+}
+
+const { remix: r, lang, variant = 'compact' } = Astro.props;
+const seed = voteSeed(r.id);
+const title = r.title[lang];
+const groupLabel = t(lang, `Vote on ${title}`, `为《${title}》投票`);
+const upLabel = t(lang, `Upvote ${title}`, `赞同《${title}》`);
+const downLabel = t(lang, `Downvote ${title}`, `反对《${title}》`);
+const upTitle = t(lang, 'Upvote', '向上投票');
+const downTitle = t(lang, 'Downvote', '向下投票');
+---
+{!r.example && (
+  <div class:list={['vote-widget', `vote-widget--${variant}`]} data-vote-work={r.id} data-vote-seed={seed}>
+    <div class="vote-row">
+      {variant === 'detail' && (
+        <span class="vote-label">{t(lang, 'Visitor vote', '访客投票')}</span>
+      )}
+      <div class="vote-pill" role="group" aria-label={groupLabel}>
+        <button
+          type="button"
+          class="vote-btn vote-btn--up"
+          data-vote-dir="up"
+          aria-pressed="false"
+          aria-label={upLabel}
+          title={upTitle}
+        >
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M8 12.5V3.5" />
+            <path d="M4 7.5 8 3.5l4 4" />
+          </svg>
+        </button>
+        <span class="vote-score" data-vote-score aria-live="polite" aria-atomic="true">{seed}</span>
+        <button
+          type="button"
+          class="vote-btn vote-btn--down"
+          data-vote-dir="down"
+          aria-pressed="false"
+          aria-label={downLabel}
+          title={downTitle}
+        >
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M8 3.5v9" />
+            <path d="M4 8.5 8 12.5l4-4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="vote-error" data-vote-error role="alert" hidden></p>
+  </div>
+)}

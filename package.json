@@ -8,9 +8,10 @@
     "build": "node scripts/prepare-remix-images.mjs && astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
     "readme": "node scripts/readme.mjs",
-    "check": "node scripts/validate.mjs && node scripts/readme.mjs --check && node --test scripts/data.test.mjs scripts/issues.test.mjs"
+    "check": "node scripts/validate.mjs && node scripts/readme.mjs --check && node --test scripts/data.test.mjs scripts/issues.test.mjs scripts/votes.test.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.14",
     "sharp": "^0.35.6",
