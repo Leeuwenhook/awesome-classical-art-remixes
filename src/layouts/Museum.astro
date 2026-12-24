@@ -71,7 +71,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
     </a>
     <nav class="navlinks" aria-label={t(lang, 'Site', '站点')}>
       <a href={`${href(lang)}#galleries`}>{t(lang, 'Explore galleries', '探索展厅')}</a>
-      <a href={`${repo}/issues/new?template=submit-remix.yml`}>{t(lang, 'Submit a remix', '推荐二创')}</a>
+      <a href={href(lang, 'submit/')} aria-current={path === 'submit/' ? 'page' : undefined}>{t(lang, 'Submit a remix', '推荐二创')}</a>
       <a href={`${repo}#readme`}>{t(lang, 'About the project', '关于项目')}</a>
     </nav>
     <div class="navright">
@@ -100,7 +100,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0
       <p>{t(lang, 'Know a remix that belongs here? Credit the creator and link the original post. Creators can ask for any entry to be corrected or taken down.', '见过值得收藏的二创？写明作者与原帖链接即可推荐。创作者可随时要求更正或撤下任何条目。')}</p>
     </div>
     <div class="callout-actions">
-      <a class="btn btn--primary" href={`${repo}/issues/new?template=submit-remix.yml`}>{t(lang, 'Submit a remix', '推荐一件二创')}</a>
+      {path !== 'submit/' && <a class="btn btn--primary" href={href(lang, 'submit/')}>{t(lang, 'Submit a remix', '推荐一件二创')}</a>}
       <a class="btn" href={`${repo}/issues/new?template=takedown.yml`}>{t(lang, 'Request a correction or removal', '申请更正或下架')}</a>
     </div>
   </section>

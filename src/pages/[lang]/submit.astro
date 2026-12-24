@@ -1,0 +1,147 @@
+---
+import '../../styles/submit.css';
+import Museum from '../../layouts/Museum.astro';
+import { loadData } from '../../../scripts/data.mjs';
+import { t, href, repo, langs } from '../../lib/site.mjs';
+import { issueUrl } from '../../lib/issues.mjs';
+import { HONEYPOT_FIELD, LIMITS } from '../../lib/submission-rules.mjs';
+
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as 'en' | 'zh';
+const { artworks } = loadData();
+const required = t(lang, '(required)', '（必填）');
+---
+<Museum
+  lang={lang}
+  path="submit/"
+  title={t(lang, 'Submit a remix', '推荐二创')}
+  description={t(lang, 'Recommend a remix of a classic painting by sending its original post link. No account needed.', '发来原帖链接，即可推荐一件名画二创。无需注册账号。')}
+>
+  <a class="back" href={href(lang)}>← {t(lang, 'All galleries', '返回全部展厅')}</a>
+  <header class="submit-head">
+    <p class="eyebrow">{t(lang, 'Visitor contributions', '观众投稿')}</p>
+    <h1>{t(lang, 'Submit a remix', '推荐二创')}</h1>
+    <p>{t(lang, 'We mainly collect AI-generated remixes. A human-made work is only accepted when its creator has publicly allowed reposting.', '本馆以 AI 二创为主。人类作品须有作者公开的转载许可才能收录。')}</p>
+    <p class="notice">{t(lang, 'No account needed. Send a link; there is nothing to upload.', '无需注册。只需发链接，不用上传图片。')}</p>
+  </header>
+
+  <div class="submit-layout">
+    <div>
+      <noscript>
+        <p class="form-alert">{t(lang, 'This form needs JavaScript. You can also', '此表单需要启用 JavaScript。你也可以')} <a href={issueUrl('submit-remix.yml')}>{t(lang, 'submit through a GitHub issue', '通过 GitHub issue 投稿')}</a>{t(lang, '.', '。')}</p>
+      </noscript>
+
+      <form class="submit-form" id="submit-form" novalidate data-home={href(lang)}>
+        <div class="form-errors" id="form-errors" tabindex="-1" hidden>
+          <p>{t(lang, 'Please fix the following:', '请修改以下内容：')}</p>
+          <ul></ul>
+        </div>
+
+        <div class="field">
+          <label for="f-url">{t(lang, 'Original post link', '原帖链接')} <span class="req">{required}</span></label>
+          <p class="hint" id="f-url-hint">{t(lang, 'The page where the creator first posted it.', '作者最初发布这件作品的网页。')}</p>
+          <input id="f-url" name="url" type="url" inputmode="url" maxlength={LIMITS.url} placeholder="https://" autocomplete="off" aria-required="true" aria-describedby="f-url-hint f-url-error" />
+          <p class="field-error" id="f-url-error"></p>
+        </div>
+
+        <fieldset class="field" id="f-kind" aria-describedby="f-kind-error">
+          <legend>{t(lang, 'How was it made?', '创作方式')} <span class="req">{required}</span></legend>
+          <div class="choices">
+            <label><input type="radio" name="kind" value="ai-generated" /> {t(lang, 'AI-generated', 'AI 生成')}</label>
+            <label><input type="radio" name="kind" value="human-made" /> {t(lang, 'Human-made', '人类作品')}</label>
+            <label><input type="radio" name="kind" value="unknown" /> {t(lang, 'Not sure', '不确定')}</label>
+          </div>
+          <p class="field-error" id="f-kind-error"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-artwork">{t(lang, 'Which painting?', '对应名画')}</label>
+          <select id="f-artwork" name="artwork" aria-describedby="f-artwork-error">
+            <option value="">{t(lang, 'Choose a painting', '请选择名画')}</option>
+            {artworks.map(a => <option value={a.id}>{a.title[lang]} · {a.artist[lang]}</option>)}
+            <option value="other">{t(lang, 'Other', '其他')}</option>
+          </select>
+          <p class="field-error" id="f-artwork-error"></p>
+        </div>
+
+        <div class="field" data-other hidden>
+          <label for="f-artworkOther">{t(lang, 'Name of the painting', '名画名称')}</label>
+          <input id="f-artworkOther" name="artworkOther" maxlength={LIMITS.artworkOther} aria-describedby="f-artworkOther-error" />
+          <p class="field-error" id="f-artworkOther-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-creator">{t(lang, 'Creator', '作者')}</label>
+          <input id="f-creator" name="creator" maxlength={LIMITS.creator} autocomplete="off" aria-describedby="f-creator-error" />
+          <p class="field-error" id="f-creator-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-permission">{t(lang, 'Reposting permission', '转载许可情况')} <span class="req" data-human hidden>{required}</span></label>
+          <p class="hint" id="f-permission-hint">{t(lang, 'Needed for human-made works.', '人类作品必填。')}</p>
+          <select id="f-permission" name="permission" aria-describedby="f-permission-hint f-permission-error">
+            <option value="">{t(lang, 'Not checked', '未核实')}</option>
+            <option value="granted">{t(lang, 'The creator publicly allows reposting', '作者公开允许转载')}</option>
+            <option value="not-stated">{t(lang, 'I found no permission statement', '没有看到许可说明')}</option>
+          </select>
+          <p class="field-error" id="f-permission-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-permissionUrl">{t(lang, 'Link showing the permission', '许可依据链接')} <span class="req" data-human hidden>{required}</span></label>
+          <p class="hint" id="f-permissionUrl-hint">{t(lang, 'For example the creator’s licence note, terms or reply.', '例如作者的许可声明、使用条款或公开回复。')}</p>
+          <input id="f-permissionUrl" name="permissionUrl" type="url" inputmode="url" maxlength={LIMITS.permissionUrl} placeholder="https://" autocomplete="off" aria-describedby="f-permissionUrl-hint f-permissionUrl-error" />
+          <p class="field-error" id="f-permissionUrl-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-notes">{t(lang, 'Notes', '备注')}</label>
+          <textarea id="f-notes" name="notes" rows="4" maxlength={LIMITS.notes} aria-describedby="f-notes-error"></textarea>
+          <p class="field-error" id="f-notes-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-contact">{t(lang, 'Contact (optional)', '联系方式（选填）')}</label>
+          <p class="hint" id="f-contact-hint">{t(lang, 'An email or social handle, used only about this submission.', '邮箱或社交账号，仅用于这次投稿。')}</p>
+          <input id="f-contact" name="contact" maxlength={LIMITS.contact} autocomplete="off" aria-describedby="f-contact-hint f-contact-error" />
+          <p class="field-error" id="f-contact-error"></p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-hp">{t(lang, 'Leave this empty', '请留空')}</label>
+          <input id="f-hp" name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+        </div>
+
+        <p class="notice">{t(lang, 'Only the maintainers can read your submission.', '投稿内容仅维护者可见。')} <a href="#submit-privacy">{t(lang, 'What we collect', '我们收集什么')}</a></p>
+        <p class="form-alert" id="form-alert" role="alert"></p>
+        <div class="submit-actions">
+          <button class="btn btn--primary" type="submit" disabled>{t(lang, 'Submit', '提交投稿')}</button>
+        </div>
+      </form>
+
+      <div class="submit-done" id="submit-done" tabindex="-1" hidden>
+        <h2>{t(lang, 'Received', '已收到')}</h2>
+        <p>{t(lang, 'Thank you. It will only appear on the site after review.', '谢谢推荐。审核后才会上站。')}</p>
+        <div class="submit-actions">
+          <button class="btn btn--primary" type="button" id="submit-again">{t(lang, 'Submit another', '再投一件')}</button>
+          <a class="btn" href={href(lang)}>{t(lang, 'Back to the galleries', '返回展厅')}</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="submit-aside" id="submit-privacy" aria-labelledby="submit-privacy-title">
+      <h2 id="submit-privacy-title">{t(lang, 'What we collect', '我们收集什么')}</h2>
+      <ul>
+        <li>{t(lang, 'What you type here and the time you send it, to review this submission. It is never shown publicly.', '你在表单中填写的内容和提交时间，用于审核这次投稿，不会公开展示。')}</li>
+        <li>{t(lang, 'Contact details are optional and used only about this submission.', '联系方式选填，只用于这次投稿。')}</li>
+        <li>{t(lang, 'To limit spam, a salted hash of your IP address that expires after 10 minutes. The address itself is not stored.', '为防垃圾投稿，保存经加盐哈希的 IP，10 分钟后过期；不保存原始 IP。')}</li>
+        <li>{t(lang, 'No account, no cookie, and we do not open the links you send from our server.', '无需账号，不写入 Cookie，服务器也不会访问你填写的链接。')}</li>
+      </ul>
+      <p><a class="textlink" href={`${repo}#privacy--data--隐私与数据说明`}>{t(lang, 'Full privacy note', '完整隐私说明')} ↗</a></p>
+    </aside>
+  </div>
+</Museum>
+<script>
+  import { initSubmitForm } from '../../scripts/submit-form';
+  initSubmitForm();
+</script>

@@ -8,7 +8,7 @@
     "build": "node scripts/prepare-remix-images.mjs && astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
     "readme": "node scripts/readme.mjs",
-    "check": "node scripts/validate.mjs && node scripts/readme.mjs --check && node --test scripts/data.test.mjs scripts/issues.test.mjs scripts/votes.test.mjs"
+    "check": "node scripts/validate.mjs && node scripts/readme.mjs --check && node --test scripts/data.test.mjs scripts/issues.test.mjs scripts/votes.test.mjs scripts/submissions.test.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

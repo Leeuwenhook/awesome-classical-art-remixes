@@ -8,12 +8,19 @@
   "functions": {
     "api/votes.mjs": {
       "includeFiles": "data/remixes/*.yaml"
+    },
+    "api/submissions.mjs": {
+      "includeFiles": "data/**/*.yaml"
     }
   },
   "rewrites": [
     {
       "source": "/api/votes/",
       "destination": "/api/votes"
+    },
+    {
+      "source": "/api/submissions/",
+      "destination": "/api/submissions"
     }
   ]
 }

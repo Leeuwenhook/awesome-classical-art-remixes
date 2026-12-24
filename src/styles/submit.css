@@ -1,0 +1,44 @@
+/* The on-site submission page. Shares the palette and type of gallery.css. */
+.submit-head { display: grid; gap: 10px; max-width: 640px; margin-bottom: 28px; }
+.submit-head h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.13; }
+.submit-head p:not(.eyebrow):not(.notice) { color: var(--ink-soft); line-height: 1.8; }
+.submit-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+
+.submit-form, .submit-done { background: var(--white); border: 1px solid var(--line); padding: 26px; }
+.submit-form { display: grid; gap: 20px; }
+.field { display: grid; gap: 5px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { font-size: 13px; font-weight: 700; padding: 0; }
+.field legend { margin-bottom: 6px; }
+.req { font-weight: 400; color: var(--muted); }
+.hint { font-size: 12px; color: var(--muted); }
+/* 16px keeps phones from zooming in when a field is focused. */
+.field input:not([type='radio']), .field select, .field textarea { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #73766d; border-radius: 0; background: var(--white); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+.field textarea { resize: vertical; }
+.field [aria-invalid='true']:not([type='radio']) { border-color: #8c3825; border-width: 2px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); font-weight: 400; cursor: pointer; }
+.choices label:has(input:checked) { border-color: var(--green); background: var(--wash); }
+.choices input { accent-color: var(--green); margin: 0; }
+.field-error { font-size: 12px; color: #8c3825; }
+.field-error:empty, .form-alert:empty { display: none; }
+.form-errors, .form-alert { border-left: 3px solid #8c3825; background: #f8ece8; color: #6f2c1d; padding: 12px 14px; font-size: 13px; }
+.form-errors ul { margin: 6px 0 0; padding-left: 18px; }
+.form-errors a, .form-alert a { text-decoration: underline; text-underline-offset: 3px; }
+/* Off screen rather than display:none, which simple bots skip. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.submit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.submit-actions button[disabled], .submit-actions button[aria-disabled='true'] { opacity: .6; cursor: default; }
+.submit-done { display: grid; gap: 14px; }
+.submit-done h2 { font-size: 28px; }
+
+.submit-aside { border-top: 3px solid var(--green); background: var(--wash); padding: 20px 22px; font-size: 13px; color: var(--ink-soft); scroll-margin-top: 16px; }
+.submit-aside h2 { font-size: 19px; color: var(--ink); margin-bottom: 10px; }
+.submit-aside ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 8px; }
+
+@media (max-width: 760px) {
+  .submit-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 620px) {
+  .submit-form, .submit-done { padding: 18px 14px; }
+  .submit-actions .btn { flex: 1; }
+}

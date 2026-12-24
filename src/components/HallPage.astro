@@ -4,13 +4,12 @@ import Frame from './Frame.astro';
 import RemixCard from './RemixCard.astro';
 import HallFilter from './HallFilter.astro';
 import { t, href, repo, roomName, roman, localImage, base } from '../lib/site.mjs';
-import { submitRemixUrl } from '../lib/issues.mjs';
 
 interface Props { lang: 'en' | 'zh'; artwork: any; index: number; works: any[]; prev?: any; next?: any; path: string; srcdocs?: Record<string, string>; detailHref?: (id: string) => string }
 const { lang, artwork: a, index, works, prev, next, path, srcdocs = {}, detailHref } = Astro.props;
 const sizes = '(max-width: 620px) 92vw, (max-width: 900px) 46vw, 520px';
 const hero = await localImage(a.image);
-const submitUrl = submitRemixUrl(a);
+const submitUrl = `${href(lang, 'submit/')}?artwork=${a.id}`;
 const count = works.length;
 ---
 <Museum lang={lang} title={a.title[lang]} path={path} preload={{ srcset: hero.srcset, sizes }}
