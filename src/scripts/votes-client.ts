@@ -32,6 +32,7 @@ export function initVotes() {
   const stateById = new Map<string, VoteState>();
   const confirmedById = new Map<string, VoteState>();
   const requestedIds = new Set<string>();
+  const hydratedIds = new Set<string>();
   const latestSeqById = new Map<string, number>();
   const versionById = new Map<string, number>();
   const pendingPostsById = new Map<string, number>();
@@ -178,10 +179,19 @@ export function initVotes() {
           releaseRequested(chunk);
           continue;
         }
+        const retryIds: string[] = [];
         for (const id of chunk) {
           // Guard against both in-flight mutations and any POST confirmed since this GET started.
-          if ((pendingPostsById.get(id) ?? 0) > 0) continue;
-          if ((versionById.get(id) ?? 0) !== versionSnapshot.get(id)) continue;
+          if ((pendingPostsById.get(id) ?? 0) > 0 || (versionById.get(id) ?? 0) !== versionSnapshot.get(id)) {
+            if (!hydratedIds.has(id)) {
+              requestedIds.delete(id);
+              if ((pendingPostsById.get(id) ?? 0) === 0) {
+                requestedIds.add(id);
+                retryIds.push(id);
+              }
+            }
+            continue;
+          }
           const entry = votes[id];
           const existing = confirmedById.get(id);
           if (!entry || !existing) continue;
@@ -195,9 +205,13 @@ export function initVotes() {
             cookieConfirmed = true;
             clearRecoveryId();
           }
+          hydratedIds.add(id);
           confirmedById.set(id, updated);
           stateById.set(id, { ...updated });
           renderWork(id);
+        }
+        if (retryIds.length > 0) {
+          void fetchBatch(retryIds);
         }
       } catch {
         // Release failed chunk so later scans, lightbox opens, or online recovery can re-hydrate.
@@ -296,6 +310,7 @@ export function initVotes() {
           myVote: data.myVote === 1 ? 1 : data.myVote === -1 ? -1 : 0,
         };
         requestedIds.add(id);
+        hydratedIds.add(id);
         bumpVersion(id);
         confirmedById.set(id, confirmed);
         if (latestSeqById.get(id) === seq) {
@@ -314,8 +329,15 @@ export function initVotes() {
         }
       } finally {
         const remaining = Math.max(0, (pendingPostsById.get(id) ?? 1) - 1);
-        if (remaining === 0) pendingPostsById.delete(id);
-        else pendingPostsById.set(id, remaining);
+        if (remaining === 0) {
+          pendingPostsById.delete(id);
+          if (!hydratedIds.has(id) && !requestedIds.has(id)) {
+            requestedIds.add(id);
+            void fetchBatch([id]);
+          }
+        } else {
+          pendingPostsById.set(id, remaining);
+        }
       }
     });
   });
