@@ -96,6 +96,16 @@ main { display: block; }
 .footer .fine { margin-top: 4px; }
 .footer-tagline { border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .footer-tagline .shell { min-height: 40px; padding-top: 10px; padding-bottom: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 1rem; }
+.footer-tagline a:hover { color: var(--green); }
+
+/* ---------- Related projects page ---------- */
+.related-page { padding: 48px 0 24px; max-width: 680px; }
+.related-page h1 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 28px; }
+.related-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.related-list li { border-bottom: 1px solid var(--line); }
+.related-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 2px; font: 600 18px/1.3 var(--serif); color: var(--ink); transition: color .2s; }
+.related-list a:hover { color: var(--green); }
+.related-list a:hover .arrow { transform: translate(2px, -2px); }
 
 /* ---------- Pictures ---------- */
 .frame { margin: 0; }
@@ -396,6 +406,9 @@ main { display: block; }
   .vacant-frame { width: 90px; }
   .footer-row { flex-direction: column; align-items: flex-start; }
   .footer-tagline { font-size: 10px; }
+  .related-page { padding: 32px 0 12px; }
+  .related-page h1 { font-size: 32px; margin-bottom: 20px; }
+  .related-list a { padding: 15px 2px; font-size: 16px; }
 }
 @media (max-width: 359px) {
   .masonry { column-count: 1; }
