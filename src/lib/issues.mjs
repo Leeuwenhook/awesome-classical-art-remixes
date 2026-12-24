@@ -7,11 +7,6 @@ export function issueUrl(template, fields = {}) {
   return `${repo}/issues/new?${query}`;
 }
 
-export const submitRemixUrl = artwork => issueUrl('submit-remix.yml', {
-  title: `[Submission] ${artwork.title.en}`,
-  original: `${artwork.title.en} — ${artwork.title.zh}`,
-});
-
 export const takedownUrl = (lang, artworkId, remixId) => issueUrl('takedown.yml', {
   title: `[Correction or removal] ${remixId}`,
   entry: `${liveSite}/${lang}/hall/${artworkId}/compare/${remixId}/`,

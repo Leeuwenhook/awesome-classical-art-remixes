@@ -76,6 +76,22 @@ for (const lang of ['en', 'zh']) {
     throw new Error(`Unexpected random work controls in ${homeFile} with no eligible previews`);
   }
 
+  const submitFile = `dist/${lang}/submit/index.html`;
+  const submitHtml = readFileSync(submitFile, 'utf8');
+  checkSocialMeta(submitFile, submitHtml, lang);
+  checkAnalytics(submitFile, submitHtml);
+  if (!submitHtml.includes('id="submit-form"')) throw new Error(`Missing submission form in ${submitFile}`);
+  // The service desk invites a recommendation, so it is left off the page where one is being made.
+  if (submitHtml.includes('class="shell callout"')) throw new Error(`Unexpected service desk in ${submitFile}`);
+  if (!html.includes('class="shell callout"')) throw new Error(`Missing service desk in ${homeFile}`);
+  if (!submitHtml.includes('template=takedown.yml')) throw new Error(`Missing footer removal link in ${submitFile}`);
+  for (const a of artworks) {
+    if (!submitHtml.includes(`value="${a.id}"`)) throw new Error(`Missing ${a.id} choice in ${submitFile}`);
+  }
+  // Recommending a remix stays on the site.
+  if (!html.includes(`href="${base}${lang}/submit/"`)) throw new Error(`Missing link to the submission page in ${homeFile}`);
+  if (html.includes('template=submit-remix.yml')) throw new Error(`Submission link still leaves the site in ${homeFile}`);
+
   for (const a of artworks) {
     const hallFile = `dist/${lang}/hall/${a.id}/index.html`;
     const hallHtml = readFileSync(hallFile, 'utf8');

@@ -14,7 +14,7 @@ Classical masterpieces inspire new interpretations across the web. This reposito
 
 1. **Masterwork × Style Bilingual Gallery (名画 × 风格双维度策展站)**: Browse by original painting or artistic style, with side-by-side comparison against the public-domain original.
 2. **Attribution (署名与来源)**: Every entry credits its creator and links to its source. Human-made works require recorded public reuse permission.
-3. **Open Contribution (开放社区投稿)**: Submit great remixes via Pull Request or GitHub Issue.
+3. **Open Contribution (开放社区投稿)**: Recommend great remixes on the site, or via Pull Request or GitHub Issue.
 
 ## License
 
@@ -697,18 +697,26 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Monet’s low viewpoint moves to a riverbank at the edge of a modern city\. The woman wears a cardigan, plaid skirt and loose socks; red dragonflies cross the clouds, and a train passes over the bridge behind her\. / 莫奈的仰视角度搬到了现代城市边的河堤。撑伞的人换上开衫、格子裙和堆堆袜，红蜻蜓掠过云层，身后一列电车正驶过铁桥。
 <!-- curated:end -->
 
+## Submit a Remix / 投稿指南
+
+Use **Submit a remix** on the site ([English](https://remixmuseum.vercel.app/en/submit/) · [中文](https://remixmuseum.vercel.app/zh/submit/)). No account is needed: send the original post link and say whether the work is AI-generated or human-made. We mainly collect AI-generated remixes; a human-made work is only accepted when its creator has publicly allowed reposting, so link to that statement. Submissions are reviewed by a maintainer and never appear on the site automatically. As a backup, you can open a [GitHub issue](https://github.com/Leeuwenhook/awesome-classical-art-remixes/issues/new?template=submit-remix.yml) (public) or a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+在网站上点「推荐二创」即可投稿（[中文](https://remixmuseum.vercel.app/zh/submit/) · [English](https://remixmuseum.vercel.app/en/submit/)），无需注册：填写原帖链接，注明是 AI 生成还是人类作品。本馆以 AI 二创为主；人类作品须有作者公开的转载许可，请附上许可链接。投稿经维护者审核，不会自动上站。备用方式：提交 [GitHub issue](https://github.com/Leeuwenhook/awesome-classical-art-remixes/issues/new?template=submit-remix.yml)（公开可见）或 PR（见 [CONTRIBUTING.md](CONTRIBUTING.md)）。
+
 ## Develop / 本地开发
 
 Run `npm ci`, then `npm run dev`. Run `npm run check` and `npm run build` before submitting changes. The production site is deployed by Vercel to <https://remixmuseum.vercel.app> at the root path `/`: every push to `main` goes live, and each pull request gets a preview deployment. `npm run preview` serves the built site locally. See [CONTRIBUTING.md](CONTRIBUTING.md) for data and image requirements.
 
 运行 `npm ci` 和 `npm run dev` 可在本地开发。提交前运行 `npm run check` 和 `npm run build`；`npm run preview` 可在本地预览构建结果。正式站点由 Vercel 部署在 <https://remixmuseum.vercel.app>（根路径 `/`）：合入 `main` 即自动上线，每个 PR 会生成预览部署。投稿要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## Privacy & Voting Data / 隐私与投票数据说明
+## Privacy & Data / 隐私与数据说明
 
 - **Anonymous voting**: Voting requires no account. When a visitor casts a vote, the API sets a signed, `HttpOnly`, `SameSite=Lax` cookie (`rm_voter`) containing a random anonymous ID so the same browser can undo or change its vote. Passive browsing does not set this cookie.
-- **Stored data**: The database (Neon Serverless Postgres, partitioned by environment so preview and production votes stay separate) stores per-work upvote/downvote totals alongside per-voter vote records containing the salted HMAC hash of the anonymous voter ID, the voted work ID, the vote direction, and the update timestamp. Rate limiting stores salted HMAC hashes of the client IP and voter ID with a 10-minute expiration window; expired records are purged on subsequent vote requests rather than by a background timer, and raw IP addresses are never stored.
+- **Stored data**: The database (Neon Serverless Postgres, partitioned by environment so preview and production votes stay separate) stores per-work upvote/downvote totals alongside per-voter vote records containing the salted HMAC hash of the anonymous voter ID, the voted work ID, the vote direction, and the update timestamp. Rate limiting stores salted HMAC hashes of the client IP and voter ID with a 10-minute expiration window; expired records are purged on subsequent vote or submission requests rather than by a background timer, and raw IP addresses are never stored.
+- **Submissions**: The on-site form stores only what you type (original post link, creator, painting, how it was made, permission status and link, notes, optional contact), the page language, the time, a review status, a random form ID used to make retries safe, and a hash of the post link used to spot duplicates. It is used to review that submission; contact details are used only about it. Submissions are stored privately (separately for preview and production), no page or API can read them back, and maintainers can delete them. To limit spam, a salted HMAC hash of the client IP is kept for 10 minutes; raw IP addresses are not stored, no cookie is set, and the server never fetches submitted links. Sending a link that was already submitted tells you so.
 - **Web analytics**: Aggregate page-view analytics are provided by Vercel Web Analytics without advertising trackers.
 
 - **匿名投票**：投票无需注册。仅在访客点击投票时，服务端会写入一个经签名校验的 `HttpOnly`、`SameSite=Lax` Cookie（`rm_voter`），内含随机匿名标识，用于在同一浏览器内撤销或改票；仅浏览不投票不会写入该 Cookie。
-- **存储内容**：后端数据库（Neon Serverless Postgres，按环境隔离，预览与正式票数互不混用）保存每件作品的真实向上/向下总票数，以及用于去重和回显状态的投票记录（匿名标识的加盐 HMAC 哈希、作品 ID、投票方向与更新时间）。限流记录保存客户端 IP 与匿名标识的加盐哈希并设 10 分钟过期窗口，过期记录在后续投票请求到来时一并清理（非后台定时清理），不保存原始 IP。
+- **存储内容**：后端数据库（Neon Serverless Postgres，按环境隔离，预览与正式票数互不混用）保存每件作品的真实向上/向下总票数，以及用于去重和回显状态的投票记录（匿名标识的加盐 HMAC 哈希、作品 ID、投票方向与更新时间）。限流记录保存客户端 IP 与匿名标识的加盐哈希并设 10 分钟过期窗口，过期记录在后续投票或投稿请求到来时一并清理（非后台定时清理），不保存原始 IP。
+- **投稿内容**：站内表单只保存你填写的内容（原帖链接、作者、名画、创作方式、许可情况与链接、备注、选填的联系方式），以及页面语言、提交时间、审核状态、用于安全重试的随机表单编号和用于识别重复投递的链接哈希。内容仅用于审核这次投稿，联系方式只用于这次投稿。投稿私下保存（预览与正式环境分开），没有任何页面或接口可以读出，维护者可删除。为防垃圾投稿，客户端 IP 的加盐 HMAC 哈希保留 10 分钟；不保存原始 IP，不写入 Cookie，服务器不会访问你填写的链接。重复投递已投过的链接时会提示你。
 - **访问统计**：站点使用 Vercel Web Analytics 做聚合访问统计，不接入广告追踪。
