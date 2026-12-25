@@ -247,8 +247,12 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Vermeer's soft shadows become stepped plastic bricks, from the blue turban to the pink lips\. Only the pearl stays smooth\. / 维米尔柔和的明暗变成一级级塑料积木，从蓝头巾到粉嘴唇都是拼出来的，只有那颗珍珠依旧圆润。
 - **Cat with a Pearl Earring / 戴珍珠耳环的猫** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · sankalp · ai-generated, animals, portrait · [X](<https://x.com/dejavucoder/status/1746493431466307618>)<br>
   A tabby takes the sitter’s place, turning its whiskered face toward the light in a blue head wrap and ochre jacket\. / 虎斑猫披着赭色外衣、裹着蓝色头巾，转头迎向光线，几根胡须清晰可见。
+- **Girl with a Pearl Earring, Naruto Style / 火影忍者风的珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · minchoi · ai-generated, midjourney, anime, portrait · [X](<https://x.com/minchoi/status/1752191128382718181>)<br>
+  The blue headscarf becomes a headband over a long blonde ponytail, and her coat turns ninja orange\. She still glances back over her shoulder, pearl in place\. / 蓝头巾变成了束额的头带，后面甩出长长的金色马尾，外衣也换成忍者的橙色。她依旧侧身回望，珍珠还挂在耳边。
 - **Girl with a Football Jersey / 穿橄榄球衣的珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · minchoi · ai-generated, midjourney, sports · [X](<https://x.com/minchoi/status/1756787825893077370>)<br>
   She still looks over her shoulder in turban and pearl, but the plain jacket is now a red and gold satin jersey with a big number 13 on the sleeve\. / 她依旧裹着头巾、戴着珍珠回眸，朴素的外衣却换成了红金相间的缎面球衣，袖子上印着大大的 13 号。
+- **Girl with a Pearl Earring in Star Wars / 星球大战里的珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · minchoi · ai-generated, midjourney, science-fiction, portrait · [X](<https://x.com/minchoi/status/1786778990222455257>)<br>
+  Princess Leia's coiled hair replaces the headscarf and a starship corridor replaces the black background\. The backward glance and the small pearl stay\. / 头巾换成了莱娅公主的盘发，漆黑的背景变成飞船舱内的灯光，回眸的姿态和那颗小珍珠都还在。
 - **Same Prompt, Five Crowds on La Grande Jatte / 同一提示词下的大碗岛人群** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · justrob · ai-generated, model-comparison, pointillism · [BudgetPixel](<https://budgetpixel.com/p/75453>)<br>
   justrob gave five image models one prompt describing Seurat's scene, from the monkey on a leash to the woman with a parasol\. The first result, from gpt\-image\-2, comes closest to the painting, with its stippled lawn, sailboats and the black\-clad lady at the right\. / justrob 把描述修拉画面的同一段提示词交给五个图像模型，从牵着的小猴到撑伞的女士都写进了提示。第一张由 gpt\-image\-2 生成，最接近原画：点彩草坪、帆船和右侧一身黑衣的女士都在。
 - **A Sunday Afternoon on the Island La Grande Jatte / 大碗岛的星期天下午** — A Sunday on La Grande Jatte — 1884 / 大碗岛的星期天下午 · BadgerCMYK · ai-generated · [DeviantArt](<https://www.deviantart.com/badgercmyk/art/A-Sunday-Afternoon-on-the-Island-La-Grande-Jatte-1007724544>)<br>
@@ -389,6 +393,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Two men sit on wooden surfboards as if waiting for a bus, one with a green backpack, while the great wave curls behind them\. The prompt had them checking Google Maps\. / 两个男人坐在木制冲浪板上，像在等公交车，其中一人还背着绿色双肩包，巨浪就在身后卷起。按作者的提示词，他们本该在查谷歌地图。
 - **The Great Wave in Stained Glass / 彩绘玻璃上的神奈川巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · edwardmiller · ai-generated, midjourney, stained-glass · [X](<https://x.com/edwardmiller/status/1612524599220244480>)<br>
   Hokusai's wave is set in a round stained\-glass window, with dark leading tracing every curl of foam\. The sky turns into rippling grey and amber panes, and Mount Fuji becomes the snowy roof of a small pavilion\. / 北斋的巨浪嵌进一扇圆形彩绘玻璃窗，深色铅条勾出每一朵浪花。天空化作灰色与琥珀色的层层玻璃，富士山则成了一座小亭的雪白屋顶。
+- **The Great Wave Under a Magenta Sky / 洋红天空下的巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · muriellondon · ai-generated, midjourney, landscape · [X](<https://x.com/muriellondon/status/1703703397252149280>)<br>
+  The wave keeps its clawed crest, but the calm sky behind it has turned magenta and orange, torn into horizontal streaks like a glitching screen\. / 浪尖的爪形水花还在，平静的天空却烧成洋红和橙色，还裂成一道道横纹，像出了故障的屏幕。
 - **Hundertwasser American Gothic Grant Wood / Hundertwasser American Gothic Grant Wood** — American Gothic / 美国哥特式 · Wittimo · unknown · [DeviantArt](<https://www.deviantart.com/wittimo/art/Hundertwasser-American-Gothic-Grant-Wood-1222249150>)<br>
   Wittimo's 2025 DeviantArt Hundertwasser\-styled American Gothic, no AI/non\-AI declaration, marked unknown\. / Wittimo 2025 年在 DeviantArt 发布的融合百度水风格的《美国哥特式》，未声明 AI 或非 AI，记为 unknown。
 - **The Painted Kiss / 描妆之吻** — The Kiss / 吻 · Tonytaio · ai-generated, graphic · [DeviantArt](<https://www.deviantart.com/tonytaio/art/The-painted-kiss-by-Gustav-Klimt%2C-1027867173>)<br>
@@ -433,6 +439,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Outpainting spreads figures and ornaments across an expansive golden scene\. / 扩图让人物与装饰在一片广阔的金色场景中延伸。
 - **The Dark Kiss / 暗夜之吻** — The Kiss / 吻 · Dario Pumi · ai-generated, midjourney, dark · [X](<https://x.com/DarioPumi/status/1634204107811573761>)<br>
   Klimt’s gold field goes black and the view closes in on two faces\. Shards of mosaic colour survive on one cloak, and loose gold flecks drift around the pair like embers\. / 克林姆特的满幅金色沉入黑暗，镜头推近到两张相依的脸。只有一侧斗篷上还留着马赛克般的彩片，零星金点像余烬一样浮在四周。
+- **The Kiss Against the Dark / 黑夜里的《吻》** — The Kiss / 吻 · muriellondon · ai-generated, portrait · [X](<https://x.com/muriellondon/status/1711694895302193333>)<br>
+  The flower meadow is gone\. The couple stand wrapped in one gold cloak of spirals and black blocks, with gold discs drifting through the dark around them\. / 脚下的花丛不见了，两人裹在同一件金袍里，袍上满是螺旋和黑色方块，四周的黑暗中飘着金色圆点。
 - **The Kiss in Star Wars / 《星球大战》版《吻》** — The Kiss / 吻 · Min Choi · ai-generated, science-fiction · [X](<https://x.com/minchoi/status/1786778997663101125>)<br>
   Two lovers touch foreheads in a Star Wars reimagining, with gold embroidery and folds of fabric carrying the warmth of Klimt's embrace\. / 《星球大战》版的恋人额头相抵，金色刺绣与层叠的衣褶留住了克林姆特原画中相拥的暖意。
 - **The Kiss as Fantasy Art / 奇幻版《吻》** — The Kiss / 吻 · JJ · ai-generated, fantasy, mosaic · [X](<https://x.com/JJVibe/status/1976414191012786519>)<br>
@@ -509,6 +517,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   DALL\-E 2 continues the landscape on both sides of the portrait\. The further it gets from Leonardo, the louder the colours become, until muted hills turn into orange peaks and an acid\-yellow sky\. / DALL\-E 2 把肖像两侧的风景继续画了下去。离达·芬奇的原作越远，颜色越浓烈，灰绿的山丘渐渐变成橙红的山峰和明黄的天空。
 - **Mona Lisa in Furs / 身披毛皮的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · philz1337x · ai-generated, controlnet, portrait · [X](<https://x.com/philz1337x/status/1632287737352003584>)<br>
   The folded hands and three\-quarter pose stay put, while a new sitter wears a patterned headband, embroidered dress and fur\-trimmed sleeves before blue lakes and snow\-capped peaks\. / 交叠的双手与侧身坐姿原样保留，画中人却换了面貌：头戴花纹发带，身着刺绣衣裙与毛皮镶边的衣袖，背后是蓝色湖泊与覆雪山峰。
+- **Mona Lisa in a Leather Jacket / 穿皮夹克的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · spacecasetay · ai-generated, midjourney, portrait · [X](<https://x.com/spacecasetay/status/1640379035854200833>)<br>
+  She trades her dark dress for a leather jacket and deep red lipstick\. The light catches half her face, and a blurred portrait hangs in the shadows behind her\. / 她换上皮夹克，涂了深红唇膏，光只照亮半张脸，身后的暗处隐约还有一幅模糊的肖像。
 - **What If Dalí Painted the Mona Lisa / 假如达利来画蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · sam\_ai\_am · ai-generated, midjourney, surrealism · [X](<https://x.com/sam_ai_am/status/1658200062877417472>)<br>
   She keeps her pose and folded hands, but a pale disc rises behind her like a moon and the foreground breaks up into small stone blocks\. / 她的坐姿和交叠的双手都没变，身后却升起一轮月亮般的浅色圆盘，前景碎成了一块块小石砖。
 - **Mona Lisa Beyond the Frame / 画框之外的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Kody Young · ai-generated, outpainting, landscape · [X](<https://x.com/heykody/status/1662168390352666624>)<br>
