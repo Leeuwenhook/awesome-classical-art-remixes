@@ -341,3 +341,76 @@ test('the maintainer command neutralises hostile text and never prints the conne
   assert.equal(missing.code, 1);
   assert.match(missing.text, /DATABASE_URL/);
 });
+
+test('options accept both --name value and --name=value', async () => {
+  const store = new MemorySubmissionStore({ namespace: 'preview' });
+  await store.add({ ...validate(valid).value, urlKey: 'a' }, { token: 't' });
+
+  for (const env of [['--env', 'preview'], ['--env=preview']]) {
+    const listed = await cli(['list', ...env], store);
+    assert.equal(listed.code, 0, env.join(' '));
+    assert.deepEqual(listed.namespaces, ['preview'], env.join(' '));
+  }
+  for (const env of ['production', 'preview', 'development']) {
+    assert.deepEqual((await cli([`--env=${env}`, 'delete', '999'], store)).namespaces, [env], env);
+  }
+  for (const status of [['--status', 'approved'], ['--status=approved']]) {
+    const listed = await cli(['list', ...status], store);
+    assert.equal(listed.code, 0, status.join(' '));
+    assert.match(listed.text, /^No approved submissions/, status.join(' '));
+  }
+});
+
+async function refused(args, message) {
+  const result = await cli(args, new MemorySubmissionStore({ namespace: 'production' }));
+  const label = JSON.stringify(args);
+  assert.deepEqual(result.namespaces, [], `${label} must stop before createStore`);
+  assert.equal(result.code, 1, label);
+  assert.match(result.text, message, label);
+  return result;
+}
+
+test('unknown options are refused before the store is opened', async () => {
+  for (const option of ['--en=preview', '--enviroment', '--dry-run', '-env=preview', '--help=yes', '--']) {
+    await refused(['delete', '3', option], /Unknown option/);
+  }
+  const { text } = await refused(['list', '--database-url=postgresql://user:hunter2@db.example/neon'], /Unknown option: --database-url/);
+  assert.equal(text.includes('hunter2'), false);
+});
+
+test('options with a missing or empty value are refused before the store is opened', async () => {
+  for (const args of [
+    ['delete', '3', '--env'],
+    ['delete', '3', '--env='],
+    ['delete', '3', '--env', ''],
+    ['list', '--env', '--status', 'all'],
+    ['list', '--status'],
+    ['list', '--status='],
+    ['approve', '3', '--status='],
+    ['list', '--status', '--env', 'preview'],
+  ]) await refused(args, /needs a value/);
+});
+
+test('only the three known environments are accepted', async () => {
+  for (const args of [
+    ['delete', '3', '--env=prod'],
+    ['delete', '3', '--env', 'Production'],
+    ['reject', '3', '--env=preview=x'],
+    ['approve', '3', '--env', 'staging'],
+    ['list', '--env=prod', '--env', 'preview'],
+  ]) await refused(args, /--env must be production, preview or development/);
+});
+
+test('without --env the namespace still comes from VOTE_NAMESPACE, else production, and --help prints usage', async () => {
+  const store = new MemorySubmissionStore({ namespace: 'production' });
+  const url = 'postgresql://user:hunter2@db.example/neon';
+  assert.deepEqual((await cli(['list'], store, { DATABASE_URL: url, VERCEL_ENV: 'preview' })).namespaces, ['production']);
+  assert.deepEqual((await cli(['list'], store, { DATABASE_URL: url, VOTE_NAMESPACE: 'preview' })).namespaces, ['preview']);
+  assert.deepEqual((await cli(['list', '--env=development'], store, { DATABASE_URL: url, VOTE_NAMESPACE: 'preview' })).namespaces, ['development']);
+
+  for (const args of [['--help'], ['list', '--help'], ['--help', 'delete', '3']]) {
+    const help = await cli(args, store);
+    assert.match(help.text, /^Usage:/, args.join(' '));
+    assert.deepEqual(help.namespaces, [], args.join(' '));
+  }
+});

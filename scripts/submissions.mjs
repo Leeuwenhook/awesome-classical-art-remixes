@@ -14,6 +14,8 @@ Reads DATABASE_URL (or POSTGRES_URL) from the environment, for example:
   vercel env pull .env.production.local --environment=production
   node --env-file=.env.production.local scripts/submissions.mjs list`;
 
+const ENVIRONMENTS = ['production', 'preview', 'development'];
+
 function format(row) {
   const lines = [`#${row.id}  [${cleanLine(row.status)}]  ${cleanLine(row.createdAt)}  (${cleanLine(row.lang)})`];
   const field = (label, value) => {
@@ -32,12 +34,25 @@ function format(row) {
   return lines.join('\n');
 }
 
+// Strict on purpose: a skipped or misread option would fall back to production.
 function parseArgs(args) {
   const options = {};
   const rest = [];
   for (let i = 0; i < args.length; i++) {
-    if (args[i].startsWith('--')) options[args[i].slice(2)] = args[++i] ?? '';
-    else rest.push(args[i]);
+    if (!args[i].startsWith('-')) {
+      rest.push(args[i]);
+      continue;
+    }
+    const [, flag, inline] = /^([^=]*)(?:=([\s\S]*))?$/.exec(args[i]);
+    if (flag === '--help' && inline === undefined) {
+      options.help = true;
+      continue;
+    }
+    if (flag !== '--env' && flag !== '--status') return { error: `Unknown option: ${cleanLine(flag)}` };
+    const value = inline ?? (args[i + 1]?.startsWith('-') ? undefined : args[++i]);
+    if (!value) return { error: `${flag} needs a value.` };
+    if (flag === '--env' && !ENVIRONMENTS.includes(value)) return { error: '--env must be production, preview or development.' };
+    options[flag.slice(2)] = value;
   }
   return { options, rest };
 }
@@ -47,9 +62,10 @@ export async function runCli(args, {
   log = console.log,
   createStore = options => new PostgresSubmissionStore(options),
 } = {}) {
-  const { options, rest } = parseArgs(args);
-  const [command, rawId] = rest;
   const fail = message => { log(message); return 1; };
+  const { options, rest, error } = parseArgs(args);
+  if (error) return fail(`${error}\n${USAGE}`);
+  const [command, rawId] = rest;
 
   if ('help' in options || !command) return fail(USAGE);
   const status = options.status ?? 'pending';
