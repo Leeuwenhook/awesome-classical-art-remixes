@@ -103,6 +103,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   The farm is gone, leaving a teal swamp under a full moon\. Two skeletal figures in red and black keep the pose, and the pitchfork has turned into a dripping bone\-like staff\. / 农舍消失了，只剩满月下的青绿色沼泽。两个枯骨般的人身着红黑衣袍，保持着原作的站姿，干草叉变成了滴着黏液的骨杖。
 - **Bulma and Vegeta's American Gothic / 布尔玛与贝吉塔的美国哥特式** — American Gothic / 美国哥特式 · KibagamiYomi · ai-generated, midjourney, anime · [X](<https://x.com/KibagamiYomi/status/1682034451692552196>)<br>
   The Dragon Ball couple take over the farm, scowling on either side of a giant fork that has replaced the pitchfork, with a red barn behind them\. / 《龙珠》里的这对夫妻接管了农场，板着脸分立两侧，中间的干草叉换成了一把巨大的餐叉，身后是红色谷仓。
+- **American Gothic, Naruto Style / 火影忍者风的美国哥特式** — American Gothic / 美国哥特式 · minchoi · ai-generated, midjourney, anime · [X](<https://x.com/minchoi/status/1752191130437857425>)<br>
+  The farmer wears a ninja headband and round goggles but keeps his pitchfork\. Beside him, a pale\-haired woman in a straw hat stands before a wheat field\. / 农夫戴上忍者护额和圆护目镜，手里仍握着草叉；身旁的浅发女子头戴草帽，两人身后是一片麦田。
 - **American Gothic, Rewired / 通电的美国哥特式** — American Gothic / 美国哥特式 · LinusEkenstam · ai-generated, midjourney, cyberpunk · [X](<https://x.com/LinusEkenstam/status/1763730124308951106>)<br>
   The couple still stand before their white farmhouse, but their faces are now glowing circuit\-board skulls, with golden traces running down their dark clothes\. / 夫妇俩仍站在白色农舍前，面孔却成了发光的电路骷髅，金色线路沿着深色衣装一路垂下。
 - **The Creation of Adam with Monkeys as a Sculpture / 猿猴版创造亚当雕塑** — The Creation of Adam / 创造亚当 · JowiDargon · ai-generated, dall-e, sculpture · [DeviantArt](<https://www.deviantart.com/jowidargon/art/The-Creation-Of-Adam-With-Monkeys-As-A-Sculpture-938315925>)<br>
@@ -441,6 +443,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Klimt’s gold field goes black and the view closes in on two faces\. Shards of mosaic colour survive on one cloak, and loose gold flecks drift around the pair like embers\. / 克林姆特的满幅金色沉入黑暗，镜头推近到两张相依的脸。只有一侧斗篷上还留着马赛克般的彩片，零星金点像余烬一样浮在四周。
 - **The Kiss Against the Dark / 黑夜里的《吻》** — The Kiss / 吻 · muriellondon · ai-generated, portrait · [X](<https://x.com/muriellondon/status/1711694895302193333>)<br>
   The flower meadow is gone\. The couple stand wrapped in one gold cloak of spirals and black blocks, with gold discs drifting through the dark around them\. / 脚下的花丛不见了，两人裹在同一件金袍里，袍上满是螺旋和黑色方块，四周的黑暗中飘着金色圆点。
+- **The Kiss in Football Jerseys / 穿橄榄球衣的《吻》** — The Kiss / 吻 · minchoi · ai-generated, midjourney, sports · [X](<https://x.com/minchoi/status/1756787845186888078>)<br>
+  Two lovers kiss in red and gold football jerseys\. Their skin breaks into mosaic tiles, and Klimt's gold patterning spreads across the wall behind them\. / 一对恋人穿着红金相间的橄榄球衣亲吻，皮肤像马赛克一样拼成，克林姆特的金色纹样铺满了身后的墙。
 - **The Kiss in Star Wars / 《星球大战》版《吻》** — The Kiss / 吻 · Min Choi · ai-generated, science-fiction · [X](<https://x.com/minchoi/status/1786778997663101125>)<br>
   Two lovers touch foreheads in a Star Wars reimagining, with gold embroidery and folds of fabric carrying the warmth of Klimt's embrace\. / 《星球大战》版的恋人额头相抵，金色刺绣与层叠的衣褶留住了克林姆特原画中相拥的暖意。
 - **The Kiss as Fantasy Art / 奇幻版《吻》** — The Kiss / 吻 · JJ · ai-generated, fantasy, mosaic · [X](<https://x.com/JJVibe/status/1976414191012786519>)<br>
@@ -529,6 +533,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Asked for legs and a dance, Midjourney produces a figurine on a wooden plinth whose body twists into a step while the head and shoulders remain a flat, unmoving copy of the painting\. The author posted it as proof that the model could not get her out of the frame\. / 作者要求画出双腿和舞姿，Midjourney 却生成了一座立在木台上的小雕像：身体扭出舞步，头肩部分却仍是一块平贴、纹丝不动的原画。作者以此说明，模型始终没能让她走出画框。
 - **Mona Lisa, Retold Again and Again / 被转述的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · stanislavfort · ai-generated, dall-e, iterative · [X](<https://x.com/stanislavfort/status/1713603557046276334>)<br>
   GPT\-4V describes the painting, DALL\-E 3 redraws it from the words, and the loop repeats\. Over the rounds the faint smile disappears, the make\-up thickens and roses gather at the collar\. / GPT\-4V 用文字描述画面，DALL\-E 3 再照着文字重画，如此反复。几轮下来，那抹浅笑不见了，妆容越来越浓，领口还开出了玫瑰。
+- **Mona Lisa in the Wasteland / 废土上的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · minchoi · ai-generated, midjourney, science-fiction, portrait · [X](<https://x.com/minchoi/status/1794742887735001575>)<br>
+  In a Mad Max wasteland, she sits with metal gauntlets and bruised arms\. The crossed arms remain, but the smile is gone\. / 她坐在《疯狂的麦克斯》式的废土上，戴着金属护臂，胳膊上满是伤痕。双臂仍旧交叠，微笑却不见了。
 - **Classic Art Remix\- The scream in open space / Classic Art Remix\- The scream in open space** — The Scream / 呐喊 · Aleryaa · ai-generated · [DeviantArt](<https://www.deviantart.com/aleryaa/art/Classic-Art-Remix--The-scream-in-open-space-1217356179>)<br>
   The Scream moved into open space, the author stating it was conceived by a human and crafted with AI tools — an honest division of labor; 2\.9k views\. / 把呐喊放进开阔空间的重构，作者自述「人类构思、AI 打造」，人机分工说得很坦诚，2\.9k 浏览。
 - **Vincent van Gogh and Edvard munch throw tulips at / Vincent van Gogh and Edvard munch throw tulips at** — The Scream / 呐喊 · evenmaddercleveland · ai-generated · [DeviantArt](<https://www.deviantart.com/evenmaddercleveland/art/Vincent-van-Gogh-and-Edvard-munch-throw-tulips-at-1294554756>)<br>
@@ -595,6 +601,10 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   DALL·E 2 extends the bridge and sunset beyond Munch’s frame, where grinning faces crowd in from both sides\. / DALL·E 2 把桥和晚霞延伸到了蒙克的画框之外，咧嘴怪笑的脸从画面两侧挤了进来。
 - **New and Improved Scream / 新版呐喊** — The Scream / 呐喊 · oosten\_ronald · ai-generated, midjourney, portrait · [X](<https://x.com/oosten_ronald/status/1682647473200742400>)<br>
   The hollow ghost of Munch's figure becomes a flesh\-and\-bone old man, hands clamped to his gaunt cheeks\. The swirling sky has drained to black and dirty gold\. / 蒙克笔下幽灵般的人形长出了皮肉和皱纹，成了一位双手紧捂脸颊的枯瘦老人。翻卷的天空褪去血红，只剩墨黑与暗金。
+- **The Scream, Naruto Style / 火影忍者风的《呐喊》** — The Scream / 呐喊 · minchoi · ai-generated, midjourney, anime · [X](<https://x.com/minchoi/status/1752191134774767825>)<br>
+  The screaming figure becomes a dark, spiky\-haired ninja crouched on the bridge rail\. Black birds scatter across a burning orange sky\. / 呐喊的人变成一个头发如尖刺的黑衣忍者，蹲在桥栏上嘶吼，黑鸟从燃烧般的橙色天空里四散飞过。
+- **The Scream of a Stormtrooper / 帝国风暴兵的呐喊** — The Scream / 呐喊 · minchoi · ai-generated, midjourney, science-fiction · [X](<https://x.com/minchoi/status/1786778995263934469>)<br>
+  A stormtrooper presses both hands to his helmet under Munch's blood\-red sky\. The mask cannot open its mouth, so the paint drips for him\. / 帝国风暴兵在血红的天空下双手捂住头盔。面具张不开嘴，只有颜料顺着盔甲往下淌。
 - **DreamUp Creation \- The Starry Night \- van Gogh / DreamUp Creation \- The Starry Night \- van Gogh** — The Starry Night / 星月夜 · ahabmo · ai-generated · [DeviantArt](<https://www.deviantart.com/ahabmo/art/DreamUp-Creation---The-Starry-Night---van-Gogh-1006712228>)<br>
   Made with DeviantArt's own DreamUp generator — a specimen of the platform's native AI ecosystem\. / 用 DeviantArt 自家 DreamUp 生成器做的官方工具示范作，平台原生 AI 生态的样本。
 - **Starry night, van gogh style c39 / Starry night, van gogh style c39** — The Starry Night / 星月夜 · Kiat\-Pro · ai-generated · [DeviantArt](<https://www.deviantart.com/kiat-pro/art/Starry-night%2C-van-gogh-style-c39-1103302502>)<br>
@@ -663,6 +673,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   DALL·E carries Van Gogh's night beyond the canvas, imagining what might lie outside the famous view\. / DALL·E 把梵高的夜色延伸到画布之外，想象那片著名景色周围还有什么。
 - **Starry Night with a Burning Car / 星月夜与燃烧的汽车** — The Starry Night / 星月夜 · derhagemann · ai-generated, dalle, diptych · [X](<https://x.com/derhagemann/status/1596065637616750592>)<br>
   Two takes on one prompt: a car burns under Van Gogh's whirling blue sky, and the smoke and flames curl up into the same thick strokes as the stars\. / 同一句提示词生成的两幅画面：汽车在梵高的蓝色漩涡夜空下燃烧，火焰与浓烟顺着厚重的笔触卷入星光。
+- **Starry Night over Las Vegas / 拉斯维加斯的星月夜** — The Starry Night / 星月夜 · minchoi · ai-generated, midjourney, sports, cityscape · [X](<https://x.com/minchoi/status/1756787832780198351>)<br>
+  Van Gogh's swirling sky now turns above lit hotel towers and a stadium instead of a sleeping village\. The dark cypress still stands on the left\. / 梵高的漩涡星空下，沉睡的村庄换成了灯火通明的酒店高楼和一座球场，左边那棵深色的柏树还在。
 - **The Starry Night, Reimagined as Star Wars / 星球大战版《星月夜》** — The Starry Night / 星月夜 · Min Choi · ai-generated, science-fiction, crossover · [X](<https://x.com/minchoi/status/1786779015769919529>)<br>
   Two dark planets hang above desert dunes\. A cluster of domed buildings takes the place of Van Gogh’s village, and blue ribbons of light sweep across the sky\. / 两颗暗色行星悬在沙丘上方，圆顶建筑群取代了梵高笔下的村庄，蓝色光带掠过夜空。
 - **The Starry Night, Squeezed from the Tube / 从颜料管里挤出来的《星月夜》** — The Starry Night / 星月夜 · Gadgetify · ai-generated, surreal, miniature · [X](<https://x.com/Gdgtify/status/2005754197392908781>)<br>
