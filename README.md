@@ -91,6 +91,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Indigenous figures replace the pair posing with a tool in front of the farmhouse\. / 用原住民人物替换农舍前手持工具的双人肖像。
 - **American Gothic bt Grant Wood outpainted using Stable Diffusion / 美国哥特式扩图** — American Gothic / 美国哥特式 · Yacben · ai-generated · [Reddit](<https://www.reddit.com/r/StableDiffusion/comments/xfckza/american_gothic_bt_grant_wood_outpainted_using/>)<br>
   Generative outpainting extends the scene around the farmhouse and sitters\. / 用生成式扩图延伸农舍与人物周围的场景。
+- **American Gothic, E\-Girl and Podcaster / 电竞女孩和播客男友** — American Gothic / 美国哥特式 · Thinkwert · ai-generated, dall-e, humor, parody · [X](<https://x.com/Thinkwert/status/1530644032602398720>)<br>
+  The pitchfork now belongs to a wide\-eyed e\-girl with long black hair\. Her podcaster boyfriend stands beside her in round glasses, braces and enormous headphones\. / 干草叉换到了黑长发、大眼睛的电竞女孩手里。身旁的播客男友戴着圆框眼镜和硕大的耳机，还穿着农夫式的背带。
 - **American Gothic after Magritte / 马格利特式的美国哥特式** — American Gothic / 美国哥特式 · OwainEvans\_UK · ai-generated, dalle, surrealism · [X](<https://x.com/OwainEvans_UK/status/1553442027567661056>)<br>
   Grant Wood's couple lose their faces to smooth blank ovals, each split by a wooden handle\. A bare tree grows out of the little house with the red door\. / 格兰特·伍德的夫妇没有了五官，光滑的脸上各竖着一根木柄；一棵枯树从红门小屋的背后伸向天空。
 - **American Gothic Under a Surreal Sky / 超现实天空下的《美国哥特式》** — American Gothic / 美国哥特式 · Bogdan · ai-generated, outpainting, surrealism · [X](<https://x.com/Gen_Evg/status/1565837770597310467>)<br>
@@ -111,6 +113,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   The couple still stand before their white farmhouse, but their faces are now glowing circuit\-board skulls, with golden traces running down their dark clothes\. / 夫妇俩仍站在白色农舍前，面孔却成了发光的电路骷髅，金色线路沿着深色衣装一路垂下。
 - **American Gothic on a Desert Planet / 沙漠星球上的美国哥特式** — American Gothic / 美国哥特式 · minchoi · ai-generated, midjourney, science-fiction · [X](<https://x.com/minchoi/status/1786779009574928452>)<br>
   The farmer grips a giant three\-pronged fork in front of a domed desert dwelling\. He frowns at us in a pale robe while she glances sideways, as in Wood's painting\. / 农夫身穿浅色长袍，握着一柄巨大的三齿叉，站在沙漠圆顶屋前皱眉看着我们；女子像原画里那样，把目光移向一旁。
+- **American Gothic in the Wasteland / 废土上的美国哥特式** — American Gothic / 美国哥特式 · minchoi · ai-generated, midjourney, science-fiction · [X](<https://x.com/minchoi/status/1794742898723836219>)<br>
+  The couple now stand back to back in worn leather, scowling at us outside a weathered wooden shack\. A tall blade rises beside them where the pitchfork used to be\. / 这对男女换上磨旧的皮甲，背靠背站在破木屋前，冷冷地盯着我们。原画里的干草叉不见了，身旁竖起一把长刃。
 - **The Creation of Adam with Monkeys as a Sculpture / 猿猴版创造亚当雕塑** — The Creation of Adam / 创造亚当 · JowiDargon · ai-generated, dall-e, sculpture · [DeviantArt](<https://www.deviantart.com/jowidargon/art/The-Creation-Of-Adam-With-Monkeys-As-A-Sculpture-938315925>)<br>
   Two pale marble apes replace Adam and God\. One leans in from the left and the other crouches opposite with a raised finger, both resting on an enormous human forearm\. / 亚当和上帝换成两只白色大理石猿猴。一只从左侧探身，另一只蹲在对面抬起手指，它们身下竟是一条巨大的人类手臂。
 - **The Creation of Adam in a Crowd / 众人围观的《创造亚当》** — The Creation of Adam / 创造亚当 · Danni Dromi · ai-generated, renaissance, fresco · [Fine Chariot](<https://finechariot.com/index.php/2023/02/05/artificial-inspiration-can-ai-recreate-great-works-of-art/>)<br>
@@ -453,6 +457,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Two lovers kiss in red and gold football jerseys\. Their skin breaks into mosaic tiles, and Klimt's gold patterning spreads across the wall behind them\. / 一对恋人穿着红金相间的橄榄球衣亲吻，皮肤像马赛克一样拼成，克林姆特的金色纹样铺满了身后的墙。
 - **The Kiss in Star Wars / 《星球大战》版《吻》** — The Kiss / 吻 · Min Choi · ai-generated, science-fiction · [X](<https://x.com/minchoi/status/1786778997663101125>)<br>
   Two lovers touch foreheads in a Star Wars reimagining, with gold embroidery and folds of fabric carrying the warmth of Klimt's embrace\. / 《星球大战》版的恋人额头相抵，金色刺绣与层叠的衣褶留住了克林姆特原画中相拥的暖意。
+- **The Kiss in Battered Armor / 披着旧铠甲的《吻》** — The Kiss / 吻 · minchoi · ai-generated, midjourney, science-fiction · [X](<https://x.com/minchoi/status/1794742909012734435>)<br>
+  Two mud\-spattered fighters hold each other in scuffed armor and look out at us instead of kissing\. The shimmering strips behind them recall Klimt's gold\. / 两名满身泥点的战士穿着磨损的铠甲相拥，没有亲吻，而是一起望向我们。身后闪烁的碎片，让人想起克林姆特的金色。
 - **The Kiss as Fantasy Art / 奇幻版《吻》** — The Kiss / 吻 · JJ · ai-generated, fantasy, mosaic · [X](<https://x.com/JJVibe/status/1976414191012786519>)<br>
   A close crop brings the couple face to face\. The emerald cloak and amber sleeve pick up the colors of the mosaic behind them\. / 近景让恋人面对面贴近彼此，翠绿披风与琥珀色衣袖呼应着身后的马赛克色块。
 - **Geto and Gojo in Gold / 金袍里的夏油与五条** — The Kiss / 吻 · Zene · ai-generated, nano-banana, anime · [X](<https://x.com/ZeneChiang/status/2010348074066210908>)<br>
@@ -523,6 +529,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   The famous smile is gone\. She sits on a wooden stool with her face in her hands, in front of an easel that holds a portrait of a slice of layer cake\. / 那抹著名的微笑不见了。她坐在木凳上双手掩面，面前的画架上是一幅夹心蛋糕的肖像。
 - **Happy Meal Mona Lisa / 开心乐园餐版蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Dalle2Pics · ai-generated, toy, pop-culture · [X](<https://x.com/Dalle2Pics/status/1535746828615958529>)<br>
   Leonardo's sitter becomes a glossy plastic toy with moulded hair, bright blue eyes and the same faint smile, perched on a box stamped with golden\-arch branding\. / 达·芬奇的画中人变成了一件油亮的塑料玩具：头发是一体注塑的，眼睛湛蓝，嘴角仍挂着那抹浅笑，底座上印着醒目的 M 形拱门标志。
+- **The Landscape Without Mona Lisa / 蒙娜丽莎走了以后** — Mona Lisa / 蒙娜丽莎 · Merzmensch · ai-generated, dall-e, landscape, surrealism · [X](<https://x.com/Merzmensch/status/1542908388736045061>)<br>
+  Mona Lisa has left the picture\. DALL·E 2 fills her place with a winding valley, dark horses and a small figure in orange, hands folded much like hers\. / 蒙娜丽莎离开了画面。DALL·E 2 在她原来的位置补上了蜿蜒的山谷、几匹暗色的马，还有一个橙衣小人，双手交叠，姿势很像她。
 - **Mona Lisa Beyond the Frame / 画框之外的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · u\_m\_a\_m\_i · ai-generated, dall-e, outpainting · [X](<https://x.com/u_m_a_m_i/status/1568791228761743360>)<br>
   DALL\-E 2 continues the landscape on both sides of the portrait\. The further it gets from Leonardo, the louder the colours become, until muted hills turn into orange peaks and an acid\-yellow sky\. / DALL\-E 2 把肖像两侧的风景继续画了下去。离达·芬奇的原作越远，颜色越浓烈，灰绿的山丘渐渐变成橙红的山峰和明黄的天空。
 - **Mona Lisa in Furs / 身披毛皮的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · philz1337x · ai-generated, controlnet, portrait · [X](<https://x.com/philz1337x/status/1632287737352003584>)<br>
@@ -541,6 +549,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   GPT\-4V describes the painting, DALL\-E 3 redraws it from the words, and the loop repeats\. Over the rounds the faint smile disappears, the make\-up thickens and roses gather at the collar\. / GPT\-4V 用文字描述画面，DALL\-E 3 再照着文字重画，如此反复。几轮下来，那抹浅笑不见了，妆容越来越浓，领口还开出了玫瑰。
 - **Mona Lisa, Naruto Style / 火影忍者风的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · minchoi · ai-generated, midjourney, anime, portrait · [X](<https://x.com/minchoi/status/1752191132514082981>)<br>
   With straight black hair and a small diamond mark on her forehead, she folds her arms and keeps the faint smile\. Behind her, cliffs shelter a distant town\. / 她留着黑色直发，额头有一枚小小的菱形印记，双臂交叠，仍带着那抹浅笑。身后的峭壁间藏着一座远方小城。
+- **Mona Lisa from a Galaxy Far Away / 遥远星系里的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · minchoi · ai-generated, midjourney, science-fiction, portrait · [X](<https://x.com/minchoi/status/1786778992734871800>)<br>
+  Her hair is coiled high and a braid falls over one shoulder\. In a dark embroidered robe, she sits before a carved alcove where Leonardo's landscape has shrunk to a dim green view\. / 她高高盘起长发，一条辫子垂在肩头，身穿深色绣边长袍。达芬奇笔下的山水，缩成了身后雕花壁龛里一片幽暗的绿意。
 - **Mona Lisa in the Wasteland / 废土上的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · minchoi · ai-generated, midjourney, science-fiction, portrait · [X](<https://x.com/minchoi/status/1794742887735001575>)<br>
   In a Mad Max wasteland, she sits with metal gauntlets and bruised arms\. The crossed arms remain, but the smile is gone\. / 她坐在《疯狂的麦克斯》式的废土上，戴着金属护臂，胳膊上满是伤痕。双臂仍旧交叠，微笑却不见了。
 - **Classic Art Remix\- The scream in open space / Classic Art Remix\- The scream in open space** — The Scream / 呐喊 · Aleryaa · ai-generated · [DeviantArt](<https://www.deviantart.com/aleryaa/art/Classic-Art-Remix--The-scream-in-open-space-1217356179>)<br>
@@ -685,6 +695,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   DALL·E carries Van Gogh's night beyond the canvas, imagining what might lie outside the famous view\. / DALL·E 把梵高的夜色延伸到画布之外，想象那片著名景色周围还有什么。
 - **Starry Night with a Burning Car / 星月夜与燃烧的汽车** — The Starry Night / 星月夜 · derhagemann · ai-generated, dalle, diptych · [X](<https://x.com/derhagemann/status/1596065637616750592>)<br>
   Two takes on one prompt: a car burns under Van Gogh's whirling blue sky, and the smoke and flames curl up into the same thick strokes as the stars\. / 同一句提示词生成的两幅画面：汽车在梵高的蓝色漩涡夜空下燃烧，火焰与浓烟顺着厚重的笔触卷入星光。
+- **Starry Night Without Saying Van Gogh / 没提梵高的《星月夜》** — The Starry Night / 星月夜 · ai\_art\_today · ai-generated, midjourney, chatgpt, landscape · [X](<https://x.com/ai_art_today/status/1598781156882845712>)<br>
+  ChatGPT described the painting, the creator cut every mention of Van Gogh, and Midjourney still brought back the swirling sky, the cypress and the sleeping village\. / 作者先让 ChatGPT 描述这幅画，再删掉所有提到梵高的字句。Midjourney 画出来的，依然有旋转的夜空、高耸的柏树和山脚下的小镇。
 - **Starry Night over Las Vegas / 拉斯维加斯的星月夜** — The Starry Night / 星月夜 · minchoi · ai-generated, midjourney, sports, cityscape · [X](<https://x.com/minchoi/status/1756787832780198351>)<br>
   Van Gogh's swirling sky now turns above lit hotel towers and a stadium instead of a sleeping village\. The dark cypress still stands on the left\. / 梵高的漩涡星空下，沉睡的村庄换成了灯火通明的酒店高楼和一座球场，左边那棵深色的柏树还在。
 - **The Starry Night, Reimagined as Star Wars / 星球大战版《星月夜》** — The Starry Night / 星月夜 · Min Choi · ai-generated, science-fiction, crossover · [X](<https://x.com/minchoi/status/1786779015769919529>)<br>
