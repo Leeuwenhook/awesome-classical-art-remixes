@@ -1,0 +1,20 @@
+id: starry-night-x-1598781156882845712
+artwork: starry-night
+title:
+  en: "Starry Night Without Saying Van Gogh"
+  zh: "没提梵高的《星月夜》"
+commentary:
+  en: "ChatGPT described the painting, the creator cut every mention of Van Gogh, and Midjourney still brought back the swirling sky, the cypress and the sleeping village."
+  zh: "作者先让 ChatGPT 描述这幅画，再删掉所有提到梵高的字句。Midjourney 画出来的，依然有旋转的夜空、高耸的柏树和山脚下的小镇。"
+creator: ai_art_today
+creatorProfile: https://x.com/ai_art_today
+postedAt: '2022-12-02'
+url: https://x.com/ai_art_today/status/1598781156882845712
+image_source_url: https://pbs.twimg.com/media/FjACwpeWAAERJub?format=jpg&name=large
+platform: X
+sourceType: collected
+tags: [ai-generated, midjourney, chatgpt, landscape]
+kind_evidence: "The creator says in the first post of this thread (https://x.com/ai_art_today/status/1598780620968116224) that the image was made with Midjourney v4 from a ChatGPT description of The Starry Night, with no init image; this reply says all references to Van Gogh were removed from the prompt and shows the full image."
+display: link-only
+rights: none
+verified: '2026-12-28'
