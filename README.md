@@ -93,6 +93,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Generative outpainting extends the scene around the farmhouse and sitters\. / 用生成式扩图延伸农舍与人物周围的场景。
 - **American Gothic, E\-Girl and Podcaster / 电竞女孩和播客男友** — American Gothic / 美国哥特式 · Thinkwert · ai-generated, dall-e, humor, parody · [X](<https://x.com/Thinkwert/status/1530644032602398720>)<br>
   The pitchfork now belongs to a wide\-eyed e\-girl with long black hair\. Her podcaster boyfriend stands beside her in round glasses, braces and enormous headphones\. / 干草叉换到了黑长发、大眼睛的电竞女孩手里。身旁的播客男友戴着圆框眼镜和硕大的耳机，还穿着农夫式的背带。
+- **SpongeBob Moves to the Farm / 海绵宝宝搬进农舍** — American Gothic / 美国哥特式 · dallebot · ai-generated, dall-e, humor, cartoon · [X](<https://x.com/dallebot/status/1545613718075195393>)<br>
+  The woman is gone and SpongeBob stands in her spot, frowning in a shirt and red tie\. The farmer still grips his pitchfork as if nothing has changed\. / 画里的女子不见了，换成穿衬衫、打红领带的海绵宝宝，一脸愁容。旁边的农夫照旧握着草叉，好像什么都没发生。
 - **American Gothic after Magritte / 马格利特式的美国哥特式** — American Gothic / 美国哥特式 · OwainEvans\_UK · ai-generated, dalle, surrealism · [X](<https://x.com/OwainEvans_UK/status/1553442027567661056>)<br>
   Grant Wood's couple lose their faces to smooth blank ovals, each split by a wooden handle\. A bare tree grows out of the little house with the red door\. / 格兰特·伍德的夫妇没有了五官，光滑的脸上各竖着一根木柄；一棵枯树从红门小屋的背后伸向天空。
 - **American Gothic Under a Surreal Sky / 超现实天空下的《美国哥特式》** — American Gothic / 美国哥特式 · Bogdan · ai-generated, outpainting, surrealism · [X](<https://x.com/Gen_Evg/status/1565837770597310467>)<br>
@@ -525,12 +527,16 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Wikimedia Commons classifies this Midjourney rendition as public domain under its PD\-algorithm template\. / Wikimedia Commons 根据 PD\-algorithm 模板将这幅 Midjourney 版本列为公有领域。
 - **The Mona Lisa, which version do you prefer? \(original vs DALL\-E 3\) / The Mona Lisa, which version do you prefer? \(original vs DALL\-E 3\)** — Mona Lisa / 蒙娜丽莎 · S\. Perquin; DALL\-E 3 by OpenAI · ai-generated · [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Mona_Lisa,_which_version_do_you_prefer%3F.jpg>)<br>
   Original beside a DALL\-E 3 version under the question 'which do you prefer', a ready\-made wall label\. / 原作与 DALL\-E 3 版本并置提问「你更喜欢哪一版」，本身就是一条现成的展签。
+- **Mona Lisa Raises a Glass / 蒙娜丽莎举杯** — Mona Lisa / 蒙娜丽莎 · Merzmensch · ai-generated, dall-e, photography · [X](<https://x.com/Merzmensch/status/1511740044259778567>)<br>
+  Mona Lisa lifts a glass of dark wine toward us\. The glass is in sharp focus while her face and faint smile blur behind it, like a photo taken across a table\. / 蒙娜丽莎朝我们举起一杯深色的酒。酒杯清晰，她的脸和淡淡的微笑却虚化在后面，像是坐在桌子对面拍下的照片。
 - **Mona Lisa Weeps Before a Cake / 对着蛋糕画像哭泣的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · dbonneville · ai-generated, dall-e, humor · [X](<https://x.com/dbonneville/status/1531690998279069696>)<br>
   The famous smile is gone\. She sits on a wooden stool with her face in her hands, in front of an easel that holds a portrait of a slice of layer cake\. / 那抹著名的微笑不见了。她坐在木凳上双手掩面，面前的画架上是一幅夹心蛋糕的肖像。
 - **Happy Meal Mona Lisa / 开心乐园餐版蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Dalle2Pics · ai-generated, toy, pop-culture · [X](<https://x.com/Dalle2Pics/status/1535746828615958529>)<br>
   Leonardo's sitter becomes a glossy plastic toy with moulded hair, bright blue eyes and the same faint smile, perched on a box stamped with golden\-arch branding\. / 达·芬奇的画中人变成了一件油亮的塑料玩具：头发是一体注塑的，眼睛湛蓝，嘴角仍挂着那抹浅笑，底座上印着醒目的 M 形拱门标志。
 - **The Landscape Without Mona Lisa / 蒙娜丽莎走了以后** — Mona Lisa / 蒙娜丽莎 · Merzmensch · ai-generated, dall-e, landscape, surrealism · [X](<https://x.com/Merzmensch/status/1542908388736045061>)<br>
   Mona Lisa has left the picture\. DALL·E 2 fills her place with a winding valley, dark horses and a small figure in orange, hands folded much like hers\. / 蒙娜丽莎离开了画面。DALL·E 2 在她原来的位置补上了蜿蜒的山谷、几匹暗色的马，还有一个橙衣小人，双手交叠，姿势很像她。
+- **Mona SpongeBob / 海绵宝宝版蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · dallebot · ai-generated, dall-e, humor, cartoon · [X](<https://x.com/dallebot/status/1546682663406170112>)<br>
+  A yellow sponge head with bulging eyes sits on Mona Lisa's shoulders, with a white collar tucked into her dark dress\. The hazy landscape has gained a small tower\. / 蒙娜丽莎的肩膀上换成了一颗瞪着大眼的黄色海绵脑袋，深色衣裙里还露出白衬衫领子。朦胧的远景中，多了一座小塔楼。
 - **Mona Lisa Beyond the Frame / 画框之外的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · u\_m\_a\_m\_i · ai-generated, dall-e, outpainting · [X](<https://x.com/u_m_a_m_i/status/1568791228761743360>)<br>
   DALL\-E 2 continues the landscape on both sides of the portrait\. The further it gets from Leonardo, the louder the colours become, until muted hills turn into orange peaks and an acid\-yellow sky\. / DALL\-E 2 把肖像两侧的风景继续画了下去。离达·芬奇的原作越远，颜色越浓烈，灰绿的山丘渐渐变成橙红的山峰和明黄的天空。
 - **Mona Lisa in Furs / 身披毛皮的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · philz1337x · ai-generated, controlnet, portrait · [X](<https://x.com/philz1337x/status/1632287737352003584>)<br>
@@ -617,6 +623,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   The screamer becomes a skull clutched in skeletal hands, while the fjord turns into a dark torrent beneath a burning dusk in the dystopian manner of Zdzisław Beksiński\. / 惊叫者化作被枯骨双手捧住的骷髅，峡湾变成燃烧暮色下的黑色激流，带着兹齐斯瓦夫·贝克辛斯基式的末世气息。
 - **The Scream, Uncropped / 画框之外的《呐喊》** — The Scream / 呐喊 · Carlos Santana \(DotCSV\) · ai-generated, outpainting, surrealism · [X](<https://x.com/DotCSV/status/1544960170652041216>)<br>
   DALL·E 2 extends the bridge and sunset beyond Munch’s frame, where grinning faces crowd in from both sides\. / DALL·E 2 把桥和晚霞延伸到了蒙克的画框之外，咧嘴怪笑的脸从画面两侧挤了进来。
+- **SpongeBob Screams Too / 海绵宝宝也在呐喊** — The Scream / 呐喊 · dallebot · ai-generated, dall-e, humor, cartoon · [X](<https://x.com/dallebot/status/1546214600877621248>)<br>
+  SpongeBob takes the screamer's place on the bridge, arms thrown up and mouth wide open\. The burning sky and the two figures behind him stay as Munch painted them\. / 海绵宝宝站到了桥上，双臂高举，嘴张得老大。身后火红的天空和两个人影，还是蒙克画里的样子。
 - **New and Improved Scream / 新版呐喊** — The Scream / 呐喊 · oosten\_ronald · ai-generated, midjourney, portrait · [X](<https://x.com/oosten_ronald/status/1682647473200742400>)<br>
   The hollow ghost of Munch's figure becomes a flesh\-and\-bone old man, hands clamped to his gaunt cheeks\. The swirling sky has drained to black and dirty gold\. / 蒙克笔下幽灵般的人形长出了皮肉和皱纹，成了一位双手紧捂脸颊的枯瘦老人。翻卷的天空褪去血红，只剩墨黑与暗金。
 - **The Scream, Naruto Style / 火影忍者风的《呐喊》** — The Scream / 呐喊 · minchoi · ai-generated, midjourney, anime · [X](<https://x.com/minchoi/status/1752191134774767825>)<br>
