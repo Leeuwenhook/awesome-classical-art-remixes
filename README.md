@@ -99,6 +99,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Grant Wood's couple lose their faces to smooth blank ovals, each split by a wooden handle\. A bare tree grows out of the little house with the red door\. / 格兰特·伍德的夫妇没有了五官，光滑的脸上各竖着一根木柄；一棵枯树从红门小屋的背后伸向天空。
 - **American Gothic Under a Surreal Sky / 超现实天空下的《美国哥特式》** — American Gothic / 美国哥特式 · Bogdan · ai-generated, outpainting, surrealism · [X](<https://x.com/Gen_Evg/status/1565837770597310467>)<br>
   DALL·E 2 expands the portrait into a surreal landscape\. A radiant, branching form fills the sky, while a third figure joins the two original sitters\. / DALL·E 2 将原画向外延展成超现实风景。放射状的奇异形体铺满天空，第三个人物出现在原画两位主角身旁。
+- **American Gothic with a Giant Ice Cream / 美国哥特式与巨型冰淇淋** — American Gothic / 美国哥特式 · Bogdan \(Gen\_Evg\) · ai-generated, dall-e, outpainting · [X](<https://x.com/Gen_Evg/status/1566041746139668482>)<br>
+  A huge ice cream cone drips over the farmhouse while a red bird perches against dark clouds\. The farmer wears a small bow on his head, and most of the women around him have blank faces\. / 一支巨大的冰淇淋悬在农舍上空往下滴，一只红鸟停在乌云前。农夫头顶系着小蝴蝶结，身边的女子大多没有五官。
 - **The Hulk in American Gothic / 绿巨人版《美国哥特式》** — American Gothic / 美国哥特式 · Stefan Grund · ai-generated, crossover, comics · [X](<https://x.com/eay/status/1566448205797146626>)<br>
   The Hulk takes the farmer’s place beside a stern woman\. The pointed window still anchors the composition as the green face and purple jacket bring comic\-book colors to the farmhouse\. / 绿巨人站在神情严肃的女子身旁，取代原画中的农夫。尖拱窗依然是构图的中心，绿色面孔和紫色外套则带来了漫画的配色。
 - **American Gothic, Half Machine / 半人半机器的美国哥特式** — American Gothic / 美国哥特式 · nightwolfapp · ai-generated, midjourney, robot · [X](<https://x.com/nightwolfapp/status/1619159521724891137>)<br>
@@ -107,6 +109,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   The farm is gone, leaving a teal swamp under a full moon\. Two skeletal figures in red and black keep the pose, and the pitchfork has turned into a dripping bone\-like staff\. / 农舍消失了，只剩满月下的青绿色沼泽。两个枯骨般的人身着红黑衣袍，保持着原作的站姿，干草叉变成了滴着黏液的骨杖。
 - **Bulma and Vegeta's American Gothic / 布尔玛与贝吉塔的美国哥特式** — American Gothic / 美国哥特式 · KibagamiYomi · ai-generated, midjourney, anime · [X](<https://x.com/KibagamiYomi/status/1682034451692552196>)<br>
   The Dragon Ball couple take over the farm, scowling on either side of a giant fork that has replaced the pitchfork, with a red barn behind them\. / 《龙珠》里的这对夫妻接管了农场，板着脸分立两侧，中间的干草叉换成了一把巨大的餐叉，身后是红色谷仓。
+- **American Gothic in Lego / 乐高版美国哥特式** — American Gothic / 美国哥特式 · pixelprotest\_ · ai-generated, midjourney, lego · [X](<https://x.com/pixelprotest_/status/1743227359799431572>)<br>
+  The farm couple stand as frowning Lego figures before a white brick house\. She carries a bucket, he holds the pitchfork, and one upstairs window glows\. / 农夫和女子变成了皱着眉的乐高小人，站在白色积木屋前。她提着小桶，他握着干草叉，阁楼的窗里还亮着灯。
 - **American Gothic, Naruto Style / 火影忍者风的美国哥特式** — American Gothic / 美国哥特式 · minchoi · ai-generated, midjourney, anime · [X](<https://x.com/minchoi/status/1752191130437857425>)<br>
   The farmer wears a ninja headband and round goggles but keeps his pitchfork\. Beside him, a pale\-haired woman in a straw hat stands before a wheat field\. / 农夫戴上忍者护额和圆护目镜，手里仍握着草叉；身旁的浅发女子头戴草帽，两人身后是一片麦田。
 - **American Gothic on Game Day / 比赛日的美国哥特式** — American Gothic / 美国哥特式 · minchoi · ai-generated, midjourney, sports · [X](<https://x.com/minchoi/status/1756787827797315684>)<br>
@@ -253,6 +257,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   A 17th\-century Dutch town from afar and the girl's face up close, an illusion that turns looking into a device\. / 远看是十七世纪荷兰小城，近看是少女的脸，光学错觉把「凝视」变成了可玩的装置。
 - **Sea Otter with a Pearl Earring / 戴珍珠耳环的海獭** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · OpenAI · ai-generated, animals, portrait · [X](<https://x.com/OpenAI/status/1511714520590258184>)<br>
   A sea otter turns in profile beneath a blue scarf\. A low strip of water gives the portrait a shoreline setting\. / 蓝巾裹住海獭的脑袋，它侧过脸，身后低低的一线水面把肖像带到了海边。
+- **The Girl Picks Up a Brush / 少女拿起了画笔** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · Carlos Santana \(DotCSV\) · ai-generated, dall-e, outpainting · [X](<https://x.com/DotCSV/status/1545718234237763584>)<br>
+  Seen from farther back, the girl wears a white apron and holds a brush over a large blue bucket\. The blue of her headscarf turns up again on the bucket\. / 镜头拉远，少女原来系着白围裙，正拿着画笔站在一只大蓝桶前。头巾上的那抹蓝色，也染到了桶身上。
 - **Pearl with a Girl Earring / 戴少女耳环的珍珠** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · jphilipp · ai-generated, dall-e, midjourney, surreal · [X](<https://x.com/jphilipp/status/1708090762838135134>)<br>
   The title trades places and so does the picture: the sitter's face is now smooth, blank\-eyed pearl, and a tiny girl in a white dress hangs from her ear by both hands\. / 标题里的珍珠和少女换了位置，画面也跟着对调：主角的脸成了光滑的珍珠，双眼没有瞳孔，耳边则吊着一个双手高举的白裙小女孩。
 - **Girl with a Pearl Earring in Lego / 乐高版戴珍珠耳环的少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · pixelprotest\_ · ai-generated, midjourney, lego · [X](<https://x.com/pixelprotest_/status/1743227353512227320>)<br>
@@ -543,6 +549,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Leonardo's sitter becomes a glossy plastic toy with moulded hair, bright blue eyes and the same faint smile, perched on a box stamped with golden\-arch branding\. / 达·芬奇的画中人变成了一件油亮的塑料玩具：头发是一体注塑的，眼睛湛蓝，嘴角仍挂着那抹浅笑，底座上印着醒目的 M 形拱门标志。
 - **The Landscape Without Mona Lisa / 蒙娜丽莎走了以后** — Mona Lisa / 蒙娜丽莎 · Merzmensch · ai-generated, dall-e, landscape, surrealism · [X](<https://x.com/Merzmensch/status/1542908388736045061>)<br>
   Mona Lisa has left the picture\. DALL·E 2 fills her place with a winding valley, dark horses and a small figure in orange, hands folded much like hers\. / 蒙娜丽莎离开了画面。DALL·E 2 在她原来的位置补上了蜿蜒的山谷、几匹暗色的马，还有一个橙衣小人，双手交叠，姿势很像她。
+- **Mona Lisa Under a Pale Moon / 淡月下的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Carlos Santana \(DotCSV\) · ai-generated, dall-e, outpainting · [X](<https://x.com/DotCSV/status/1544959141004861441>)<br>
+  The view widens to show dark hills, a pointed peak and a pale moon on the right\. A worn gold frame surrounds the whole scene\. / 画面向四周展开，露出暗沉的山野、一座尖峰和右上角的淡淡月光。最外面还围着一圈斑驳的金色画框。
 - **Mona SpongeBob / 海绵宝宝版蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · dallebot · ai-generated, dall-e, humor, cartoon · [X](<https://x.com/dallebot/status/1546682663406170112>)<br>
   A yellow sponge head with bulging eyes sits on Mona Lisa's shoulders, with a white collar tucked into her dark dress\. The hazy landscape has gained a small tower\. / 蒙娜丽莎的肩膀上换成了一颗瞪着大眼的黄色海绵脑袋，深色衣裙里还露出白衬衫领子。朦胧的远景中，多了一座小塔楼。
 - **Mona Lisa Beyond the Frame / 画框之外的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · u\_m\_a\_m\_i · ai-generated, dall-e, outpainting · [X](<https://x.com/u_m_a_m_i/status/1568791228761743360>)<br>
@@ -561,6 +569,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Asked for legs and a dance, Midjourney produces a figurine on a wooden plinth whose body twists into a step while the head and shoulders remain a flat, unmoving copy of the painting\. The author posted it as proof that the model could not get her out of the frame\. / 作者要求画出双腿和舞姿，Midjourney 却生成了一座立在木台上的小雕像：身体扭出舞步，头肩部分却仍是一块平贴、纹丝不动的原画。作者以此说明，模型始终没能让她走出画框。
 - **Mona Lisa, Retold Again and Again / 被转述的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · stanislavfort · ai-generated, dall-e, iterative · [X](<https://x.com/stanislavfort/status/1713603557046276334>)<br>
   GPT\-4V describes the painting, DALL\-E 3 redraws it from the words, and the loop repeats\. Over the rounds the faint smile disappears, the make\-up thickens and roses gather at the collar\. / GPT\-4V 用文字描述画面，DALL\-E 3 再照着文字重画，如此反复。几轮下来，那抹浅笑不见了，妆容越来越浓，领口还开出了玫瑰。
+- **Mona Lisa in Lego / 乐高版蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · pixelprotest\_ · ai-generated, midjourney, lego · [X](<https://x.com/pixelprotest_/status/1743227368175554578>)<br>
+  Mona Lisa is built from bricks, with long lashes and a simple printed smile\. Her folded hands are chunky blocks, and Lego trees dot the land behind her\. / 蒙娜丽莎由积木拼成，睫毛长长，嘴角是一道简单的弧线。交叠的双手成了方方的积木块，身后散落着乐高小树。
 - **Mona Lisa, Naruto Style / 火影忍者风的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · minchoi · ai-generated, midjourney, anime, portrait · [X](<https://x.com/minchoi/status/1752191132514082981>)<br>
   With straight black hair and a small diamond mark on her forehead, she folds her arms and keeps the faint smile\. Behind her, cliffs shelter a distant town\. / 她留着黑色直发，额头有一枚小小的菱形印记，双臂交叠，仍带着那抹浅笑。身后的峭壁间藏着一座远方小城。
 - **Mona Lisa from a Galaxy Far Away / 遥远星系里的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · minchoi · ai-generated, midjourney, science-fiction, portrait · [X](<https://x.com/minchoi/status/1786778992734871800>)<br>
@@ -635,6 +645,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   SpongeBob takes the screamer's place on the bridge, arms thrown up and mouth wide open\. The burning sky and the two figures behind him stay as Munch painted them\. / 海绵宝宝站到了桥上，双臂高举，嘴张得老大。身后火红的天空和两个人影，还是蒙克画里的样子。
 - **New and Improved Scream / 新版呐喊** — The Scream / 呐喊 · oosten\_ronald · ai-generated, midjourney, portrait · [X](<https://x.com/oosten_ronald/status/1682647473200742400>)<br>
   The hollow ghost of Munch's figure becomes a flesh\-and\-bone old man, hands clamped to his gaunt cheeks\. The swirling sky has drained to black and dirty gold\. / 蒙克笔下幽灵般的人形长出了皮肉和皱纹，成了一位双手紧捂脸颊的枯瘦老人。翻卷的天空褪去血红，只剩墨黑与暗金。
+- **The Scream in Lego / 乐高版《呐喊》** — The Scream / 呐喊 · pixelprotest\_ · ai-generated, midjourney, lego · [X](<https://x.com/pixelprotest_/status/1743227374152372333>)<br>
+  A Lego minifigure throws up its hands and screams on a red and blue bridge\. Behind it, the swirling sky recalls Van Gogh, and a wave like Hokusai's curls in\. / 乐高小人站在红蓝相间的桥上，举着双手大叫。身后的漩涡天空让人想起梵高，旁边还卷来一朵北斋式的浪花。
 - **The Scream, Naruto Style / 火影忍者风的《呐喊》** — The Scream / 呐喊 · minchoi · ai-generated, midjourney, anime · [X](<https://x.com/minchoi/status/1752191134774767825>)<br>
   The screaming figure becomes a dark, spiky\-haired ninja crouched on the bridge rail\. Black birds scatter across a burning orange sky\. / 呐喊的人变成一个头发如尖刺的黑衣忍者，蹲在桥栏上嘶吼，黑鸟从燃烧般的橙色天空里四散飞过。
 - **The Scream in a Football Helmet / 戴橄榄球盔的呐喊** — The Scream / 呐喊 · minchoi · ai-generated, midjourney, sports · [X](<https://x.com/minchoi/status/1756787830263525409>)<br>
