@@ -103,6 +103,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   A huge ice cream cone drips over the farmhouse while a red bird perches against dark clouds\. The farmer wears a small bow on his head, and most of the women around him have blank faces\. / 一支巨大的冰淇淋悬在农舍上空往下滴，一只红鸟停在乌云前。农夫头顶系着小蝴蝶结，身边的女子大多没有五官。
 - **The Hulk in American Gothic / 绿巨人版《美国哥特式》** — American Gothic / 美国哥特式 · Stefan Grund · ai-generated, crossover, comics · [X](<https://x.com/eay/status/1566448205797146626>)<br>
   The Hulk takes the farmer’s place beside a stern woman\. The pointed window still anchors the composition as the green face and purple jacket bring comic\-book colors to the farmhouse\. / 绿巨人站在神情严肃的女子身旁，取代原画中的农夫。尖拱窗依然是构图的中心，绿色面孔和紫色外套则带来了漫画的配色。
+- **American Gothic with a Plate of Chops / 美国哥特式与一盘带骨肉** — American Gothic / 美国哥特式 · Bogdan \(Gen\_Evg\) · ai-generated, dall-e, outpainting, animals · [X](<https://x.com/Gen_Evg/status/1568704655181357061>)<br>
+  The couple now have white animal heads with pink ears, and a large plate of raw chops sits in front of them on a checked cloth\. The pitchfork and the farmhouse have not moved\. / 夫妇俩换上了长着粉色耳朵的白色兽头，面前的格子桌布上摆着一大盘带骨生肉。草叉和农舍都还在原处。
 - **American Gothic, Half Machine / 半人半机器的美国哥特式** — American Gothic / 美国哥特式 · nightwolfapp · ai-generated, midjourney, robot · [X](<https://x.com/nightwolfapp/status/1619159521724891137>)<br>
   The farmer keeps his round glasses and stern face, but his body is now a riveted metal chassis with a speaker in the chest\. The woman beside him stays entirely human\. / 农夫还是那副圆眼镜和严肃面孔，身体却成了金属机箱，胸口嵌着一只喇叭。身旁的女人仍是血肉之躯。
 - **American Gothic by Moonlight / 月下的美国哥特式** — American Gothic / 美国哥特式 · KibagamiYomi · ai-generated, midjourney, horror · [X](<https://x.com/KibagamiYomi/status/1682030672809193474>)<br>
@@ -265,6 +267,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Vermeer's soft shadows become stepped plastic bricks, from the blue turban to the pink lips\. Only the pearl stays smooth\. / 维米尔柔和的明暗变成一级级塑料积木，从蓝头巾到粉嘴唇都是拼出来的，只有那颗珍珠依旧圆润。
 - **Cat with a Pearl Earring / 戴珍珠耳环的猫** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · sankalp · ai-generated, animals, portrait · [X](<https://x.com/dejavucoder/status/1746493431466307618>)<br>
   A tabby takes the sitter’s place, turning its whiskered face toward the light in a blue head wrap and ochre jacket\. / 虎斑猫披着赭色外衣、裹着蓝色头巾，转头迎向光线，几根胡须清晰可见。
+- **Orange Cat with a Pearl Earring / 戴珍珠耳环的橘猫** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · sankalp · ai-generated, dall-e, animals, portrait · [X](<https://x.com/dejavucoder/status/1746496914475122718>)<br>
+  An orange and white cat glances back over its shoulder, whiskers catching the light\. The yellow cloth hangs down in long folds, and the pearl is almost as big as its eye\. / 一只橘白相间的猫侧身回望，胡须被光照得发亮。黄色头巾垂下长长的褶皱，珍珠几乎和它的眼睛一样大。
 - **Girl with a Pearl Earring, Naruto Style / 火影忍者风的珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · minchoi · ai-generated, midjourney, anime, portrait · [X](<https://x.com/minchoi/status/1752191128382718181>)<br>
   The blue headscarf becomes a headband over a long blonde ponytail, and her coat turns ninja orange\. She still glances back over her shoulder, pearl in place\. / 蓝头巾变成了束额的头带，后面甩出长长的金色马尾，外衣也换成忍者的橙色。她依旧侧身回望，珍珠还挂在耳边。
 - **Girl with a Football Jersey / 穿橄榄球衣的珍珠耳环少女** — Girl with a Pearl Earring / 戴珍珠耳环的少女 · minchoi · ai-generated, midjourney, sports · [X](<https://x.com/minchoi/status/1756787825893077370>)<br>
@@ -561,6 +565,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   She trades her dark dress for a leather jacket and deep red lipstick\. The light catches half her face, and a blurred portrait hangs in the shadows behind her\. / 她换上皮夹克，涂了深红唇膏，光只照亮半张脸，身后的暗处隐约还有一幅模糊的肖像。
 - **What If Dalí Painted the Mona Lisa / 假如达利来画蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · sam\_ai\_am · ai-generated, midjourney, surrealism · [X](<https://x.com/sam_ai_am/status/1658200062877417472>)<br>
   She keeps her pose and folded hands, but a pale disc rises behind her like a moon and the foreground breaks up into small stone blocks\. / 她的坐姿和交叠的双手都没变，身后却升起一轮月亮般的浅色圆盘，前景碎成了一块块小石砖。
+- **A City on Mona Lisa's Head / 头顶一座城的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · sam\_ai\_am · ai-generated, midjourney, surrealism · [X](<https://x.com/sam_ai_am/status/1658254490703654912>)<br>
+  Tower blocks climb out of her hair beneath a huge pale sphere, and small platforms jut from both sides of her face\. Behind her, a river winds through a red desert\. / 一栋栋高楼从她的发间长出来，顶上悬着巨大的浅色圆球，脸颊两侧还伸出小小的平台。身后，一条河蜿蜒穿过红色荒漠。
 - **Mona Lisa Beyond the Frame / 画框之外的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · Kody Young · ai-generated, outpainting, landscape · [X](<https://x.com/heykody/status/1662168390352666624>)<br>
   A faint rectangle marks where Leonardo’s painting ends\. Adobe Firefly extends the scenery into banks of cloud and craggy slopes that dwarf the seated figure\. / 一圈细线标出达·芬奇原画的边界。Adobe Firefly 将远景延展成成片的云团与嶙峋山坡，端坐的人物在开阔的画幅中显得格外小。
 - **Mona Lisa, Thumbs Up / 比个赞的蒙娜丽莎** — Mona Lisa / 蒙娜丽莎 · ぶるぺん/blue\.pen5805 · ai-generated, anime, parody · [X](<https://x.com/blue_pen5805/status/1670741800280276993>)<br>
@@ -723,10 +729,14 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   DALL·E carries Van Gogh's night beyond the canvas, imagining what might lie outside the famous view\. / DALL·E 把梵高的夜色延伸到画布之外，想象那片著名景色周围还有什么。
 - **Starlight on the Canal / 星光落进水渠** — The Starry Night / 星月夜 · Carlos Santana \(DotCSV\) · ai-generated, dall-e, outpainting · [X](<https://x.com/DotCSV/status/1545006680869568515>)<br>
   The view pulls back from Van Gogh's village to show a canal shining with starlight beside a fence\. Overhead, the sky has room for many more stars\. / 镜头从梵高的村庄往后拉，露出围栏边一条映着星光的水渠。头顶的夜空也更开阔，多出了许多星星。
+- **The Painter in Front of The Starry Night / 站在《星月夜》前的画家** — The Starry Night / 星月夜 · Carlos Santana \(DotCSV\) · ai-generated, dall-e, outpainting · [X](<https://x.com/DotCSV/status/1545412310814048256>)<br>
+  Zoom out from Van Gogh's sky and it turns into a framed canvas by a window\. A man in a hat stands before it, with a palette and a sunflower at the bottom edge\. / 从梵高的星空往后退，它变成了窗边一幅装了框的画。戴帽子的男人站在画前，画面下方露出调色板和一朵向日葵。
 - **Starry Night with a Burning Car / 星月夜与燃烧的汽车** — The Starry Night / 星月夜 · derhagemann · ai-generated, dalle, diptych · [X](<https://x.com/derhagemann/status/1596065637616750592>)<br>
   Two takes on one prompt: a car burns under Van Gogh's whirling blue sky, and the smoke and flames curl up into the same thick strokes as the stars\. / 同一句提示词生成的两幅画面：汽车在梵高的蓝色漩涡夜空下燃烧，火焰与浓烟顺着厚重的笔触卷入星光。
 - **Starry Night Without Saying Van Gogh / 没提梵高的《星月夜》** — The Starry Night / 星月夜 · ai\_art\_today · ai-generated, midjourney, chatgpt, landscape · [X](<https://x.com/ai_art_today/status/1598781156882845712>)<br>
   ChatGPT described the painting, the creator cut every mention of Van Gogh, and Midjourney still brought back the swirling sky, the cypress and the sleeping village\. / 作者先让 ChatGPT 描述这幅画，再删掉所有提到梵高的字句。Midjourney 画出来的，依然有旋转的夜空、高耸的柏树和山脚下的小镇。
+- **The Starry Night, Much Wider / 更宽广的星月夜** — The Starry Night / 星月夜 · Lee Brimelow · ai-generated, adobe-firefly, outpainting · [X](<https://x.com/leebrimelow/status/1661841701592502272>)<br>
+  A thin line marks the edge of Van Gogh's canvas\. Outside it, a second swirl opens on the left and the hills and village run on into the dark\. / 细线框住的是梵高的原画。线外，左侧又卷起一团星云，山丘和村庄一直延伸到暗处。
 - **Starry Night over Las Vegas / 拉斯维加斯的星月夜** — The Starry Night / 星月夜 · minchoi · ai-generated, midjourney, sports, cityscape · [X](<https://x.com/minchoi/status/1756787832780198351>)<br>
   Van Gogh's swirling sky now turns above lit hotel towers and a stadium instead of a sleeping village\. The dark cypress still stands on the left\. / 梵高的漩涡星空下，沉睡的村庄换成了灯火通明的酒店高楼和一座球场，左边那棵深色的柏树还在。
 - **The Starry Night, Reimagined as Star Wars / 星球大战版《星月夜》** — The Starry Night / 星月夜 · Min Choi · ai-generated, science-fiction, crossover · [X](<https://x.com/minchoi/status/1786779015769919529>)<br>
