@@ -421,6 +421,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Beyond the left edge of Hokusai's print, a gnarled cherry tree leans in, its pink blossoms almost touching the spray\. More waves roll in below\. / 北斋原画的左侧之外，一棵虬曲的樱树探了进来，粉红的花几乎碰到浪沫。画面下方，又多出几道涌来的浪。
 - **The Great Wave in Stained Glass / 彩绘玻璃上的神奈川巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · edwardmiller · ai-generated, midjourney, stained-glass · [X](<https://x.com/edwardmiller/status/1612524599220244480>)<br>
   Hokusai's wave is set in a round stained\-glass window, with dark leading tracing every curl of foam\. The sky turns into rippling grey and amber panes, and Mount Fuji becomes the snowy roof of a small pavilion\. / 北斋的巨浪嵌进一扇圆形彩绘玻璃窗，深色铅条勾出每一朵浪花。天空化作灰色与琥珀色的层层玻璃，富士山则成了一座小亭的雪白屋顶。
+- **The Great Wave off Bathtub / 浴缸巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · kuroyasu · ai-generated, midjourney, humor · [X](<https://x.com/kuroyasu_tanuki/status/1618986390049677315>)<br>
+  Hokusai's wave rears up inside a claw\-foot bathtub, its outside painted with more of the same sea\. Foam spills along the rim, and the floor has turned to ripples too\. / 北斋的巨浪在一只兽脚浴缸里腾起，缸身外壁也画满了同样的海浪。泡沫沿着缸边飞溅，连地板都泛起了波纹。
 - **The Great Wave Under a Magenta Sky / 洋红天空下的巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · muriellondon · ai-generated, midjourney, landscape · [X](<https://x.com/muriellondon/status/1703703397252149280>)<br>
   The wave keeps its clawed crest, but the calm sky behind it has turned magenta and orange, torn into horizontal streaks like a glitching screen\. / 浪尖的爪形水花还在，平静的天空却烧成洋红和橙色，还裂成一道道横纹，像出了故障的屏幕。
 - **The Great Wave in Lego / 乐高版巨浪** — The Great Wave off Kanagawa / 神奈川冲浪里 · pixelprotest\_ · ai-generated, midjourney, lego · [X](<https://x.com/pixelprotest_/status/1743227357693952009>)<br>
@@ -479,6 +481,10 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Two lovers touch foreheads in a Star Wars reimagining, with gold embroidery and folds of fabric carrying the warmth of Klimt's embrace\. / 《星球大战》版的恋人额头相抵，金色刺绣与层叠的衣褶留住了克林姆特原画中相拥的暖意。
 - **The Kiss in Battered Armor / 披着旧铠甲的《吻》** — The Kiss / 吻 · minchoi · ai-generated, midjourney, science-fiction · [X](<https://x.com/minchoi/status/1794742909012734435>)<br>
   Two mud\-spattered fighters hold each other in scuffed armor and look out at us instead of kissing\. The shimmering strips behind them recall Klimt's gold\. / 两名满身泥点的战士穿着磨损的铠甲相拥，没有亲吻，而是一起望向我们。身后闪烁的碎片，让人想起克林姆特的金色。
+- **The Kiss in Porcelain and Gold / 瓷与金的《吻》** — The Kiss / 吻 · Artificial World \(ARTiV3RSE\) · ai-generated, midjourney, sculpture, porcelain · [X](<https://x.com/ARTiV3RSE/status/1810114541021175869>)<br>
+  Two white porcelain faces meet inside mirror\-bright gold hoods, and even their lips are gilded\. Streaks of red and green run through the metal folds\. / 两张白瓷面孔在亮如镜面的金色头巾里相触，连嘴唇都镀了金。金属褶皱间淌着一道道红色和绿色。
+- **The Kiss in a Wildflower Meadow / 野花丛里的《吻》** — The Kiss / 吻 · Artificial World \(ARTiV3RSE\) · ai-generated, midjourney, photorealistic · [X](<https://x.com/ARTiV3RSE/status/1818714357057876201>)<br>
+  Klimt's gold robe has become a heavy sequinned cloak wrapped around two real\-looking lovers\. Red, orange and blue flowers crowd in around them\. / 克里姆特的金袍变成了一件沉甸甸的亮片斗篷，裹住一对宛如真人的恋人。红的、橙的、蓝的野花从四周簇拥过来。
 - **The Kiss as Fantasy Art / 奇幻版《吻》** — The Kiss / 吻 · JJ · ai-generated, fantasy, mosaic · [X](<https://x.com/JJVibe/status/1976414191012786519>)<br>
   A close crop brings the couple face to face\. The emerald cloak and amber sleeve pick up the colors of the mosaic behind them\. / 近景让恋人面对面贴近彼此，翠绿披风与琥珀色衣袖呼应着身后的马赛克色块。
 - **Geto and Gojo in Gold / 金袍里的夏油与五条** — The Kiss / 吻 · Zene · ai-generated, nano-banana, anime · [X](<https://x.com/ZeneChiang/status/2010348074066210908>)<br>
@@ -661,6 +667,10 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   A stormtrooper presses both hands to his helmet under Munch's blood\-red sky\. The mask cannot open its mouth, so the paint drips for him\. / 帝国风暴兵在血红的天空下双手捂住头盔。面具张不开嘴，只有颜料顺着盔甲往下淌。
 - **A Scream in the Desert / 沙漠里的呐喊** — The Scream / 呐喊 · minchoi · ai-generated, midjourney, science-fiction · [X](<https://x.com/minchoi/status/1794742893850087468>)<br>
   A shaven\-headed fighter throws both arms wide and screams through the dust, one hand raised beside a metal claw\. Munch's figure covered its ears; this one is the noise\. / 剃着短发的战士在漫天黄沙里张开双臂怒吼，手边是一只金属巨爪。蒙克笔下的人捂住耳朵，这一位自己就是那声呐喊。
+- **The Scream in Iridescent Porcelain / 流光瓷《呐喊》** — The Scream / 呐喊 · Artificial World \(ARTiV3RSE\) · ai-generated, midjourney, sculpture, porcelain · [X](<https://x.com/ARTiV3RSE/status/1810114617323966871>)<br>
+  Only the head is left, glazed in swirls of blue, green and orange like oil on water\. The eyes and the open mouth are glossy black hollows\. / 画面只留下一颗头像，釉面上蓝、绿、橙的纹路盘旋流动，像浮在水上的油彩。双眼和张大的嘴是乌黑发亮的空洞。
+- **The Scream at Sunset / 晚霞下的《呐喊》** — The Scream / 呐喊 · Artificial World \(ARTiV3RSE\) · ai-generated, midjourney, photorealistic · [X](<https://x.com/ARTiV3RSE/status/1818714340716933453>)<br>
+  Munch's burning sky is now a real\-looking sunset, with orange clouds rippling over a city\. On the empty bridge, a figure in black shouts with both hands raised\. / 蒙克笔下燃烧的天空成了逼真的晚霞，橙色云浪铺满城市上空。空荡荡的桥上，一个黑衣人举着双手放声大喊。
 - **DreamUp Creation \- The Starry Night \- van Gogh / DreamUp Creation \- The Starry Night \- van Gogh** — The Starry Night / 星月夜 · ahabmo · ai-generated · [DeviantArt](<https://www.deviantart.com/ahabmo/art/DreamUp-Creation---The-Starry-Night---van-Gogh-1006712228>)<br>
   Made with DeviantArt's own DreamUp generator — a specimen of the platform's native AI ecosystem\. / 用 DeviantArt 自家 DreamUp 生成器做的官方工具示范作，平台原生 AI 生态的样本。
 - **Starry night, van gogh style c39 / Starry night, van gogh style c39** — The Starry Night / 星月夜 · Kiat\-Pro · ai-generated · [DeviantArt](<https://www.deviantart.com/kiat-pro/art/Starry-night%2C-van-gogh-style-c39-1103302502>)<br>
@@ -741,6 +751,8 @@ The MIT License in [LICENSE](LICENSE) covers only the site code and curated meta
   Van Gogh's swirling sky now turns above lit hotel towers and a stadium instead of a sleeping village\. The dark cypress still stands on the left\. / 梵高的漩涡星空下，沉睡的村庄换成了灯火通明的酒店高楼和一座球场，左边那棵深色的柏树还在。
 - **The Starry Night, Reimagined as Star Wars / 星球大战版《星月夜》** — The Starry Night / 星月夜 · Min Choi · ai-generated, science-fiction, crossover · [X](<https://x.com/minchoi/status/1786779015769919529>)<br>
   Two dark planets hang above desert dunes\. A cluster of domed buildings takes the place of Van Gogh’s village, and blue ribbons of light sweep across the sky\. / 两颗暗色行星悬在沙丘上方，圆顶建筑群取代了梵高笔下的村庄，蓝色光带掠过夜空。
+- **The Starry Night over a Lit Valley / 灯火山谷上的星月夜** — The Starry Night / 星月夜 · Artificial World \(ARTiV3RSE\) · ai-generated, midjourney, photorealistic, landscape · [X](<https://x.com/ARTiV3RSE/status/1818714379648471052>)<br>
+  Van Gogh's swirl has turned into a spiral galaxy hanging over the hills\. The village below is a valley full of electric lights, and the cypress still stands guard on one side\. / 梵高的漩涡化作一团旋涡星系，悬在群山之上。山下的村庄成了灯火通明的河谷，那棵柏树仍守在一旁。
 - **The Starry Night, Squeezed from the Tube / 从颜料管里挤出来的《星月夜》** — The Starry Night / 星月夜 · Gadgetify · ai-generated, surreal, miniature · [X](<https://x.com/Gdgtify/status/2005754197392908781>)<br>
   A hand squeezes a tube labelled "Vincent · Starry Night" onto a palette, and the painting forms in thick 3D impasto\. A tiny Van Gogh figure works at his easel beside it, and a newspaper below reads "Van Gogh's Asylum Inspiration"\. / 一只手挤着标有“Vincent · Starry Night”的颜料管，画面在调色板上以厚重的立体油彩堆出来；旁边是在画架前作画的迷你梵高，下方报纸写着“梵高的疗养院灵感”。
 - **The Kiss \(Gustav Klimt\) / The Kiss \(Gustav Klimt\)** — The Kiss / 吻 · lilac · ai-generated · [starryai](<https://starryai.com/app/user/lilac/creation/1020026565>)<br>
